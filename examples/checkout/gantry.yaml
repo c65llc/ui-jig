@@ -1,0 +1,14 @@
+version: 1
+content: docs/design
+platforms:
+  web:
+    label: Web
+defects:
+  classes:
+    unseen:
+      owes:
+        anyOf: [gate]
+gates:
+  checkout:
+    run: node checks/checkout.mjs
+    checks: [review-destination]

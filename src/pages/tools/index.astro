@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+const projects = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order);
+const description = 'See what each UI Jig tool owns, what it checks, and how it references the others.';
+---
+<Site title="Tools" {description}>
+  <div class="wrap index-shell">
+    <h1>Tools</h1>
+    <p class="lede">{description}</p>
+    <div class="guide-grid">
+      {projects.map(({ id, data }) => (
+        <a class="guide-card" href={`/tools/${id}/`}><h2>{data.title}</h2><p>{data.description}</p></a>
+      ))}
+    </div>
+  </div>
+</Site>

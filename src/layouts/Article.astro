@@ -1,0 +1,38 @@
+---
+import Site from './Site.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  section: { href: string; label: string };
+  headings: { depth: number; slug: string; text: string }[];
+  next?: { href: string; title: string };
+}
+const { title, description, section, headings, next } = Astro.props;
+---
+<Site {title} {description}>
+  <div class="wrap article-shell">
+    <div class="article-header">
+      <p class="eyebrow"><span class="square"></span><a href={section.href}>{section.label}</a></p>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+    </div>
+    <div class="article-layout">
+      <aside class="contents">
+        <nav aria-label="On this page">
+          <p>On this page</p>
+          <ul>{headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+        </nav>
+      </aside>
+      <article class="prose">
+        <slot />
+        {next && (
+          <a class="next-link" href={next.href}>
+            <span>Next walkthrough</span>
+            <strong>{next.title}</strong>
+          </a>
+        )}
+      </article>
+    </div>
+  </div>
+</Site>

@@ -1,0 +1,8 @@
+version: 1
+content: docs/flows
+platforms:
+  web:
+    formFactors: [web-narrow, web-wide]
+    roots: [web]
+    screenFiles: [index.html]
+areas: [checkout]

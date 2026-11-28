@@ -1,0 +1,56 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Site from '../layouts/Site.astro';
+
+const entry = await getEntry('home', 'intro');
+if (!entry) throw new Error('Missing UI Jig home content');
+const { Content } = await render(entry);
+const projects = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order);
+const guides = (await getCollection('walkthroughs')).sort((a, b) => a.data.order - b.data.order);
+const { title, description, lead } = entry.data;
+---
+<Site title="UI Jig — Tools for cross-platform UI" {description}>
+  <section class="hero wrap" aria-labelledby="intro">
+    <div>
+      <p class="eyebrow"><span class="square"></span> Tools for cross-platform UI</p>
+      <h1 id="intro">{title}</h1>
+      <p class="lede">{lead}</p>
+      <a class="button" href="/walkthroughs/checkout/">Start the walkthrough</a>
+    </div>
+    <section class="reference-map" aria-labelledby="reference-map-title">
+      <h2 id="reference-map-title">How the tools connect</h2>
+      <ul>
+        <li><span class="map-tool star">Starboard</span><span class="map-ref"><code>@screen:</code><br>Gantry cites screens and regions.</span></li>
+        <li><span class="map-tool air">Airframe</span><span class="map-ref"><code>@token: · @component:</code><br>Gantry cites tokens and components.</span></li>
+        <li><span class="map-tool gan">Gantry</span><span class="map-ref"><code>@ruling:</code><br>Airframe components point back to the decision.</span></li>
+      </ul>
+    </section>
+  </section>
+  <section id="tools" class="tools-section" aria-labelledby="tools-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="tools-title">The UI Jig toolkit</h2><p>Each tool owns one part of the design and checks the files it reads.</p></div>
+      <div class="tools-grid">
+        {projects.map(({ id, data }) => (
+          <article class={`tool ${id}`}>
+            <div class="tool-heading">
+              <img src={`/assets/${id}-mark.svg`} width="50" height="50" alt="">
+              <div><p class="category">{data.category}</p><h3>{data.title}</h3></div>
+            </div>
+            <p>{data.description}</p>
+            <a class="project-link" href={`/tools/${id}/`}>Explore {data.title}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="workflow" class="walkthrough-section" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="workflow-title">Follow a change</h2><div class="overview-copy"><Content /></div></div>
+      <div class="guide-grid">
+        {guides.map(({ id, data }) => (
+          <a class="guide-card" href={`/walkthroughs/${id}/`}><h3>{data.title}</h3><p>{data.description}</p></a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Site>

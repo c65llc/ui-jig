@@ -1,0 +1,7 @@
+id: checkout-button
+noun: Checkout continue button
+ruling: "@ruling:checkout-action"
+tokens: [checkout-continue-min-height]
+owners: [web/checkout.css]
+implementations:
+  web: web/checkout.css

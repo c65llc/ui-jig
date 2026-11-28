@@ -1,0 +1,20 @@
+screens:
+  checkout.cart:
+    title: Cart
+    area: checkout
+    purpose: Review the cart and continue to order review.
+    presentation: root
+    files:
+      web: [web/index.html]
+    layout:
+      - {region: order-summary, kind: header, label: Cart}
+      - {region: continue, kind: primary-action, label: Continue to review, to: checkout.review}
+  checkout.review:
+    title: Order review
+    area: checkout
+    purpose: Review the order before placing it.
+    presentation: route
+    files:
+      web: [web/review/index.html]
+    layout:
+      - {region: order-details, kind: header, label: Order review}

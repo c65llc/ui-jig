@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+const guides = (await getCollection('walkthroughs')).sort((a, b) => a.data.order - b.data.order);
+const description = 'Work through a checkout change, review a defect, and see how cross-tool references fail and recover.';
+---
+<Site title="Walkthroughs" {description}>
+  <div class="wrap index-shell">
+    <h1>Walkthroughs</h1>
+    <p class="lede">{description}</p>
+    <div class="guide-grid">
+      {guides.map(({ id, data }) => (
+        <a class="guide-card" href={`/walkthroughs/${id}/`}><h2>{data.title}</h2><p>{data.description}</p></a>
+      ))}
+    </div>
+  </div>
+</Site>

@@ -1,0 +1,20 @@
+{
+  "checkout": {
+    "continue": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        },
+        "$description": "Minimum height of the Continue to review control.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "component": "checkout-button"
+          }
+        }
+      }
+    }
+  }
+}

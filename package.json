@@ -1,0 +1,23 @@
+{
+  "name": "ui-jig",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "sagegrouse check",
+    "build": "sagegrouse check && astro build && sh scripts/package-example.sh",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@sagegrouse/core": "0.1.0",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@sagegrouse/cli": "0.1.0"
+  }
+}

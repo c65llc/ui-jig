@@ -1,0 +1,15 @@
+body {
+  margin: 2rem;
+  font-family: system-ui, sans-serif;
+  color: #101e30;
+}
+
+.checkout-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--checkout-continue-min-height);
+  padding-inline: 1rem;
+  border-radius: .25rem;
+  color: #fff;
+  background-color: #101e30;
+}
