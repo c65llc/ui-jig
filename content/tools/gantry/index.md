@@ -3,6 +3,7 @@ title: Gantry
 description: Record UI rulings, defects, and evidence. Run project checks to catch regressions.
 category: Decisions and checks
 order: 3
+website: https://gantry.uijig.com
 repository: https://github.com/c65llc/gantry
 ---
 

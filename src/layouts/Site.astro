@@ -21,6 +21,7 @@ const links = [
   <meta name="description" content={description}>
   <meta name="theme-color" content="#f3f5f8">
   <title>{pageTitle}</title>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
   <link rel="icon" type="image/png" href="/assets/ui-jig-icon.png">
 </head>
 <body>

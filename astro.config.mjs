@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://ui-jig.neat-wand-0955.chatgpt.site',
+  site: 'https://uijig.com',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'never' },
 });

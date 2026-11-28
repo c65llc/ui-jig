@@ -19,6 +19,7 @@ export const tools = {
     description: text,
     category: text,
     order: z.number().int().positive(),
+    website: z.string().url(),
     repository: z.string().url(),
   }),
 };

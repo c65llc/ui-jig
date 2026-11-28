@@ -3,6 +3,7 @@ title: Starboard
 description: Document screens and flows, connect them to implementation files, and generate wireframes and app maps.
 category: Screens and flows
 order: 2
+website: https://starboard.uijig.com
 repository: https://github.com/c65llc/starboard
 ---
 

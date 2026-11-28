@@ -1,6 +1,6 @@
 # Checkout example
 
-This small cart and order-review site is the runnable example for [UI Jig’s walkthroughs](https://ui-jig.neat-wand-0955.chatgpt.site/walkthroughs/).
+This small cart and order-review site is the runnable example for [UI Jig’s walkthroughs](https://uijig.com/walkthroughs/).
 
 ## Run it
 
