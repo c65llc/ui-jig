@@ -18,6 +18,7 @@
     "astro": "7.4.13"
   },
   "devDependencies": {
-    "@sagegrouse/cli": "0.1.0"
+    "@sagegrouse/cli": "0.1.0",
+    "wrangler": "4.167.0"
   }
 }
