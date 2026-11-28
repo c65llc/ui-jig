@@ -2,7 +2,8 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "ui-jig",
   "compatibility_date": "2026-11-28",
-  "workers_dev": true,
+  "workers_dev": false,
+  "routes": [{ "pattern": "uijig.com", "custom_domain": true }],
   "preview_urls": false,
   "assets": {
     "directory": "./dist",
