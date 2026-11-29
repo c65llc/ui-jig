@@ -8,6 +8,7 @@ interface Props {
 
 const { title, description } = Astro.props;
 const pageTitle = Astro.url.pathname === '/' ? title : `${title} · UI Jig`;
+const brandIcon = '/assets/ui-jig-icon.svg';
 const links = [
   { href: '/walkthroughs/', label: 'Walkthroughs' },
   { href: '/tools/', label: 'Tools' },
@@ -22,13 +23,13 @@ const links = [
   <meta name="theme-color" content="#f3f5f8">
   <title>{pageTitle}</title>
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
-  <link rel="icon" type="image/png" href="/assets/ui-jig-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/ui-jig-favicon.svg">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="UI Jig home"><img src="/assets/ui-jig-icon.png" width="36" height="36" alt=""><span>UI Jig</span></a>
+      <a class="brand" href="/" aria-label="UI Jig home"><img src={brandIcon} width="36" height="36" alt=""><span>UI Jig</span></a>
       <nav aria-label="Primary">
         {links.map(({ href, label }) => (
           <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
@@ -39,7 +40,7 @@ const links = [
   <main id="main" tabindex="-1"><slot /></main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="/" aria-label="UI Jig home"><img src="/assets/ui-jig-icon.png" width="28" height="28" alt=""><span>UI Jig</span></a>
+      <a class="brand" href="/" aria-label="UI Jig home"><img src={brandIcon} width="28" height="28" alt=""><span>UI Jig</span></a>
       <a href="/assets/ui-jig-mark.png" download>Download logo</a>
     </div>
   </footer>

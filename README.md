@@ -18,6 +18,12 @@ Sagegrouse validates `content/home`, `content/tools`, and `content/walkthroughs`
 
 The [checkout example](examples/checkout/) includes all three tool configs, generated files, and a runnable regression gate.
 
+## Suite icons
+
+[UI Jig's icon](public/assets/ui-jig-icon.svg) uses a right-angle fixture and a square workpiece. UI Jig uses mist for the suite mark. Each tool has its own accent and a glyph that is recognizable by silhouette.
+
+For new tools, use the same 112 × 112 viewBox, midnight tile, and rounded corner brackets. Center the glyph optically inside the brackets and check it at 28 px. For browser tabs, use the glyph alone on a 32 × 32 tile and check it at 16 px. Copy the full tool tile into `public/assets/<tool-id>-mark.svg` to display it on the home page.
+
 ## Production deployment
 
 Cloudflare Workers Builds watches the `main` branch of `c65llc/ui-jig`. It runs `pnpm run build` and then `pnpm exec wrangler deploy`. The `ui-jig` Worker serves `dist/` at [uijig.com](https://uijig.com/), using the domain and assets declared in `wrangler.jsonc`.
