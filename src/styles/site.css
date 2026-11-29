@@ -90,8 +90,10 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
 .map-tool {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: .4rem;
   font-weight: 700;
+  text-underline-offset: .2em;
 }
 .map-tool img { flex: none; }
 .map-tool.air { color: #ffab83; }

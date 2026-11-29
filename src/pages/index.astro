@@ -6,6 +6,15 @@ const entry = await getEntry('home', 'intro');
 if (!entry) throw new Error('Missing UI Jig home content');
 const { Content } = await render(entry);
 const projects = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order);
+const references = [
+  { id: 'starboard', color: 'star', syntax: '@screen:', explanation: 'Gantry cites screens and regions.' },
+  { id: 'airframe', color: 'air', syntax: '@token: · @component:', explanation: 'Gantry cites tokens and components.' },
+  { id: 'gantry', color: 'gan', syntax: '@ruling:', explanation: 'Airframe components point back to the decision.' },
+].map((reference) => {
+  const project = projects.find(({ id }) => id === reference.id);
+  if (!project) throw new Error(`Missing tool content for ${reference.id}`);
+  return { ...reference, title: project.data.title, website: project.data.website };
+});
 const guides = (await getCollection('walkthroughs')).sort((a, b) => a.data.order - b.data.order);
 const { title, description, lead } = entry.data;
 ---
@@ -20,18 +29,14 @@ const { title, description, lead } = entry.data;
     <section class="reference-map" aria-labelledby="reference-map-title">
       <h2 id="reference-map-title">How the tools connect</h2>
       <ul>
-        <li>
-          <span class="map-tool star"><img src="/assets/starboard-mark.svg" width="28" height="28" alt="">Starboard</span>
-          <span class="map-ref"><code>@screen:</code><br>Gantry cites screens and regions.</span>
-        </li>
-        <li>
-          <span class="map-tool air"><img src="/assets/airframe-mark.svg" width="28" height="28" alt="">Airframe</span>
-          <span class="map-ref"><code>@token: · @component:</code><br>Gantry cites tokens and components.</span>
-        </li>
-        <li>
-          <span class="map-tool gan"><img src="/assets/gantry-mark.svg" width="28" height="28" alt="">Gantry</span>
-          <span class="map-ref"><code>@ruling:</code><br>Airframe components point back to the decision.</span>
-        </li>
+        {references.map(({ id, color, title, website, syntax, explanation }) => (
+          <li>
+            <a class:list={['map-tool', color]} href={website}>
+              <img src={`/assets/${id}-mark.svg`} width="28" height="28" alt="">{title}
+            </a>
+            <span class="map-ref"><code>{syntax}</code><br>{explanation}</span>
+          </li>
+        ))}
       </ul>
     </section>
   </section>
