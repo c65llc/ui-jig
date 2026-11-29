@@ -20,9 +20,18 @@ const { title, description, lead } = entry.data;
     <section class="reference-map" aria-labelledby="reference-map-title">
       <h2 id="reference-map-title">How the tools connect</h2>
       <ul>
-        <li><span class="map-tool star">Starboard</span><span class="map-ref"><code>@screen:</code><br>Gantry cites screens and regions.</span></li>
-        <li><span class="map-tool air">Airframe</span><span class="map-ref"><code>@token: · @component:</code><br>Gantry cites tokens and components.</span></li>
-        <li><span class="map-tool gan">Gantry</span><span class="map-ref"><code>@ruling:</code><br>Airframe components point back to the decision.</span></li>
+        <li>
+          <span class="map-tool star"><img src="/assets/starboard-mark.svg" width="28" height="28" alt="">Starboard</span>
+          <span class="map-ref"><code>@screen:</code><br>Gantry cites screens and regions.</span>
+        </li>
+        <li>
+          <span class="map-tool air"><img src="/assets/airframe-mark.svg" width="28" height="28" alt="">Airframe</span>
+          <span class="map-ref"><code>@token: · @component:</code><br>Gantry cites tokens and components.</span>
+        </li>
+        <li>
+          <span class="map-tool gan"><img src="/assets/gantry-mark.svg" width="28" height="28" alt="">Gantry</span>
+          <span class="map-ref"><code>@ruling:</code><br>Airframe components point back to the decision.</span>
+        </li>
       </ul>
     </section>
   </section>
@@ -30,16 +39,19 @@ const { title, description, lead } = entry.data;
     <div class="wrap">
       <div class="section-heading"><h2 id="tools-title">The UI Jig toolkit</h2><p>Each tool owns one part of the design and checks the files it reads.</p></div>
       <div class="tools-grid">
-        {projects.map(({ id, data }) => (
-          <article class={`tool ${id}`}>
-            <div class="tool-heading">
-              <img src={`/assets/${id}-mark.svg`} width="50" height="50" alt="">
-              <div><p class="category">{data.category}</p><h3>{data.title}</h3></div>
-            </div>
-            <p>{data.description}</p>
-            <a class="project-link" href={`/tools/${id}/`}>Explore {data.title}</a>
-          </article>
-        ))}
+        {projects.map(({ id, data }) => {
+          const direct = id === 'airframe' || id === 'gantry';
+          return (
+            <a class={`tool ${id}`} href={direct ? data.website : `/tools/${id}/`} aria-labelledby={`tool-${id}-link`}>
+              <div class="tool-heading">
+                <img src={`/assets/${id}-mark.svg`} width="50" height="50" alt="">
+                <div><p class="category">{data.category}</p><h3>{data.title}</h3></div>
+              </div>
+              <p>{data.description}</p>
+              <span class="project-link" id={`tool-${id}-link`}>{direct ? 'Visit' : 'Explore'} {data.title}</span>
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>
