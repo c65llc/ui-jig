@@ -15,6 +15,12 @@ A ruling records the current answer for a design pattern and the assertions that
 
 Gantry lint resolves `@screen:` against Starboard and `@token:` and `@component:` against Airframe when their configurations are available. Gantry sweep runs the checks the project declares in `gantry.yaml` and reads their reports, including what they scanned and whether the check caught known-bad input.
 
+## Visual fidelity
+
+Gantry holds each screen to its Starboard comp. `gantry fidelity` runs as a gate: it scores each screen's capture in a pass against its comp, for how differently it looks and how differently it is laid out, and fails a screen over its threshold. An amendment can accept drift up to a score, with its reason.
+
+The `shipped-unseen` rule fails a change that moves a ruling to `ruled`, or a screen to `shipped`, without a new frame of it on each platform. `gantry pr-evidence` prints a table for the pull request with each touched screen's comp beside its latest capture, and `gantry fidelity --file-defects` turns a scheduled pass into one defect for each screen that drifted.
+
 ## Try it
 
 In the [defect walkthrough](/walkthroughs/review/), break the cart’s Continue link, run the gate, and close the defect against a named check. The [rename walkthrough](/walkthroughs/rename/) shows what Gantry reports when a cross-tool reference goes stale.

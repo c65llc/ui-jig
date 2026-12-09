@@ -15,6 +15,11 @@ const references = [
   if (!project) throw new Error(`Missing tool content for ${reference.id}`);
   return { ...reference, title: project.data.title, website: project.data.website };
 });
+const fidelity = [
+  { id: 'starboard', title: 'Capture the screens', text: 'Starboard records each screen’s design comp and fidelity, and screenshots every shipped screen at each form factor.' },
+  { id: 'gantry', title: 'Compare with the comps', text: 'Gantry scores each capture against its comp as a gate, fails a screen shipped unseen, and shows the evidence in the pull request.' },
+  { id: 'airframe', title: 'Model what comps repeat', text: 'Airframe reads HTML comps for repeated parts that no component models yet, and the tokens their styles read.' },
+];
 const guides = (await getCollection('walkthroughs')).sort((a, b) => a.data.order - b.data.order);
 const { title, description, lead } = entry.data;
 ---
@@ -53,6 +58,16 @@ const { title, description, lead } = entry.data;
             <p>{data.description}</p>
             <span class="project-link" id={`tool-${id}-link`}>Visit {data.title}</span>
           </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="fidelity" class="walkthrough-section" aria-labelledby="fidelity-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="fidelity-title">Hold the build to the design</h2><p>When a screen has a design comp, the tools check that the build still looks like it.</p></div>
+      <div class="guide-grid">
+        {fidelity.map(({ id, title, text }) => (
+          <a class="guide-card" href={`/tools/${id}/#visual-fidelity`}><h3>{title}</h3><p>{text}</p></a>
         ))}
       </div>
     </div>
