@@ -15,6 +15,12 @@ The screen registry names screens, their regions, and the files that implement t
 
 Gantry records can cite a full screen or a named region. For example, `@screen:checkout.cart#continue` points to the primary action on the cart. When `starboard.yaml` is present, Gantry resolves those references against the registry. A project gate can then check what the implemented link actually does.
 
+## Visual fidelity
+
+A wireframe holds a screen's structure, not its look. A screen can also name its design comp, an image or an HTML board, for every form factor or one per form factor, and record its `fidelity`: whether the build last matched the comp, drifted from it, or was waived with a reason. Once an area has comps, lint asks for one on every shipped screen in it.
+
+`starboard capture` takes a screenshot of every shipped screen on each platform and form factor, through a capture command the project supplies. With `--pass`, it records each screenshot as Gantry evidence for `gantry fidelity` to compare with the comp. In CI, `capture --comps` turns the screenshots into the comps themselves.
+
 ## Try it
 
 In the [checkout walkthrough](/walkthroughs/checkout/#describe-the-behavior-in-starboard), follow the cart action to order review and render the narrow layout. Then [rename a screen region](/walkthroughs/rename/#try-the-same-check-with-a-screen-region) to see which records need updating.
