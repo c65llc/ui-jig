@@ -17,9 +17,12 @@ const { Content, headings } = await render(entry);
   <h2 id="desktop-app">Desktop app</h2>
   <p>
     {entry.data.title} has a desktop app for macOS, Windows and Linux that opens a project folder and edits it in place.
-    It keeps itself up to date once installed.{' '}
-    <a href={`${entry.data.repository}/releases/latest`}>Download it from the latest {entry.data.title} release</a>,{' '}
-    or see <a href={`${entry.data.website}/guides/desktop/`}>the desktop guide</a> for which file to pick and how to open it.
+    It keeps itself up to date once installed.
+  </p>
+  <p>
+    <a href={`${entry.data.website}/#download`}>Download and install the {entry.data.title} desktop app</a>: the
+    {entry.data.title} website offers the file for your computer and walks through opening it.{' '}
+    <a href={`${entry.data.repository}/releases`}>All {entry.data.title} releases</a> are on GitHub.
   </p>
   <p><a href={entry.data.website}>Visit the {entry.data.title} website</a></p>
   <p><a href={entry.data.repository}>View {entry.data.title} on GitHub</a></p>
