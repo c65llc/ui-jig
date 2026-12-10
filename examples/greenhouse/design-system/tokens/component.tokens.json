@@ -1,0 +1,122 @@
+{
+  "button": {
+    "bg": {
+      "$type": "color",
+      "$value": "{accent}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{accent-ink}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "The smallest a button may be in either direction.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button",
+          "density": {
+            "compact": 44,
+            "standard": 48,
+            "relaxed": 56
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-pill}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button",
+          "density": {
+            "compact": "{radius-pill}",
+            "standard": "{radius-pill}",
+            "relaxed": "{radius-pill}"
+          }
+        }
+      }
+    }
+  },
+  "plant-card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{surface-raised}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "plant-card"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-md}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "plant-card",
+          "density": {
+            "compact": "{radius-md}",
+            "standard": "{radius-md}",
+            "relaxed": "{radius-md}"
+          }
+        }
+      }
+    },
+    "pad": {
+      "$type": "dimension",
+      "$value": "{gap.md}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "plant-card",
+          "density": {
+            "compact": "{gap.sm}",
+            "standard": "{gap.md}",
+            "relaxed": "{gap.lg}"
+          }
+        }
+      }
+    }
+  },
+  "due-badge": {
+    "bg": {
+      "$type": "color",
+      "$value": "{due}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "due-badge"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{due-ink}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "due-badge"
+        }
+      }
+    }
+  }
+}

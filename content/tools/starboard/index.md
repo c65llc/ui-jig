@@ -23,4 +23,6 @@ A wireframe holds a screen's structure, not its look. A screen can also name its
 
 ## Try it
 
+See the whole workflow in screenshots in [From design system to enforced UI](/walkthroughs/end-to-end/#4-wireframe-the-screens-in-starboard): wireframe screens drawn in an Airframe design system, walk a flow, and switch the wireframes to dark.
+
 In the [checkout walkthrough](/walkthroughs/checkout/#describe-the-behavior-in-starboard), follow the cart action to order review and render the narrow layout. Then [rename a screen region](/walkthroughs/rename/#try-the-same-check-with-a-screen-region) to see which records need updating.

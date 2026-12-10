@@ -1,0 +1,242 @@
+{
+  "surface": {
+    "$type": "color",
+    "$value": "{sand.50}",
+    "$description": "The page background.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "surface-raised": {
+    "$type": "color",
+    "$value": "{sand.100}",
+    "$description": "Cards and sheets that sit on the page.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "ink": {
+    "$type": "color",
+    "$value": "{sand.900}",
+    "$description": "Body text and icons.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "ink-muted": {
+    "$type": "color",
+    "$value": "{sand.500}",
+    "$description": "Secondary text: species names, timestamps.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "border": {
+    "$type": "color",
+    "$value": "{sand.200}",
+    "$description": "Hairlines between rows and around fields.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": "{leaf.600}",
+    "$description": "The brand green, for primary actions and focus.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "accent-ink": {
+    "$type": "color",
+    "$value": "{sand.50}",
+    "$description": "Text and icons drawn on the accent.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "due": {
+    "$type": "color",
+    "$value": "{clay.600}",
+    "$description": "Marks a plant that needs water today.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "due-ink": {
+    "$type": "color",
+    "$value": "{sand.50}",
+    "$description": "Text drawn on the due colour.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "{space.2}",
+      "$description": "Space between related items.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic",
+          "modes": {
+            "density:compact": "{space.1}"
+          }
+        }
+      }
+    },
+    "md": {
+      "$value": "{space.4}",
+      "$description": "Space inside cards and between rows.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic",
+          "modes": {
+            "density:compact": "{space.3}"
+          }
+        }
+      }
+    },
+    "lg": {
+      "$value": "{space.6}",
+      "$description": "Space between sections.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    }
+  },
+  "radius-sm": {
+    "$type": "dimension",
+    "$value": "{radius.1}",
+    "$description": "Corners of fields and small controls.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-md": {
+    "$type": "dimension",
+    "$value": "{radius.3}",
+    "$description": "Corners of cards and sheets.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-pill": {
+    "$type": "dimension",
+    "$value": "{radius.full}",
+    "$description": "Fully rounded ends, for buttons and badges.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text": {
+    "body": {
+      "$type": "fontFamily",
+      "$value": "{font.sans}",
+      "$description": "The one typeface.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "strong": {
+      "$type": "fontWeight",
+      "$value": "{font.bold}",
+      "$description": "Weight for titles and buttons.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{size.sm}",
+      "$description": "Labels, captions and secondary text.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{size.md}",
+      "$description": "Body text.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "title": {
+      "$type": "dimension",
+      "$value": "{size.xl}",
+      "$description": "Screen titles.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    }
+  },
+  "motion": {
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": "{ease.standard}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "fast": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    }
+  },
+  "elevation": {
+    "low": {
+      "$type": "shadow",
+      "$value": "{shadow.sm}",
+      "$description": "Lifts a card off the page.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    }
+  }
+}

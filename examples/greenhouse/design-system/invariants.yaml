@@ -1,0 +1,7 @@
+- {id: ink-on-surface, kind: contrast, fg: ink, bg: surface, min: 4.5, forEach: [appearance]}
+- {id: muted-on-surface, kind: contrast, fg: ink-muted, bg: surface, min: 4.5, forEach: [appearance]}
+- {id: ink-on-card, kind: contrast, fg: ink, bg: surface-raised, min: 4.5, forEach: [appearance]}
+- {id: button-label, kind: contrast, fg: button-ink, bg: button-bg, min: 4.5, forEach: [appearance]}
+- {id: due-label, kind: contrast, fg: due-badge-ink, bg: due-badge-bg, min: 4.5, forEach: [appearance]}
+- {id: accent-hue-stable, kind: same-hue-across-appearances, tokens: [accent]}
+- {id: touch-floor, kind: min-dimension, match: "*-target", min: 44, densities: all}

@@ -1,0 +1,53 @@
+screens:
+  plants.add:
+    title: Add plant
+    area: plants
+    purpose: Name a new plant and choose how often it needs water.
+    presentation: sheet
+    files:
+      web: [web/add/index.html]
+    layout:
+      - {region: title, kind: header, label: Add plant}
+      - region: details
+        kind: section
+        children:
+          - {region: name, kind: field, label: Name}
+          - {region: species, kind: field, label: Species}
+          - {region: interval, kind: field, label: Water every}
+      - {region: save, kind: primary-action, label: Save plant, to: plants.detail}
+      - {region: cancel, kind: action, label: Cancel, to: plants.list}
+  plants.detail:
+    title: Plant
+    area: plants
+    purpose: One plant's watering schedule and history, and marking it watered.
+    presentation: route
+    files:
+      web: [web/plant/index.html]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: back, kind: action, label: My plants, to: plants.list}
+          - {region: title, kind: header, label: Monstera}
+      - {region: due, kind: banner, label: Water today · every 7 days}
+      - {region: water, kind: primary-action, label: Mark as watered}
+      - {region: history, kind: list, label: Watering history}
+  plants.list:
+    title: My plants
+    area: plants
+    purpose: Every plant in the house, the ones that need water today first.
+    presentation: root
+    files:
+      web: [web/index.html]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: title, kind: header, label: My plants}
+          - {region: add, kind: primary-action, label: Add plant, to: plants.add}
+      - {region: summary, kind: text, label: 2 of 4 plants need water today}
+      - region: plants
+        kind: section
+        children:
+          - {region: due-plant, kind: card, label: Monstera · Water today, to: plants.detail}
+          - {region: later-plant, kind: card, label: Snake plant · in 9 days}

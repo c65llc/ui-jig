@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add plant · Greenhouse</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/button.css">
+<link rel="stylesheet" href="../styles/plant-card.css">
+</head>
+<body>
+<main class="page">
+  <header class="bar">
+    <h1>Add plant</h1>
+    <a class="back" data-region="cancel" href="../">Cancel</a>
+  </header>
+  <form class="form" data-region="details" action="../plant/">
+    <label class="field">Name<input name="name" value="Monstera"></label>
+    <label class="field">Species<input name="species" value="Monstera deliciosa"></label>
+    <label class="field">Water every<select name="interval"><option>7 days</option><option>10 days</option><option>14 days</option></select></label>
+    <button class="button" type="submit" data-region="save">Save plant</button>
+  </form>
+</main>
+</body>
+</html>

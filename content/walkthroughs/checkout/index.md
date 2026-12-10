@@ -1,7 +1,7 @@
 ---
 title: Connect a checkout action
 description: Follow one cart-to-review action from Starboard’s screen registry through Airframe’s token to Gantry’s ruling and regression check.
-order: 1
+order: 2
 ---
 
 ## Get the example

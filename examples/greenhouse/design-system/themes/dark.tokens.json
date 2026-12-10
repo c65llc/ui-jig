@@ -1,0 +1,34 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "mode": "appearance:dark"
+    }
+  },
+  "surface": {
+    "$value": "{sand.950}"
+  },
+  "surface-raised": {
+    "$value": "{sand.800}"
+  },
+  "ink": {
+    "$value": "{sand.50}"
+  },
+  "ink-muted": {
+    "$value": "{sand.200}"
+  },
+  "border": {
+    "$value": "{sand.700}"
+  },
+  "accent": {
+    "$value": "{leaf.300}"
+  },
+  "accent-ink": {
+    "$value": "{leaf.800}"
+  },
+  "due": {
+    "$value": "{clay.300}"
+  },
+  "due-ink": {
+    "$value": "{sand.950}"
+  }
+}

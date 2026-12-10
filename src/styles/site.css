@@ -161,3 +161,14 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
   nav a { font-size: .875rem; }
   .map-ref { font-size: .875rem; }
 }
+
+/* Screenshots in walkthroughs */
+.prose .shot { margin: 1.5rem 0; }
+.prose .shot img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: .5rem; box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
+.prose .shot figcaption { margin-top: .55rem; color: var(--muted); font-size: .9rem; }
+.prose .shot-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
+.prose .shot-pair img { max-width: 20rem; }
+.prose .steps-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; padding: 0; list-style: none; }
+.prose .steps-strip li { padding: .8rem 1rem; border: 1px solid var(--border); border-radius: .5rem; }
+.prose .steps-strip strong { display: block; }
+@media (max-width: 40rem) { .prose .steps-strip { grid-template-columns: 1fr; } }

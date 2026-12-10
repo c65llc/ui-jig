@@ -23,4 +23,6 @@ The `shipped-unseen` rule fails a change that moves a ruling to `ruled`, or a sc
 
 ## Try it
 
+See the whole workflow in screenshots in [From design system to enforced UI](/walkthroughs/end-to-end/#7-record-the-decisions-in-gantry): record rulings that cite tokens, components and screens, attach evidence, and enforce them with a gate.
+
 In the [defect walkthrough](/walkthroughs/review/), break the cart’s Continue link, run the gate, and close the defect against a named check. The [rename walkthrough](/walkthroughs/rename/) shows what Gantry reports when a cross-tool reference goes stale.

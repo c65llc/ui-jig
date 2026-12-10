@@ -1,0 +1,23 @@
+/* Page chrome: reads semantic tokens only. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--text-body);
+  font-size: var(--text-md);
+}
+.page { max-width: 40rem; margin: 0 auto; padding: var(--gap-lg) var(--gap-md); display: grid; gap: var(--gap-md); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-sm); }
+.bar h1 { margin: 0; font-size: var(--text-title); font-weight: var(--text-strong); }
+.back { color: var(--accent); text-decoration: none; font-weight: var(--text-strong); }
+.muted { color: var(--ink-muted); font-size: var(--text-sm); }
+.field { display: grid; gap: var(--gap-sm); font-size: var(--text-sm); }
+.field input, .field select {
+  font: inherit; font-size: var(--text-md); color: var(--ink);
+  background: var(--surface-raised); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: var(--gap-sm) var(--gap-md);
+}
+.history { list-style: none; margin: 0; padding: 0; }
+.history li { padding: var(--gap-sm) 0; border-bottom: 1px solid var(--border); }
+.form { display: grid; gap: var(--gap-md); }
