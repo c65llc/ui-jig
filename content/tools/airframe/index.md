@@ -21,4 +21,6 @@ List the project's HTML design comps under `comps:` in `airframe.yaml`, and lint
 
 ## Try it
 
+See the whole workflow in screenshots in [From design system to enforced UI](/walkthroughs/end-to-end/#1-start-the-design-system): start a design system with `airframe init`, set contrast and touch-size guardrails, and build a component toolkit.
+
 In the [checkout walkthrough](/walkthroughs/checkout/#wire-up-the-token-in-airframe), inspect one dimension token, locate its CSS consumer, and check that the emitted CSS matches the source. The [rename walkthrough](/walkthroughs/rename/) shows the boundary between Airframe’s managed files and the Gantry ruling.

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My plants · Greenhouse</title>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./styles/base.css">
+<link rel="stylesheet" href="./styles/button.css">
+<link rel="stylesheet" href="./styles/plant-card.css">
+</head>
+<body>
+<main class="page">
+  <header class="bar">
+    <h1>My plants</h1>
+    <a class="button" data-region="add" href="./add/">Add plant</a>
+  </header>
+  <p class="muted" data-region="summary">2 of 4 plants need water today</p>
+  <ul class="plants" data-region="plants">
+    <li><a class="plant-card" href="./plant/"><span><strong>Monstera</strong><span class="muted">Monstera deliciosa · every 7 days</span></span><span class="due-badge">Water today</span></a></li>
+    <li><a class="plant-card" href="./plant/"><span><strong>Fiddle-leaf fig</strong><span class="muted">Ficus lyrata · every 10 days</span></span><span class="due-badge">Water today</span></a></li>
+    <li><a class="plant-card" href="./plant/"><span><strong>Snake plant</strong><span class="muted">Dracaena trifasciata · in 9 days</span></span></a></li>
+    <li><a class="plant-card" href="./plant/"><span><strong>Pothos</strong><span class="muted">Epipremnum aureum · in 3 days</span></span></a></li>
+  </ul>
+</main>
+</body>
+</html>

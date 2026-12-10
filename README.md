@@ -14,9 +14,9 @@ pnpm build
 pnpm preview
 ```
 
-Sagegrouse validates `content/home`, `content/tools`, and `content/walkthroughs` against `sagegrouse.config.ts`. Each entry has its own directory with an `index.md`. Production builds write static pages, the runnable checkout demo, and its downloadable source bundle into `dist/`.
+Sagegrouse validates `content/home`, `content/tools`, and `content/walkthroughs` against `sagegrouse.config.ts`. Each entry has its own directory with an `index.md`. Production builds write static pages, the runnable checkout and Greenhouse demos, and their downloadable source bundles into `dist/`.
 
-The [checkout example](examples/checkout/) includes all three tool configs, generated files, and a runnable regression gate.
+The [checkout example](examples/checkout/) includes all three tool configs, generated files, and a runnable regression gate. The [Greenhouse example](examples/greenhouse/) is the larger project behind the screenshot walkthrough: a design system with components, three themed screens and two flows, and rulings enforced by a gate.
 
 ## Suite icons
 

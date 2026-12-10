@@ -1,7 +1,7 @@
 ---
 title: Rename a token safely
 description: Change an Airframe token, see the stale citation Gantry catches, and verify the updated design records together.
-order: 3
+order: 4
 ---
 
 ## Preview the token rename

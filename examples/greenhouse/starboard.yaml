@@ -1,0 +1,13 @@
+version: 1
+content: docs/flows
+platforms:
+  web:
+    formFactors: [web-narrow, web-wide]
+    roots: [web]
+    screenFiles: [index.html]
+areas: [plants]
+design:
+  path: .
+  tokens:
+    font: text-body
+    text-size: text-sm

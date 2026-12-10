@@ -1,0 +1,8 @@
+id: button
+noun: Button
+ruling: "@ruling:primary-button"
+tokens: [button-bg, button-ink, button-target, button-radius]
+owners: [web/styles/button.css]
+implementations:
+  web: web/styles/button.css
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"

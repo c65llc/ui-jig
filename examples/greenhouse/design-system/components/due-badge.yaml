@@ -1,0 +1,8 @@
+id: due-badge
+noun: Due badge
+ruling: "@ruling:watering-due"
+tokens: [due-badge-bg, due-badge-ink]
+owners: [web/styles/plant-card.css]
+implementations:
+  web: web/styles/plant-card.css
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"

@@ -1,0 +1,8 @@
+id: plant-card
+noun: Plant card
+ruling: "@ruling:plant-card"
+tokens: [plant-card-bg, plant-card-radius, plant-card-pad]
+owners: [web/styles/plant-card.css]
+implementations:
+  web: web/styles/plant-card.css
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"
