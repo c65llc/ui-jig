@@ -117,14 +117,14 @@ plants.list:
 Open the folder in the [Starboard app](https://starboard.uijig.com/app/). The screen editor draws the layout. You can add, move and relabel regions there, and it writes the changes back to `screens.yaml`.
 
 <figure class="shot">
-  <a href="/walkthroughs/suite/starboard-screen.webp"><img src="/walkthroughs/suite/starboard-screen.webp" width="1600" height="1000" alt="Starboard's screen editor showing My plants: the wireframe with app-bar, summary and plant cards, the region palette, and the layout tree with the screen's settings."></a>
-  <figcaption>Starboard › Screens. The wireframe of My plants, drawn in the design system’s surface, ink, type, spacing and corners.</figcaption>
+  <a href="/walkthroughs/suite/starboard-screen.webp"><img src="/walkthroughs/suite/starboard-screen.webp" width="1600" height="1000" alt="Starboard's screen editor showing My plants: the wireframe with a tinted app bar, a green Add plant button, the summary text and two plant cards, beside the region palette and the layout tree."></a>
+  <figcaption>Starboard › Screens. The wireframe of My plants in the design system: the primary action filled with the accent, the bar tinted, the cards on the surface.</figcaption>
 </figure>
 
-A wireframe stays a wireframe: regions are boxes, so the structure is what you review. The **Wireframe theme** switcher redraws every wireframe in any appearance and density the design system defines. `starboard render --theme plants.list` does the same from the CLI.
+A themed wireframe uses the design system’s colours, type, spacing and corners. Primary actions are filled with the accent, other actions are outlined in it, bars and tabs are tinted, and cards sit on the surface. Region names stay on the drawing, so it still reads as a wireframe whose structure you review. The **Wireframe theme** switcher redraws every wireframe in any appearance and density the design system defines. `starboard render --theme plants.list` does the same from the CLI.
 
 <figure class="shot">
-  <a href="/walkthroughs/suite/starboard-gallery-dark.webp"><img src="/walkthroughs/suite/starboard-gallery-dark.webp" width="1600" height="875" alt="Starboard's Gallery with the wireframe theme set to dark: the three Greenhouse screens drawn on the design system's dark surface, and the two flows."></a>
+  <a href="/walkthroughs/suite/starboard-gallery-dark.webp"><img src="/walkthroughs/suite/starboard-gallery-dark.webp" width="1600" height="875" alt="Starboard's Gallery with the wireframe theme set to dark: the three Greenhouse screens drawn on the design system's dark surface with light green primary actions, and the two flows."></a>
   <figcaption>Starboard › Gallery, with the wireframe theme switched to dark.</figcaption>
 </figure>
 

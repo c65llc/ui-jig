@@ -24,7 +24,7 @@ Open this folder in the [Airframe](https://airframe.uijig.com/app/), [Starboard]
 The example was verified with these tool source revisions.
 
 - [Airframe](https://github.com/c65llc/airframe/tree/691bfab153b1dd11c850d26e8f1db87a22552520)
-- [Starboard](https://github.com/c65llc/starboard/tree/76cc88ce0a6696e1da2d2ace550a8cadbd87f4e6)
+- [Starboard](https://github.com/c65llc/starboard/tree/38f1225afec0e34b7077fb0fde0ea4bb59f64a90)
 - [Gantry](https://github.com/c65llc/gantry/tree/625e80b0a96af818a9ab410b4eb34ee5df707204)
 
 ## Find the sources
