@@ -1,0 +1,11 @@
+id: button
+noun: Button
+description: "A filled primary pill, or a quiet text action."
+ruling: "@ruling:primary-button"
+tokens: [button-bg, button-ink, button-quiet-ink, button-target, button-radius]
+owners: [web/styles/button.css, src/ios/Ninefold/Components/Buttons.swift, src/android/app/src/main/kotlin/components/Buttons.kt]
+implementations:
+  web: web/styles/button.css
+  apple: src/ios/Ninefold/Components/Buttons.swift
+  android: src/android/app/src/main/kotlin/components/Buttons.kt
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"

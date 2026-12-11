@@ -1,0 +1,526 @@
+{
+  "cell": {
+    "bg": {
+      "$type": "color",
+      "$value": "{surface}",
+      "$description": "An empty or filled cell at rest.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell"
+        }
+      }
+    },
+    "given-ink": {
+      "$type": "color",
+      "$value": "{ink}",
+      "$description": "A digit the puzzle gave: it cannot change.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell"
+        }
+      }
+    },
+    "entry-ink": {
+      "$type": "color",
+      "$value": "{accent-strong}",
+      "$description": "A digit you entered.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell"
+        }
+      }
+    },
+    "note-ink": {
+      "$type": "color",
+      "$value": "{ink-muted}",
+      "$description": "A pencil mark.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell"
+        }
+      }
+    },
+    "selected-bg": {
+      "$type": "color",
+      "$value": "{accent-soft}",
+      "$description": "The cell you are on.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell"
+        }
+      }
+    },
+    "peer-veil": {
+      "$type": "color",
+      "$value": "{accent-veil}",
+      "$description": "Laid over the cells that share a row, column or box with the selected cell.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell"
+        }
+      }
+    },
+    "match-bg": {
+      "$type": "color",
+      "$value": "{accent-soft}",
+      "$description": "Every other cell holding the selected digit.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell"
+        }
+      }
+    },
+    "conflict-ink": {
+      "$type": "color",
+      "$value": "{danger}",
+      "$description": "A digit that repeats in its row, column or box.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell"
+        }
+      }
+    },
+    "conflict-bg": {
+      "$type": "color",
+      "$value": "{danger-soft}",
+      "$description": "Behind a conflicting digit.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell"
+        }
+      }
+    },
+    "hint-bg": {
+      "$type": "color",
+      "$value": "{hint-soft}",
+      "$description": "The cell a hint points at.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell"
+        }
+      }
+    },
+    "solved-bg": {
+      "$type": "color",
+      "$value": "{success-soft}",
+      "$description": "A row, column or box the moment it is complete.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell"
+        }
+      }
+    },
+    "digit-size": {
+      "$type": "dimension",
+      "$value": "{digit-md}",
+      "$description": "A digit in a cell.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell",
+          "density": {
+            "compact": "{digit-sm}",
+            "standard": "{digit-md}",
+            "relaxed": "{digit-lg}"
+          }
+        }
+      }
+    },
+    "note-size": {
+      "$type": "dimension",
+      "$value": "{text-note}",
+      "$description": "A pencil mark in a cell.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "cell",
+          "densityReason": "Pencil marks are already as small as they can be read; a third of the cell at every density."
+        }
+      }
+    }
+  },
+  "board": {
+    "frame": {
+      "$type": "color",
+      "$value": "{border-strong}",
+      "$description": "The lines around the board and between its nine boxes.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "board"
+        }
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{border}",
+      "$description": "The hairline between cells.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "board"
+        }
+      }
+    },
+    "frame-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "The box lines.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "board",
+          "densityReason": "The box lines are what make a sudoku readable; they never thin."
+        }
+      }
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "The cell hairlines.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "board",
+          "densityReason": "A hairline is one device pixel at every density."
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-md}",
+      "$description": "The board's corners.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "board",
+          "density": {
+            "compact": "{radius-sm}",
+            "standard": "{radius-md}",
+            "relaxed": "{radius-lg}"
+          }
+        }
+      }
+    },
+    "max": {
+      "$type": "dimension",
+      "$value": {
+        "value": 560,
+        "unit": "px"
+      },
+      "$description": "The widest the board grows on a large screen.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "board",
+          "density": {
+            "compact": 480,
+            "standard": 560,
+            "relaxed": 640
+          }
+        }
+      }
+    }
+  },
+  "key": {
+    "bg": {
+      "$type": "color",
+      "$value": "{surface-raised}",
+      "$description": "A keypad key.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "key"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{accent-strong}",
+      "$description": "A key's digit.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "key"
+        }
+      }
+    },
+    "count-ink": {
+      "$type": "color",
+      "$value": "{ink-muted}",
+      "$description": "How many of that digit are left to place.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "key"
+        }
+      }
+    },
+    "done-ink": {
+      "$type": "color",
+      "$value": "{border}",
+      "$description": "A key whose digit is all placed.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "key"
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 52,
+        "unit": "px"
+      },
+      "$description": "The smallest a key may be in either direction.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "key",
+          "density": {
+            "compact": 44,
+            "standard": 52,
+            "relaxed": 60
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-md}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "key",
+          "density": {
+            "compact": "{radius-sm}",
+            "standard": "{radius-md}",
+            "relaxed": "{radius-lg}"
+          }
+        }
+      }
+    }
+  },
+  "tool": {
+    "ink": {
+      "$type": "color",
+      "$value": "{ink}",
+      "$description": "An undo, erase, notes or hint tool.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "tool"
+        }
+      }
+    },
+    "on-bg": {
+      "$type": "color",
+      "$value": "{accent}",
+      "$description": "A tool that is switched on (notes).",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "tool"
+        }
+      }
+    },
+    "on-ink": {
+      "$type": "color",
+      "$value": "{accent-ink}",
+      "$description": "The label of a tool that is on.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "tool"
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "The smallest a tool may be.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "tool",
+          "density": {
+            "compact": 44,
+            "standard": 48,
+            "relaxed": 56
+          }
+        }
+      }
+    }
+  },
+  "button": {
+    "bg": {
+      "$type": "color",
+      "$value": "{accent}",
+      "$description": "A primary action.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{accent-ink}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "quiet-ink": {
+      "$type": "color",
+      "$value": "{accent}",
+      "$description": "A secondary action's label, on the surface.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "The smallest a button may be.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button",
+          "density": {
+            "compact": 44,
+            "standard": 48,
+            "relaxed": 56
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-pill}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button",
+          "densityReason": "Buttons are pills at every density."
+        }
+      }
+    }
+  },
+  "chip": {
+    "bg": {
+      "$type": "color",
+      "$value": "{surface-raised}",
+      "$description": "A difficulty choice.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "chip"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{ink}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "chip"
+        }
+      }
+    },
+    "on-bg": {
+      "$type": "color",
+      "$value": "{ink}",
+      "$description": "The chosen difficulty.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "chip"
+        }
+      }
+    },
+    "on-ink": {
+      "$type": "color",
+      "$value": "{surface}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "chip"
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "chip",
+          "density": {
+            "compact": 44,
+            "standard": 44,
+            "relaxed": 52
+          }
+        }
+      }
+    }
+  },
+  "timer": {
+    "ink": {
+      "$type": "color",
+      "$value": "{ink-muted}",
+      "$description": "The running time and mistake count.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "timer"
+        }
+      }
+    },
+    "paused-ink": {
+      "$type": "color",
+      "$value": "{hint}",
+      "$description": "The time while paused.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "timer"
+        }
+      }
+    }
+  }
+}

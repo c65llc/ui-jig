@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="892" viewBox="0 0 438 892" role="img" aria-label="Board — phone">
+<title>Board — phone</title>
+<rect class="card" x="0" y="0" width="438" height="892" fill="#FFFFFF"/>
+<rect class="region" x="38" y="38" width="362" height="48" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="51" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">app-bar</text>
+<text class="name" x="394" y="48" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">app-bar</text>
+<rect class="region" x="42" y="54" width="82.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="72" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Home</text>
+<text class="name" x="118.5" y="64" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">back</text>
+<rect class="region" x="132.5" y="54" width="82.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="140.5" y="72" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Med…</text>
+<text class="name" x="209" y="64" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">title</text>
+<rect class="region" x="223" y="56" width="82.5" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="231" y="72" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">4:12</text>
+<text class="name" x="299.5" y="66" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">timer</text>
+<rect class="region" x="313.5" y="54" width="82.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="321.5" y="72" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Pau…</text>
+<text class="name" x="390" y="64" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pause</text>
+<defs><clipPath id="sb-clip"><rect x="38" y="94" width="362" height="760"/></clipPath></defs>
+<g clip-path="url(#sb-clip)">
+<rect class="region" x="38" y="94" width="362" height="240" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="107" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">board</text>
+<text class="name" x="394" y="104" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board</text>
+<rect class="region" x="40" y="112" width="118" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="152" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="name" x="152" y="122" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-1</text>
+<rect class="region" x="160" y="112" width="118" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="168" y="152" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="name" x="272" y="122" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-2</text>
+<rect class="region" x="280" y="112" width="118" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="288" y="152" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="name" x="392" y="122" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-3</text>
+<rect class="region" x="40" y="186" width="118" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="226" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="name" x="152" y="196" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-4</text>
+<rect class="region" x="160" y="186" width="118" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="168" y="226" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Sele…</text>
+<text class="name" x="272" y="196" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-5</text>
+<rect class="region" x="280" y="186" width="118" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="288" y="226" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="name" x="392" y="196" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-6</text>
+<rect class="region" x="40" y="260" width="118" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="300" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="name" x="152" y="270" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-7</text>
+<rect class="region" x="160" y="260" width="118" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="168" y="300" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="name" x="272" y="270" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-8</text>
+<rect class="region" x="280" y="260" width="118" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="288" y="300" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="name" x="392" y="270" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-9</text>
+<rect class="region" x="38" y="342" width="362" height="186" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="355" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">status</text>
+<text class="name" x="394" y="352" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">status</text>
+<rect class="region" x="42" y="358" width="143" height="166" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="445" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Mistakes 0</text>
+<text class="name" x="179" y="368" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">mistakes</text>
+<rect class="region" x="290.5" y="358" width="105.5" height="166" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="298.5" y="445" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Hints 0</text>
+<text class="name" x="390" y="368" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">hints</text>
+<rect class="region" x="38" y="536" width="362" height="56" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="568" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Only 8 fits row 3 column 2</text>
+<text class="name" x="394" y="546" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">message</text>
+<rect class="region" x="38" y="600" width="362" height="186" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="613" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">tools</text>
+<text class="name" x="394" y="610" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tools</text>
+<rect class="region" x="42" y="616" width="85.5" height="166" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="121.5" y="626" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tools/undo</text>
+<rect class="region" x="131.5" y="616" width="85.5" height="166" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="211" y="626" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tools/erase</text>
+<rect class="region" x="221" y="616" width="85.5" height="166" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="300.5" y="626" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tools/notes</text>
+<rect class="region" x="310.5" y="616" width="85.5" height="166" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="390" y="626" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tools/hint</text>
+<rect class="region" x="38" y="794" width="362" height="60" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="807" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">keypad</text>
+<text class="name" x="394" y="804" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">keypad</text>
+<rect class="region" x="42" y="810" width="36" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="72" y="820" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">keypad/key-1</text>
+<rect class="region" x="82" y="810" width="36" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="111.5" y="820" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">keypad/key-2</text>
+<rect class="region" x="121.5" y="810" width="36" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="151.5" y="820" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">keypad/key-3</text>
+<rect class="region" x="161.5" y="810" width="36" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="191" y="820" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">keypad/key-4</text>
+<rect class="region" x="201" y="810" width="36" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="231" y="820" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">keypad/key-5</text>
+<rect class="region" x="241" y="810" width="36" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="270.5" y="820" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">keypad/key-6</text>
+<rect class="region" x="280.5" y="810" width="36" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="310.5" y="820" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">keypad/key-7</text>
+<rect class="region" x="320.5" y="810" width="36" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="350" y="820" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">keypad/key-8</text>
+<rect class="region" x="360" y="810" width="36" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="390" y="820" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">keypad/key-9</text>
+</g>
+<rect class="frame" x="24" y="24" width="390" height="844" rx="28" fill="none" stroke="#9A9A92" stroke-width="2"/>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="892" viewBox="0 0 438 892" role="img" aria-label="Solved — phone">
+<title>Solved — phone</title>
+<rect class="card" x="0" y="0" width="438" height="892" fill="#FFFFFF"/>
+<rect class="parent" x="38" y="38" width="362" height="48" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="94" width="362" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="174" width="362" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="254" width="362" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="334" width="362" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="414" width="362" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="494" width="362" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="574" width="362" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="654" width="362" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="734" width="362" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="scrim" x="24" y="24" width="390" height="844" rx="28" fill="#808080" fill-opacity="0.4"/>
+<rect class="panel" x="63" y="220" width="312" height="452" rx="12" fill="#FFFFFF" stroke="#9A9A92" stroke-width="2"/>
+<defs><clipPath id="sb-clip"><rect x="71" y="228" width="296" height="436"/></clipPath></defs>
+<g clip-path="url(#sb-clip)">
+<rect class="region" x="71" y="228" width="296" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="79" y="252" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Solved</text>
+<text class="name" x="361" y="238" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">title</text>
+<rect class="region" x="71" y="276" width="296" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="79" y="300" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">6:24</text>
+<text class="name" x="361" y="286" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">time</text>
+<rect class="region" x="71" y="324" width="296" height="56" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="79" y="356" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">New best time</text>
+<text class="name" x="361" y="334" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">best-badge</text>
+<rect class="region" x="71" y="388" width="296" height="124" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="79" y="401" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">stats</text>
+<text class="name" x="361" y="398" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">stats</text>
+<rect class="region" x="75" y="404" width="90.5" height="104" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="83" y="417" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">mi…</text>
+<text class="name" x="159.5" y="414" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">mistakes</text>
+<rect class="region" x="83" y="428" width="74.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="151.5" y="438" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">mistakes/value</text>
+<rect class="region" x="83" y="476" width="74.5" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="151.5" y="486" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">mistakes/caption</text>
+<rect class="region" x="173.5" y="404" width="90.5" height="104" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="181.5" y="417" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">hints</text>
+<text class="name" x="258.5" y="414" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">hints</text>
+<rect class="region" x="181.5" y="428" width="74.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="250.5" y="438" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">hints/value</text>
+<rect class="region" x="181.5" y="476" width="74.5" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="250.5" y="486" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">hints/caption</text>
+<rect class="region" x="272.5" y="404" width="90.5" height="104" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="280.5" y="417" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">best</text>
+<text class="name" x="357" y="414" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">best</text>
+<rect class="region" x="280.5" y="428" width="74.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="349" y="438" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">best/value</text>
+<rect class="region" x="280.5" y="476" width="74.5" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="349" y="486" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">best/caption</text>
+<rect class="region" x="71" y="520" width="296" height="48" rx="4" fill="#C9C9C1" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="79" y="548" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Next puzzle</text>
+<text class="name" x="361" y="530" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">new-game</text>
+<rect class="region" x="71" y="576" width="296" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="79" y="600" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Share</text>
+<text class="name" x="361" y="586" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">share</text>
+<rect class="region" x="71" y="624" width="296" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="79" y="648" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Home</text>
+<text class="name" x="361" y="634" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">home</text>
+</g>
+<rect class="frame" x="24" y="24" width="390" height="844" rx="28" fill="none" stroke="#9A9A92" stroke-width="2"/>
+</svg>

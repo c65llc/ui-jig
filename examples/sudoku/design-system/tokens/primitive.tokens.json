@@ -1,0 +1,1295 @@
+{
+  "paper": {
+    "$type": "color",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.58,
+          0.022,
+          75
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "50": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{paper.500}",
+        "components": [
+          0.985,
+          "c * 0.25",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{paper.500}",
+        "components": [
+          0.96,
+          "c * 0.4",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{paper.500}",
+        "components": [
+          0.91,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{paper.500}",
+        "components": [
+          0.82,
+          "c * 0.8",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "400": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{paper.500}",
+        "components": [
+          0.7,
+          "c * 0.95",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{paper.500}",
+        "components": [
+          0.48,
+          "c * 1",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{paper.500}",
+        "components": [
+          0.4,
+          "c * 0.95",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{paper.500}",
+        "components": [
+          0.3,
+          "c * 0.8",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{paper.500}",
+        "components": [
+          0.22,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "950": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{paper.500}",
+        "components": [
+          0.16,
+          "c * 0.5",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "indigo": {
+    "$type": "color",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.56,
+          0.17,
+          272
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "50": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.985,
+          "c * 0.25",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.96,
+          "c * 0.4",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.91,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.82,
+          "c * 0.8",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "400": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.7,
+          "c * 0.95",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.48,
+          "c * 1",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.4,
+          "c * 0.95",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.3,
+          "c * 0.8",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.22,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "950": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.16,
+          "c * 0.5",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "coral": {
+    "$type": "color",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6,
+          0.19,
+          27
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "50": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.985,
+          "c * 0.25",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.96,
+          "c * 0.4",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.91,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.82,
+          "c * 0.8",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "400": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.7,
+          "c * 0.95",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.48,
+          "c * 1",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.4,
+          "c * 0.95",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.3,
+          "c * 0.8",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.22,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "950": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.16,
+          "c * 0.5",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "mint": {
+    "$type": "color",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.62,
+          0.13,
+          165
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "50": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{mint.500}",
+        "components": [
+          0.985,
+          "c * 0.25",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{mint.500}",
+        "components": [
+          0.96,
+          "c * 0.4",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{mint.500}",
+        "components": [
+          0.91,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{mint.500}",
+        "components": [
+          0.82,
+          "c * 0.8",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "400": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{mint.500}",
+        "components": [
+          0.7,
+          "c * 0.95",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{mint.500}",
+        "components": [
+          0.48,
+          "c * 1",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{mint.500}",
+        "components": [
+          0.4,
+          "c * 0.95",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{mint.500}",
+        "components": [
+          0.3,
+          "c * 0.8",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{mint.500}",
+        "components": [
+          0.22,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "950": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{mint.500}",
+        "components": [
+          0.16,
+          "c * 0.5",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "amber": {
+    "$type": "color",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.75,
+          0.15,
+          75
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "50": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.985,
+          "c * 0.25",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.96,
+          "c * 0.4",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.91,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.82,
+          "c * 0.8",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "400": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.7,
+          "c * 0.95",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.48,
+          "c * 1",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.4,
+          "c * 0.95",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.3,
+          "c * 0.8",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.22,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "950": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.16,
+          "c * 0.5",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "ink": {
+    "$type": "color",
+    "veil": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.25,
+          0.03,
+          272
+        ],
+        "alpha": 0.12
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "7": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "round": {
+    "$type": "dimension",
+    "sm": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "pill": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "12": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "14": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "16": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "20": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "24": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "28": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "34": {
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "font": {
+    "rounded": {
+      "$type": "fontFamily",
+      "$value": [
+        "SF Pro Rounded",
+        "ui-rounded",
+        "Nunito",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "text": {
+      "$type": "fontFamily",
+      "$value": [
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "regular": {
+      "$type": "fontWeight",
+      "$value": "normal",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "semibold": {
+      "$type": "fontWeight",
+      "$value": "semi-bold",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "bold": {
+      "$type": "fontWeight",
+      "$value": "bold",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "tempo": {
+    "quick": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "settle": {
+      "$type": "duration",
+      "$value": {
+        "value": 320,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "spring": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.34,
+        1.56,
+        0.64,
+        1
+      ],
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "lift": {
+    "$type": "shadow",
+    "$value": [
+      {
+        "color": {
+          "colorSpace": "oklch",
+          "components": [
+            0.25,
+            0.03,
+            272
+          ],
+          "alpha": 0.08
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      {
+        "color": {
+          "colorSpace": "oklch",
+          "components": [
+            0.25,
+            0.03,
+            272
+          ],
+          "alpha": 0.1
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -4,
+          "unit": "px"
+        }
+      }
+    ],
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "primitive"
+      }
+    }
+  }
+}

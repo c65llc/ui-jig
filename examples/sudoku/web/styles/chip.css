@@ -1,0 +1,10 @@
+/* Difficulty choices and segmented settings. */
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-xs); }
+.chip {
+  flex: 1;
+  min-height: var(--chip-target); padding: 0 var(--gap-sm);
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--chip-bg); color: var(--chip-ink);
+  font-size: var(--text-sm); font-weight: var(--weight-strong);
+}
+.chip[aria-checked='true'] { background: var(--chip-on-bg); color: var(--chip-on-ink); }
