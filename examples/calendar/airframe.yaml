@@ -1,0 +1,117 @@
+# Almanac Calendar's tokens: the Almanac design base (examples/almanac-design),
+# pinned at a commit and vendored into .airframe/base/almanac/, emitted for
+# every platform the app ships on.
+version: 1
+content: design-system
+extends:
+  name: almanac
+  repo: .
+  commit: df66591d3ebade2712c194748750d67b02a1ffa3
+  path: examples/almanac-design
+modes:
+  appearance: {values: [light, dark], binding: runtime, web: {light: ":root", dark: ["@media (prefers-color-scheme: dark) :root:not([data-theme='light'])", ":root[data-theme='dark']"]}}
+  contrast: {values: [standard, high], base: standard, binding: runtime, web: {attr: data-contrast, also: {high: "@media (prefers-contrast: more)"}}}
+  density: {values: [compact, standard, touch], base: standard, binding: runtime, web: {attr: data-density, also: {touch: "@media (pointer: coarse)"}}}
+platforms:
+  # The runnable demo in web/, which draws the app as each platform would.
+  web:
+    emit: [css]
+    out: {css: web/tokens.css}
+    consumers: ["web/**/*.css"]
+    options:
+      declarations:
+        base: {color-scheme: light}
+        "appearance:dark": {color-scheme: dark}
+  # macOS and iOS share one Swift file and one asset catalog.
+  apple:
+    emit: [swift, colorsets]
+    out: {swift: src/apple/Generated/AlmanacTokens.swift, colorsets: src/apple/Generated/Assets.xcassets/Tokens/}
+    consumers: ["src/macos/**/*.swift", "src/ios/**/*.swift"]
+    options: {accentColor: accent}
+  android:
+    emit: [kotlin]
+    out: {kotlin: src/android/generated/AlmanacTokens.kt}
+    consumers: ["src/android/app/**/*.kt"]
+    options:
+      package: com.example.almanac.calendar.design
+      material3Scheme: {primary: accent, onPrimary: accent-ink, error: danger, onError: danger-ink, surface: surface, onSurface: ink}
+  windows:
+    emit: [xaml]
+    # The primitives are inlined, so a high-contrast theme maps only what the views read.
+    tokens:
+      exclude: [slate-*, indigo-*, red-*, coral-*, amber-*, sage-*, teal-*, sky-*, violet-*]
+    out: {xaml: src/windows/Generated/AlmanacTokens.xaml}
+    consumers: ["src/windows/**/*.xaml"]
+    options:
+      highContrast:
+        accent: SystemColorHighlightColor
+        accent-hover: SystemColorHighlightColor
+        accent-ink: SystemColorHighlightTextColor
+        accent-veil: SystemColorHighlightColor
+        account-header-header-surface: SystemColorWindowColor
+        account-header-header-text: SystemColorWindowTextColor
+        account-header-sync-text: SystemColorWindowTextColor
+        border: SystemColorWindowTextColor
+        border-strong: SystemColorWindowTextColor
+        button-bg: SystemColorHighlightColor
+        button-bg-hover: SystemColorHighlightColor
+        button-label: SystemColorHighlightTextColor
+        button-quiet-label: SystemColorHotlightColor
+        checkbox-fill: SystemColorHighlightColor
+        checkbox-mark: SystemColorHighlightTextColor
+        checkbox-ring: SystemColorWindowTextColor
+        color-picker-amber-accent: SystemColorHighlightColor
+        color-picker-coral-accent: SystemColorHighlightColor
+        color-picker-sage-accent: SystemColorHighlightColor
+        color-picker-sky-accent: SystemColorHighlightColor
+        color-picker-teal-accent: SystemColorHighlightColor
+        color-picker-violet-accent: SystemColorHighlightColor
+        color-tag-ring: SystemColorWindowColor
+        danger: SystemColorHotlightColor
+        danger-ink: SystemColorWindowColor
+        date-badge-selected-bg: SystemColorHighlightColor
+        date-badge-today-bg: SystemColorHighlightColor
+        date-badge-today-ink: SystemColorHighlightTextColor
+        date-time-field-when-surface: SystemColorWindowColor
+        focus-ring: SystemColorHighlightColor
+        ink: SystemColorWindowTextColor
+        ink-faint: SystemColorGrayTextColor
+        ink-muted: SystemColorWindowTextColor
+        list-row-count-text: SystemColorWindowTextColor
+        list-row-row-surface: SystemColorWindowColor
+        list-row-row-text: SystemColorWindowTextColor
+        list-row-tag-surface: SystemColorHighlightColor
+        now-line: SystemColorHotlightColor
+        scrim: SystemColorWindowColor
+        search-bar-bar-surface: SystemColorWindowColor
+        sidebar: SystemColorWindowColor
+        sidebar-row-bg-selected: SystemColorHighlightColor
+        sidebar-row-count: SystemColorWindowTextColor
+        sidebar-row-label: SystemColorWindowTextColor
+        surface: SystemColorWindowColor
+        surface-raised: SystemColorWindowColor
+        surface-sunken: SystemColorWindowColor
+        tag-amber: SystemColorHighlightColor
+        tag-amber-bg: SystemColorWindowColor
+        tag-amber-ink: SystemColorWindowTextColor
+        tag-coral: SystemColorHighlightColor
+        tag-coral-bg: SystemColorWindowColor
+        tag-coral-ink: SystemColorWindowTextColor
+        tag-sage: SystemColorHighlightColor
+        tag-sage-bg: SystemColorWindowColor
+        tag-sage-ink: SystemColorWindowTextColor
+        tag-sky: SystemColorHighlightColor
+        tag-sky-bg: SystemColorWindowColor
+        tag-sky-ink: SystemColorWindowTextColor
+        tag-teal: SystemColorHighlightColor
+        tag-teal-bg: SystemColorWindowColor
+        tag-teal-ink: SystemColorWindowTextColor
+        tag-violet: SystemColorHighlightColor
+        tag-violet-bg: SystemColorWindowColor
+        tag-violet-ink: SystemColorWindowTextColor
+        view-switcher-bg: SystemColorWindowColor
+        view-switcher-label: SystemColorWindowTextColor
+        view-switcher-thumb: SystemColorWindowColor
+  # The token contract Starboard draws the wireframes in.
+  json:
+    emit: [json]

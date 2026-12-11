@@ -1,0 +1,21 @@
+id: button
+noun: Button
+description: "A push button: primary (filled with the accent, one per screen), bordered or plain."
+ruling: "@ruling:primary-action"
+tokens:
+  - button-bg
+  - button-bg-hover
+  - button-label
+  - button-quiet-label
+  - button-radius
+  - button-target
+variants:
+  - id: primary
+    description: "Filled with the accent."
+    tokens: [button-bg, button-bg-hover, button-label]
+  - id: quiet
+    description: "Bordered or plain, the label in the accent."
+    tokens: [button-quiet-label]
+# Calendar and Tasks read this component as a default; each names its own
+# owners and implementations in its components/<id>.yaml.
+shared: true

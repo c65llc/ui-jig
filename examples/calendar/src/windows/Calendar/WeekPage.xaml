@@ -1,0 +1,45 @@
+<!-- Almanac Calendar — Windows. Starboard screen calendar.week (Week): Seven days side by side, hour by hour, to see when there is room. -->
+<Page x:Class="Almanac.Calendar.Views.WeekPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Almanac.Calendar.Controls">
+    <StackPanel Background="{ThemeResource DesignSurface}" Padding="{StaticResource DesignPageInset}" Spacing="{StaticResource DesignGapMd}">
+        <StackPanel x:Name="Toolbar" Orientation="Horizontal" Spacing="{StaticResource DesignGapSm}">
+            <controls:ViewSwitcher x:Name="Views" />
+            <TextBlock x:Name="Title" Text="March 8 – 14, 2027" Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource DesignInk}" />
+            <Button x:Name="Today" Content="Today" />
+            <controls:AlmanacButton x:Name="Add" Content="New event" IsPrimary="True" />
+        </StackPanel>
+        <StackPanel x:Name="Window" Orientation="Horizontal" Spacing="{StaticResource DesignGapSm}">
+            <controls:CalendarSidebar x:Name="Side" />
+            <StackPanel x:Name="Week" Spacing="{StaticResource DesignGapSm}">
+                <StackPanel x:Name="AllDay" Orientation="Horizontal" Spacing="{StaticResource DesignGapSm}">
+                    <Border x:Name="Holiday" Background="{ThemeResource DesignSurfaceRaised}" CornerRadius="10" Padding="12"><StackPanel>
+                        <TextBlock Text="All-day · Spring break" />
+                    </StackPanel></Border>
+                </StackPanel>
+                <ScrollViewer x:Name="Hours"><StackPanel>
+                    <StackPanel x:Name="Days" Orientation="Horizontal" Spacing="{StaticResource DesignGapSm}">
+                        <StackPanel x:Name="HourLabels" Spacing="{StaticResource DesignGapSm}">
+                            <TextBlock x:Name="Nine" Text="9 AM" Foreground="{ThemeResource DesignInkMuted}" />
+                            <TextBlock x:Name="Ten" Text="10 AM" Foreground="{ThemeResource DesignInkMuted}" />
+                        </StackPanel>
+                        <StackPanel x:Name="Monday" Spacing="{StaticResource DesignGapSm}">
+                            <controls:EventChip x:Name="Standup" />
+                        </StackPanel>
+                        <StackPanel x:Name="Tuesday" Spacing="{StaticResource DesignGapSm}">
+                            <controls:EventChip x:Name="DesignReview" />
+                        </StackPanel>
+                        <StackPanel x:Name="Wednesday" Spacing="{StaticResource DesignGapSm}">
+                            <Rectangle x:Name="Now" Height="2" Fill="{ThemeResource DesignNowLine}" />
+                        </StackPanel>
+                        <StackPanel x:Name="Thursday" Spacing="{StaticResource DesignGapSm}">
+                        </StackPanel>
+                        <StackPanel x:Name="Friday" Spacing="{StaticResource DesignGapSm}">
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel></ScrollViewer>
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</Page>

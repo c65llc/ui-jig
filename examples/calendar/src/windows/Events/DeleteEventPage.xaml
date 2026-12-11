@@ -1,0 +1,15 @@
+<!-- Almanac Calendar — Windows. Starboard screen event.delete (Delete a repeating event): Asks whether deleting a repeating event removes this one or every one after it. -->
+<Page x:Class="Almanac.Calendar.Views.DeleteEventPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Almanac.Calendar.Controls">
+    <StackPanel Background="{ThemeResource DesignSurface}" Padding="{StaticResource DesignPageInset}" Spacing="{StaticResource DesignGapMd}">
+        <TextBlock x:Name="Question" Text="Delete “Standup”?" Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource DesignInk}" />
+        <TextBlock x:Name="Detail" Text="This is a repeating event." Foreground="{ThemeResource DesignInkMuted}" />
+        <StackPanel x:Name="Choices" Spacing="{StaticResource DesignGapSm}">
+            <Button x:Name="ThisOnly" Content="Delete this event only" />
+            <Button x:Name="AllFuture" Content="Delete all future events" />
+            <Button x:Name="Cancel" Content="Cancel" />
+        </StackPanel>
+    </StackPanel>
+</Page>
