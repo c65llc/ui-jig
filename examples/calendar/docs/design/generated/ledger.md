@@ -8,7 +8,7 @@ One row per pattern. Read its row before changing the UI it names.
 
 | Pattern | Owner | macOS | iOS and iPadOS | Android | Windows | Assertions | Open defects |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [A day with more events than fit](../rulings/more-events.md) | split | ✓ | ✓ | ✓ | ✓ | 4 | - |
+| [A day with more events than fit](../rulings/more-events.md) | split | ✓ | ✓ | ✓ | ✓ | 5 | - |
 | [Colour tags](../../../.gantry/base/almanac/docs/design/rulings/colour-tags.md) (base almanac) | system | ✓ | ✓ | ✓ | ✓ | 4 | - |
 | [Completing a task](../../../.gantry/base/almanac/docs/design/rulings/complete-a-task.md) (base almanac) | system | ✓ | ✓ | ✓ | ✓ | 4 | - |
 | [Deleting](../../../.gantry/base/almanac/docs/design/rulings/destructive-confirm.md) (base almanac) | split | ✓ | ✓ | ✓ | ✓ | 4 | - |

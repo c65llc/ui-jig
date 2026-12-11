@@ -1,0 +1,32 @@
+/* Almanac's sidebar row (components/sidebar-row.yaml): a calendar in the
+   source list, with its tag and a check that shows it is on. */
+
+.sidebar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  width: 100%;
+  min-height: var(--sidebar-row-target);
+  padding: 0 var(--gap-sm);
+  border: 0;
+  border-radius: var(--sidebar-row-radius);
+  background: transparent;
+  color: var(--sidebar-row-label);
+  text-align: left;
+}
+
+.sidebar-row:hover { background: var(--sidebar-row-bg-selected); }
+
+.sidebar-row__check {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 2px solid var(--tag);
+  border-radius: var(--radius-sm);
+}
+
+.sidebar-row[aria-pressed="true"] .sidebar-row__check { background: var(--tag); }
+.sidebar-row[aria-pressed="false"] .sidebar-row__label { color: var(--ink-faint); }
+.sidebar-row .color-tag { display: none; }
+.sidebar-row__label { flex: 1; }
+.sidebar-row__count { color: var(--sidebar-row-count); font-size: var(--text-sm); }

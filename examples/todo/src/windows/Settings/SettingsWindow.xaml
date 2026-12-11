@@ -1,0 +1,20 @@
+<!-- Almanac Tasks — Windows. Starboard screen settings.window (Settings): Where new tasks go, whether completed tasks are hidden, sounds, and the appearance. -->
+<Window x:Class="Almanac.Tasks.Views.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Almanac.Tasks.Controls">
+    <StackPanel Background="{ThemeResource DesignSurface}" Padding="{StaticResource DesignPageInset}" Spacing="{StaticResource DesignGapMd}">
+        <SelectorBar x:Name="Panes">
+            <SelectorBarItem Text="General" />
+            <SelectorBarItem Text="Accounts" />
+            <SelectorBarItem Text="Smart lists" />
+        </SelectorBar>
+        <StackPanel x:Name="General" Spacing="{StaticResource DesignGapSm}">
+            <controls:AccountHeader x:Name="Account" />
+            <TextBox x:Name="AddToTop" Header="Add new tasks on top" />
+            <TextBox x:Name="HideCompleted" Header="Hide completed tasks" />
+            <TextBox x:Name="Sound" Header="Completion sound" />
+            <TextBox x:Name="Density" Header="Row density" />
+        </StackPanel>
+    </StackPanel>
+</Window>

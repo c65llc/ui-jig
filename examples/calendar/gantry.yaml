@@ -1,4 +1,4 @@
-# The Almanac app's rulings. The shared ones (navigation, today, colour
+# Almanac Calendar's rulings. The shared ones (navigation, today, colour
 # tags and the rest) come from the Almanac base at a pinned commit; the
 # ones under docs/design/rulings/ are this app's own.
 version: 1

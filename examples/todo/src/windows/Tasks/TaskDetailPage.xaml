@@ -1,0 +1,25 @@
+<!-- Almanac Tasks — Windows. Starboard screen task.detail (Task): Everything about one task, its steps, My Day, the reminder, due date and notes, and the way to delete it. -->
+<Page x:Class="Almanac.Tasks.Views.TaskDetailPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Almanac.Tasks.Controls">
+    <StackPanel Background="{ThemeResource DesignSurface}" Padding="{StaticResource DesignPageInset}" Spacing="{StaticResource DesignGapMd}">
+        <StackPanel x:Name="AppBar" Orientation="Horizontal" Spacing="{StaticResource DesignGapSm}">
+            <Button x:Name="Back" Content="Back" />
+        </StackPanel>
+        <StackPanel x:Name="Summary" Orientation="Horizontal" Spacing="{StaticResource DesignGapSm}">
+            <Button x:Name="Check" Content="Complete" />
+            <TextBox x:Name="Title" Header="Oat milk" />
+            <Button x:Name="Star" Content="Important" />
+        </StackPanel>
+        <ListView x:Name="Steps" />
+        <Button x:Name="MyDay" Content="Add to My Day" />
+        <controls:DateTimeField x:Name="Due" />
+        <TextBox x:Name="Remind" Header="Remind me" />
+        <TextBox x:Name="Notes" Header="Notes" />
+        <StackPanel x:Name="Footer" Orientation="Horizontal" Spacing="{StaticResource DesignGapSm}">
+            <TextBlock x:Name="Created" Text="Created today" Foreground="{ThemeResource DesignInkMuted}" />
+            <Button x:Name="Delete" Content="Delete task" />
+        </StackPanel>
+    </StackPanel>
+</Page>

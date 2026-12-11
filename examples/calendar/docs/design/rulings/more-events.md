@@ -13,6 +13,7 @@ assertions:
   - {kind: ui-test, ref: AlmanacUITests.testMoreEvents, platform: ios}
   - {kind: ui-test, ref: AlmanacUiTest.moreEvents, platform: android}
   - {kind: ui-test, ref: AlmanacUiTests.MoreEvents, platform: windows}
+  - {kind: gate-check, ref: "calendar#tag-colours", platform: macos}
 ---
 
 A busy day never grows its cell or hides events silently: what does not fit is counted, and one more tap shows it all.
