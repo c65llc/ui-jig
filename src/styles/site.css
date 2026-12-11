@@ -172,3 +172,9 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
 .prose .steps-strip li { padding: .8rem 1rem; border: 1px solid var(--border); border-radius: .5rem; }
 .prose .steps-strip strong { display: block; }
 @media (max-width: 40rem) { .prose .steps-strip { grid-template-columns: 1fr; } }
+
+/* Live demos in walkthroughs: an example's running app, or a tool's web app opened on it (?demo=<name>) */
+.prose .demo { margin: 1.5rem 0; }
+.prose .demo-frame { display: block; width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--border); border-radius: .5rem; background: #fff; box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
+.prose .demo-frame.phone { max-width: 24rem; aspect-ratio: 390 / 844; margin: 0 auto; }
+.prose .demo figcaption { margin-top: .55rem; color: var(--muted); font-size: .9rem; }

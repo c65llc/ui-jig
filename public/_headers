@@ -1,0 +1,10 @@
+# Response headers for uijig.com's static assets (Workers static assets).
+# https://developers.cloudflare.com/workers/static-assets/headers/
+#
+# /demos/<name>.json is an example project as one document, which the
+# Starboard, Gantry and Airframe web apps (on their own *.uijig.com sites)
+# fetch when opened with ?demo=<name>. The examples are public, so any
+# origin may read them.
+/demos/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300

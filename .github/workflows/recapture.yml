@@ -1,0 +1,76 @@
+# Replays every walkthrough tour (content/walkthroughs/*/tour.yaml) against
+# the tools' web apps and opens a pull request with the screenshots that
+# changed. Run it by hand after a tool release or an example change.
+name: Recapture walkthroughs
+
+on:
+  workflow_dispatch:
+    inputs:
+      tour:
+        description: One article to recapture (its folder name); empty for all
+        required: false
+      starboard:
+        description: Starboard tag, branch or commit; empty for the latest release
+        required: false
+      gantry:
+        description: Gantry tag, branch or commit; empty for the latest release
+        required: false
+      airframe:
+        description: Airframe tag, branch or commit; empty for the latest release
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: recapture
+  cancel-in-progress: false
+
+jobs:
+  recapture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Build the tools' web apps
+        env:
+          REF_STARBOARD: ${{ inputs.starboard }}
+          REF_GANTRY: ${{ inputs.gantry }}
+          REF_AIRFRAME: ${{ inputs.airframe }}
+        run: sh scripts/tours/build-apps.sh
+      - name: Replay the tours
+        env:
+          TOUR: ${{ inputs.tour }}
+        run: |
+          if [ -n "$TOUR" ]; then node scripts/tours/capture.mjs --tour "$TOUR"; else node scripts/tours/capture.mjs; fi
+      - name: Open a pull request with the changed screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain public/walkthroughs)" ]; then
+            echo "Every screenshot is unchanged."
+            exit 0
+          fi
+          refs=$(for t in starboard gantry airframe; do printf -- '- %s %s\n' "$t" "$(cat .tours/apps/$t/.ref)"; done)
+          branch="recapture/$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add public/walkthroughs
+          git commit -m "docs(walkthroughs): recapture screenshots" -m "Built from:" -m "$refs"
+          git push origin "$branch"
+          gh api repos/${{ github.repository }}/pulls -f title="docs(walkthroughs): recapture screenshots" \
+            -f head="$branch" -f base="${{ github.event.repository.default_branch }}" \
+            -f body="$(printf 'Replayed the walkthrough tours with scripts/tours/capture.mjs. Tools built from:\n\n%s\n' "$refs")"
