@@ -224,7 +224,13 @@ async function shoot(browser, base, tour, shot, project) {
         async ({ h, files, blobs, name, tool }) => {
           const api = globalThis[h];
           if (tool === "gantry") await api.open(files, name, blobs);
-          else await api.open(files, name);
+          else if (tool === "starboard") {
+            // Starboard takes text only and only checks that a comp exists:
+            // an empty file stands in for each blob (as ?demo= does).
+            const withComps = { ...files };
+            for (const p of Object.keys(blobs)) withComps[p] ??= "";
+            await api.open(withComps, name);
+          } else await api.open(files, name);
         },
         { h: hook, files: project.files, blobs: project.blobs, name, tool: shot.app },
       );
