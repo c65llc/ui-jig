@@ -134,8 +134,14 @@ const actions = {
     render();
   },
   undo: () => {
-    const t = findTask(store.toast?.undo);
-    if (t) t.done = false;
+    const d = store.deleted;
+    if (store.toast?.undo === "deleted" && d) {
+      store.tasks.splice(d.at, 0, d.t);
+      store.deleted = null;
+    } else {
+      const t = findTask(store.toast?.undo);
+      if (t) t.done = false;
+    }
     store.toast = null;
     render();
   },
@@ -173,7 +179,7 @@ const actions = {
     const at = store.tasks.indexOf(t);
     store.tasks.splice(at, 1);
     store.deleted = { t, at };
-    toast(`Deleted “${t.title}”`, null);
+    toast(`Deleted “${t.title}”`, "deleted");
     go({ sheet: null, task: null });
   },
   "new-list": () => go({ sheet: "new-list" }),
