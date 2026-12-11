@@ -20,6 +20,11 @@ const fidelity = [
   { id: 'gantry', title: 'Compare with the comps', text: 'Gantry scores each capture against its comp as a gate, fails a screen shipped unseen, and shows the evidence in the pull request.' },
   { id: 'airframe', title: 'Model what comps repeat', text: 'Airframe reads HTML comps for repeated parts that no component models yet, and the tokens their styles read.' },
 ];
+const apps = [
+  { id: 'starboard', title: 'Lay out screens', text: 'Drag regions and widgets from a searchable library into every layout container a design tool has, or ask the agent to make the change.' },
+  { id: 'gantry', title: 'Review the ledger', text: 'Read each ruling across every platform, compare frames, and let the agent draft rulings and defects for you to approve.' },
+  { id: 'airframe', title: 'Edit tokens', text: 'Build palettes from OKLCH relative colours, check contrast over stacked layers, and share one base design system across apps.' },
+];
 const guides = (await getCollection('walkthroughs')).sort((a, b) => a.data.order - b.data.order);
 const { title, description, lead } = entry.data;
 ---
@@ -68,6 +73,16 @@ const { title, description, lead } = entry.data;
       <div class="guide-grid">
         {fidelity.map(({ id, title, text }) => (
           <a class="guide-card" href={`/tools/${id}/#visual-fidelity`}><h3>{title}</h3><p>{text}</p></a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="apps" class="walkthrough-section" aria-labelledby="apps-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="apps-title">Work in the apps</h2><p>Each tool has a web and desktop app with neutral, native chrome and an agent panel that uses your API key, or the Claude Code or Codex already on your computer. The desktop apps install their command and update themselves.</p></div>
+      <div class="guide-grid">
+        {apps.map(({ id, title, text }) => (
+          <a class="guide-card" href={`/tools/${id}/#in-the-app`}><h3>{title}</h3><p>{text}</p></a>
         ))}
       </div>
     </div>

@@ -17,7 +17,8 @@ const { Content, headings } = await render(entry);
   <h2 id="desktop-app">Desktop app</h2>
   <p>
     {entry.data.title} has a desktop app for macOS, Windows and Linux that opens a project folder and edits it in place.
-    It keeps itself up to date once installed.
+    It keeps itself up to date once installed, and its Install Command Line Tools menu item puts the command on your
+    <code>PATH</code>, kept at the app's version by every update.
   </p>
   <p>
     <a href={`${entry.data.website}/#download`}>Download and install the {entry.data.title} desktop app</a>: the

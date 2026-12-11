@@ -19,6 +19,12 @@ A component inventory entry links to the Gantry ruling that explains why the com
 
 List the project's HTML design comps under `comps:` in `airframe.yaml`, and lint warns about each chip, button, toolbar or other part a board repeats that no component models yet. `airframe extract` lists each repeated pattern with its properties and the token each one reads, or says it is hardcoded, including styles from the stylesheets the board links. Model those parts before the screens that need them.
 
+## In the app
+
+The web and desktop apps edit the same token files the CLI checks: tokens by tier and mode, the contrast matrix, components, a diff between git refs and a specimen, with a colour picker that writes OKLCH. Colours can be relative, derived from another token with OKLCH arithmetic as CSS's `oklch(from …)` does, or entered as hex. A contrast invariant can check text over a stack of translucent layers.
+
+An app's project can extend a base design system pinned at a commit, from another repository or a folder in one, so several apps share one set of tokens, components and invariants. The agent panel adds and fixes tokens with Airframe's own tools, through an API key or, in the desktop app, a coding agent already on your computer. See [Colours](https://github.com/c65llc/airframe/blob/main/docs/guides/colors.md) and [Extending a base project](https://airframe.uijig.com/guides/extends/).
+
 ## Try it
 
 See the whole workflow in screenshots in [From design system to enforced UI](/walkthroughs/end-to-end/#1-start-the-design-system): start a design system with `airframe init`, set contrast and touch-size guardrails, and build a component toolkit.
