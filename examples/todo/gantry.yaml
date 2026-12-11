@@ -1,0 +1,40 @@
+# Almanac Tasks' rulings. The shared ones (navigation, today, colour
+# tags and the rest) come from the Almanac base at a pinned commit; the
+# ones under docs/design/rulings/ are this app's own.
+version: 1
+extends:
+  name: almanac
+  repo: .
+  commit: df66591d3ebade2712c194748750d67b02a1ffa3
+  path: examples/almanac-design
+content: docs/design
+platforms:
+  macos:
+    label: macOS
+    tests: ["tests/macos/**/*.swift"]
+  ios:
+    label: iOS and iPadOS
+    tests: ["tests/ios/**/*.swift"]
+  android:
+    label: Android
+    tests: ["tests/android/**/*.kt"]
+  windows:
+    label: Windows
+    tests: ["tests/windows/**/*.cs"]
+appearances: [light, dark]
+ids:
+  defect:
+    prefix: "ALM-"
+    width: 3
+  pass:
+    width: 3
+rulings:
+  owners: [os, system, split]
+  required: [noun, owner, cells, assertion]
+defects:
+  severities: [blocking, polish, future]
+gates:
+  tasks:
+    run: node checks/tasks.mjs
+    checks: [check-target, tag-colours]
+airframe: [.]

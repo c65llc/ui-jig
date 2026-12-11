@@ -1,0 +1,70 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "widget": "list-row"
+    }
+  },
+  "list-row": {
+    "row": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius-sm}",
+        "$description": "The radius of region row in widget list-row.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "list-row"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{sidebar}",
+        "$description": "The surface of region row in widget list-row.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "list-row"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ink}",
+        "$description": "The text of region row in widget list-row.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "list-row"
+          }
+        }
+      }
+    },
+    "tag": {
+      "surface": {
+        "$type": "color",
+        "$value": "{tag-sky}",
+        "$description": "The surface of region tag in widget list-row.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "list-row"
+          }
+        }
+      }
+    },
+    "count": {
+      "text": {
+        "$type": "color",
+        "$value": "{ink-muted}",
+        "$description": "The text of region count in widget list-row.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "list-row"
+          }
+        }
+      }
+    }
+  }
+}

@@ -18,6 +18,12 @@ Sagegrouse validates `content/home`, `content/tools`, and `content/walkthroughs`
 
 The [checkout example](examples/checkout/) includes all three tool configs, generated files, and a runnable regression gate. The [Greenhouse example](examples/greenhouse/) is the larger project behind the screenshot walkthrough: a design system with components, three themed screens and two flows, and rulings enforced by a gate.
 
+## Examples, live demos and walkthrough screenshots
+
+Each example lives in `examples/<name>/`: the tools' configs and records, and, in `web/`, its own runnable app. `pnpm build` serves that app at `/example/<name>/`, offers the folder as `/<name>-example.tar.gz`, and writes the project as one JSON document at `/demos/<name>.json`, which the Starboard, Gantry and Airframe web apps open with `?demo=<name>`.
+
+A walkthrough's screenshots are replayed from `content/walkthroughs/<article>/tour.yaml` by `scripts/tours/capture.mjs`, so they can be taken again whenever a tool's UI or an example changes. See [scripts/tours/README.md](scripts/tours/README.md).
+
 ## Suite icons
 
 [UI Jig's icon](public/assets/ui-jig-icon.svg) uses a right-angle fixture and a square workpiece. UI Jig uses mist for the suite mark. Each tool has its own accent and a glyph that is recognizable by silhouette.

@@ -1,0 +1,19 @@
+<!-- Almanac Calendar — Windows. Starboard screen calendar.month (Month): The month as a grid of days, each with its events, and the place the app opens. -->
+<Page x:Class="Almanac.Calendar.Views.MonthPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Almanac.Calendar.Controls">
+    <StackPanel Background="{ThemeResource DesignSurface}" Padding="{StaticResource DesignPageInset}" Spacing="{StaticResource DesignGapMd}">
+        <StackPanel x:Name="Toolbar" Orientation="Horizontal" Spacing="{StaticResource DesignGapSm}">
+            <controls:ViewSwitcher x:Name="Views" />
+            <TextBlock x:Name="Title" Text="March 2027" Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource DesignInk}" />
+            <Button x:Name="Today" Content="Today" />
+            <Button x:Name="Search" Content="Search" />
+            <controls:AlmanacButton x:Name="Add" Content="New event" IsPrimary="True" />
+        </StackPanel>
+        <StackPanel x:Name="Window" Orientation="Horizontal" Spacing="{StaticResource DesignGapSm}">
+            <controls:CalendarSidebar x:Name="Side" />
+            <ItemsRepeater x:Name="Grid"><ItemsRepeater.Layout><UniformGridLayout MaximumRowsOrColumns="7" /></ItemsRepeater.Layout></ItemsRepeater>
+        </StackPanel>
+    </StackPanel>
+</Page>

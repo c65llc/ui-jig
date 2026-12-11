@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1328" height="868" viewBox="0 0 1328 868" role="img" aria-label="List — desktop">
+<title>List — desktop</title>
+<rect class="card" x="0" y="0" width="1328" height="868" fill="#FFFFFF"/>
+<defs><clipPath id="sb-clip"><rect x="32" y="32" width="1264" height="804"/></clipPath></defs>
+<g clip-path="url(#sb-clip)">
+<rect class="region" x="32" y="32" width="1264" height="804" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="40" y="45" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">window</text>
+<text class="name" x="1290" y="42" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">window</text>
+<rect class="region" x="36" y="48" width="260" height="784" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="44" y="61" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">side</text>
+<text class="name" x="290" y="58" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side</text>
+<rect class="region" x="40" y="64" width="252" height="127" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="77" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">side/account</text>
+<text class="name" x="286" y="74" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/account</text>
+<rect class="region" x="44" y="80" width="32" height="107" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M44 80 L76 187 M76 80 L44 187" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="70" y="90" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/account/avatar</text>
+<rect class="region" x="84" y="87.5" width="98" height="92" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="176" y="97.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/account/who</text>
+<rect class="region" x="88" y="103.5" width="90" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="172" y="113.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/account/name</text>
+<rect class="region" x="88" y="151.5" width="90" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="172" y="161.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/account/sync</text>
+<rect class="region" x="190" y="113.5" width="98" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="282" y="123.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/account/settings</text>
+<rect class="region" x="40" y="199" width="252" height="127" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="212" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">side/my-day</text>
+<text class="name" x="286" y="209" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/my-day</text>
+<rect class="region" x="44" y="215" width="12" height="107" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M44 215 L56 322.5 M56 215 L44 322.5" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="50" y="225" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/my-day/tag</text>
+<rect class="region" x="64" y="257" width="184" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="72" y="273" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">My Day</text>
+<text class="name" x="242" y="267" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/my-day/name</text>
+<rect class="region" x="256" y="257" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="282" y="267" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/my-day/count</text>
+<rect class="region" x="40" y="334.5" width="252" height="127" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="347.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">side/important</text>
+<text class="name" x="286" y="344.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/important</text>
+<rect class="region" x="44" y="350.5" width="12" height="107" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M44 350.5 L56 457.5 M56 350.5 L44 457.5" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="50" y="360.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/important/tag</text>
+<rect class="region" x="64" y="392" width="184" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="72" y="408" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Importa…</text>
+<text class="name" x="242" y="402" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/important/name</text>
+<rect class="region" x="256" y="392" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="282" y="402" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/important/count</text>
+<rect class="region" x="40" y="469.5" width="252" height="127" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="482.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">side/planned</text>
+<text class="name" x="286" y="479.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/planned</text>
+<rect class="region" x="44" y="485.5" width="12" height="107" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M44 485.5 L56 593 M56 485.5 L44 593" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="50" y="495.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/planned/tag</text>
+<rect class="region" x="64" y="527" width="184" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="72" y="543" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Planned</text>
+<text class="name" x="242" y="537" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/planned/name</text>
+<rect class="region" x="256" y="527" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="282" y="537" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/planned/count</text>
+<rect class="region" x="40" y="605" width="252" height="127" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="618" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">side/groceries</text>
+<text class="name" x="286" y="615" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/groceries</text>
+<rect class="region" x="44" y="621" width="12" height="107" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M44 621 L56 728 M56 621 L44 728" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="50" y="631" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/groceries/tag</text>
+<rect class="region" x="64" y="662.5" width="184" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="72" y="678.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Groceri…</text>
+<text class="name" x="242" y="672.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/groceries/name</text>
+<rect class="region" x="256" y="662.5" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="282" y="672.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/groceries/count</text>
+<rect class="region" x="40" y="740" width="252" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="764" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">New list</text>
+<text class="name" x="286" y="750" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/new-list</text>
+<rect class="region" x="40" y="788" width="252" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="812" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Settings</text>
+<text class="name" x="286" y="798" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/settings</text>
+<rect class="region" x="304" y="48" width="640" height="784" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="312" y="61" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">main</text>
+<text class="name" x="938" y="58" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">main</text>
+<rect class="region" x="308" y="64" width="632" height="48" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="316" y="77" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">header</text>
+<text class="name" x="934" y="74" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">header</text>
+<rect class="region" x="312" y="80" width="202.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="320" y="98" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Groceries</text>
+<text class="name" x="508.5" y="90" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">title</text>
+<rect class="region" x="522.5" y="80" width="202.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="530.5" y="98" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Search</text>
+<text class="name" x="719.5" y="90" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">search</text>
+<rect class="region" x="733.5" y="80" width="202.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="741.5" y="98" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Rename</text>
+<text class="name" x="930" y="90" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">rename</text>
+<rect class="region" x="308" y="120" width="632" height="230.5" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="316" y="133" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">add</text>
+<text class="name" x="934" y="130" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">add</text>
+<rect class="region" x="312" y="161.5" width="24" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M312 161.5 L336 321.5 M336 161.5 L312 321.5" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="330" y="171.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">add/plus</text>
+<rect class="region" x="344" y="219.5" width="592" height="44" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="352" y="245.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Add a task</text>
+<text class="name" x="930" y="229.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">add/field</text>
+<rect class="region" x="308" y="358.5" width="632" height="230.5" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="316" y="371.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Open tasks</text>
+<text class="name" x="934" y="368.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open</text>
+<rect class="region" x="312" y="374.5" width="624" height="60" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="region" x="316" y="390.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="324" y="414.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Complete</text>
+<text class="name" x="458" y="400.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/check</text>
+<rect class="region" x="472" y="398.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="480" y="414.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Oat milk</text>
+<text class="name" x="614" y="408.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/title</text>
+<rect class="region" x="628" y="398.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="636" y="414.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Groceries …</text>
+<text class="name" x="770" y="408.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/meta</text>
+<rect class="region" x="784" y="390.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="792" y="414.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Important</text>
+<text class="name" x="926" y="400.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/star</text>
+<rect class="region" x="312" y="442.5" width="624" height="60" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="region" x="316" y="458.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="324" y="482.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Complete</text>
+<text class="name" x="458" y="468.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/check</text>
+<rect class="region" x="472" y="466.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="480" y="482.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Oat milk</text>
+<text class="name" x="614" y="476.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/title</text>
+<rect class="region" x="628" y="466.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="636" y="482.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Groceries …</text>
+<text class="name" x="770" y="476.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/meta</text>
+<rect class="region" x="784" y="458.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="792" y="482.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Important</text>
+<text class="name" x="926" y="468.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/star</text>
+<rect class="region" x="312" y="510.5" width="624" height="60" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="region" x="316" y="526.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="324" y="550.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Complete</text>
+<text class="name" x="458" y="536.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/check</text>
+<rect class="region" x="472" y="534.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="480" y="550.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Oat milk</text>
+<text class="name" x="614" y="544.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/title</text>
+<rect class="region" x="628" y="534.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="636" y="550.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Groceries …</text>
+<text class="name" x="770" y="544.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/meta</text>
+<rect class="region" x="784" y="526.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="792" y="550.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Important</text>
+<text class="name" x="926" y="536.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open/star</text>
+<rect class="region" x="308" y="597.5" width="632" height="230.5" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="316" y="610.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Completed, collapsed until opened</text>
+<text class="name" x="934" y="607.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed</text>
+<rect class="region" x="312" y="613.5" width="624" height="60" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="region" x="316" y="629.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="324" y="653.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Compl…</text>
+<text class="name" x="458" y="639.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/check</text>
+<rect class="region" x="472" y="637.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="480" y="653.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Oat m…</text>
+<text class="name" x="614" y="647.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/title</text>
+<rect class="region" x="628" y="637.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="636" y="653.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Grocer…</text>
+<text class="name" x="770" y="647.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/meta</text>
+<rect class="region" x="784" y="629.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="792" y="653.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Import…</text>
+<text class="name" x="926" y="639.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/star</text>
+<rect class="region" x="312" y="681.5" width="624" height="60" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="region" x="316" y="697.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="324" y="721.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Compl…</text>
+<text class="name" x="458" y="707.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/check</text>
+<rect class="region" x="472" y="705.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="480" y="721.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Oat m…</text>
+<text class="name" x="614" y="715.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/title</text>
+<rect class="region" x="628" y="705.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="636" y="721.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Grocer…</text>
+<text class="name" x="770" y="715.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/meta</text>
+<rect class="region" x="784" y="697.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="792" y="721.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Import…</text>
+<text class="name" x="926" y="707.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/star</text>
+<rect class="region" x="312" y="749.5" width="624" height="60" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="region" x="316" y="765.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="324" y="789.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Compl…</text>
+<text class="name" x="458" y="775.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/check</text>
+<rect class="region" x="472" y="773.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="480" y="789.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Oat m…</text>
+<text class="name" x="614" y="783.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/title</text>
+<rect class="region" x="628" y="773.5" width="148" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="636" y="789.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Grocer…</text>
+<text class="name" x="770" y="783.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/meta</text>
+<rect class="region" x="784" y="765.5" width="148" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="792" y="789.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Import…</text>
+<text class="name" x="926" y="775.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">completed/star</text>
+<rect class="region" x="952" y="48" width="340" height="784" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="960" y="61" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Task</text>
+<text class="name" x="1286" y="58" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">detail</text>
+<rect class="region" x="956" y="64" width="332" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="964" y="88" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Oat milk</text>
+<text class="name" x="1282" y="74" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">task-title</text>
+<rect class="region" x="956" y="112" width="332" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="964" y="136" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Details</text>
+<text class="name" x="1282" y="122" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">open-detail</text>
+<path class="splitter" d="M300 48 V832" stroke="#9A9A92" stroke-width="1"/>
+<rect class="grip" x="298" y="432" width="4" height="16" rx="2" fill="#C9C9C1" stroke="#9A9A92" stroke-width="1"/>
+<path class="splitter" d="M948 48 V832" stroke="#9A9A92" stroke-width="1"/>
+<rect class="grip" x="946" y="432" width="4" height="16" rx="2" fill="#C9C9C1" stroke="#9A9A92" stroke-width="1"/>
+</g>
+<rect class="frame" x="24" y="24" width="1280" height="820" rx="8" fill="none" stroke="#9A9A92" stroke-width="2"/>
+</svg>

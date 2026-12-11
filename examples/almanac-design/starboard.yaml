@@ -1,0 +1,18 @@
+# Almanac's shared screen parts: the widgets under widgets: in screens.yaml,
+# which Almanac Calendar and Almanac Tasks place in their screens. Each
+# app's starboard.yaml extends this folder (path: examples/almanac-design),
+# pinned at a commit, and reads them as read-only base widgets.
+version: 1
+content: .
+design:
+  path: .
+  contract: dist/tokens.json
+  tokens:
+    surface: surface-raised
+    text: ink
+    border: border
+    accent: accent
+    spacing: gap-sm
+    radius: radius-sm
+    font: font-sans
+    text-size: text-sm

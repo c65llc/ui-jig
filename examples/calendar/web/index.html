@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Almanac Calendar · suite demo</title>
+  <meta name="description" content="The Almanac calendar, one design system drawn as macOS, iOS, Android and Windows apps.">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/controls.css">
+  <link rel="stylesheet" href="./styles/button.css">
+  <link rel="stylesheet" href="./styles/view-switcher.css">
+  <link rel="stylesheet" href="./styles/color-tag.css">
+  <link rel="stylesheet" href="./styles/date-badge.css">
+  <link rel="stylesheet" href="./styles/sidebar-row.css">
+  <link rel="stylesheet" href="./styles/chrome.css">
+  <link rel="stylesheet" href="./styles/views.css">
+  <link rel="stylesheet" href="./styles/sheets.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="controls" aria-label="Demo controls">
+    <a class="controls__brand" href="https://uijig.com/" target="_top">Almanac Calendar</a>
+    <div class="controls__group" role="radiogroup" aria-label="Platform" data-control="platform">
+      <button type="button" role="radio" data-value="macos">macOS</button>
+      <button type="button" role="radio" data-value="ios">iOS</button>
+      <button type="button" role="radio" data-value="android">Android</button>
+      <button type="button" role="radio" data-value="windows">Windows</button>
+    </div>
+    <div class="controls__group" role="radiogroup" aria-label="Appearance" data-control="theme">
+      <button type="button" role="radio" data-value="light">Light</button>
+      <button type="button" role="radio" data-value="dark">Dark</button>
+    </div>
+    <div class="controls__group" role="radiogroup" aria-label="Contrast" data-control="contrast">
+      <button type="button" role="radio" data-value="standard">Standard</button>
+      <button type="button" role="radio" data-value="high">High contrast</button>
+    </div>
+    <div class="controls__group" role="radiogroup" aria-label="Density" data-control="density">
+      <button type="button" role="radio" data-value="compact">Compact</button>
+      <button type="button" role="radio" data-value="standard">Standard</button>
+      <button type="button" role="radio" data-value="touch">Touch</button>
+    </div>
+  </header>
+  <main class="stage" id="stage" aria-live="polite"></main>
+  <noscript><p class="stage__note">The demo needs JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* Page and stage. Every colour, size and radius reads an Almanac token
+   from ../tokens.css; platform chrome is in chrome.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The tag colour of anything marked with data-tag. */
+[data-tag="sky"] { --tag: var(--tag-sky); --tag-bg: var(--tag-sky-bg); --tag-ink: var(--tag-sky-ink); }
+[data-tag="sage"] { --tag: var(--tag-sage); --tag-bg: var(--tag-sage-bg); --tag-ink: var(--tag-sage-ink); }
+[data-tag="coral"] { --tag: var(--tag-coral); --tag-bg: var(--tag-coral-bg); --tag-ink: var(--tag-coral-ink); }
+[data-tag="amber"] { --tag: var(--tag-amber); --tag-bg: var(--tag-amber-bg); --tag-ink: var(--tag-amber-ink); }
+[data-tag="violet"] { --tag: var(--tag-violet); --tag-bg: var(--tag-violet-bg); --tag-ink: var(--tag-violet-ink); }
+[data-tag="teal"] { --tag: var(--tag-teal); --tag-bg: var(--tag-teal-bg); --tag-ink: var(--tag-teal-ink); }
+
+.stage {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--gap-md);
+  padding: var(--gap-lg) var(--gap-md);
+}
+
+.stage__caption {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.stage__caption code { color: var(--ink); }
+.stage__caption a { color: var(--accent); }

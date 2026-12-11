@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="441" height="900" viewBox="0 0 441 900" role="img" aria-label="Delete a repeating event — phone">
+<title>Delete a repeating event — phone</title>
+<rect class="card" x="0" y="0" width="441" height="900" fill="#FFFFFF"/>
+<rect class="parent" x="38" y="38" width="365" height="48" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="94" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="174" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="254" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="334" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="414" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="494" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="574" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="654" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="734" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="scrim" x="24" y="24" width="393" height="852" rx="28" fill="#808080" fill-opacity="0.4"/>
+<rect class="panel" x="63.5" y="324" width="314.5" height="252" rx="12" fill="#FFFFFF" stroke="#9A9A92" stroke-width="2"/>
+<defs><clipPath id="sb-clip"><rect x="71.5" y="332" width="298.5" height="236"/></clipPath></defs>
+<g clip-path="url(#sb-clip)">
+<rect class="region" x="71.5" y="332" width="298.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="79.5" y="356" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Delete “Standup”?</text>
+<text class="name" x="363.5" y="342" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">question</text>
+<rect class="region" x="71.5" y="380" width="298.5" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="79.5" y="396" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">This is a repeating event.</text>
+<text class="name" x="363.5" y="390" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">detail</text>
+<rect class="region" x="71.5" y="412" width="298.5" height="156" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="79.5" y="425" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">choices</text>
+<text class="name" x="363.5" y="422" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">choices</text>
+<rect class="region" x="75.5" y="428" width="290.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="83.5" y="452" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Delete this event only</text>
+<text class="name" x="359.5" y="438" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">this-only</text>
+<rect class="region" x="75.5" y="476" width="290.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="83.5" y="500" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Delete all future events</text>
+<text class="name" x="359.5" y="486" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">all-future</text>
+<rect class="region" x="75.5" y="524" width="290.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="83.5" y="548" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Cancel</text>
+<text class="name" x="359.5" y="534" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">cancel</text>
+</g>
+<rect class="frame" x="24" y="24" width="393" height="852" rx="28" fill="none" stroke="#9A9A92" stroke-width="2"/>
+</svg>

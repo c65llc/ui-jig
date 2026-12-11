@@ -1,0 +1,340 @@
+{
+  "button": {
+    "bg": {
+      "$type": "color",
+      "$value": "{accent}",
+      "$description": "The primary button's fill.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{accent-hover}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{accent-ink}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "quiet-label": {
+      "$type": "color",
+      "$value": "{accent}",
+      "$description": "A bordered or plain button's label.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-sm}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button",
+          "density": {
+            "compact": "{radius-sm}",
+            "standard": "{radius-sm}",
+            "touch": "{radius-md}"
+          }
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "The smallest a button may be in either direction.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button",
+          "density": {
+            "compact": 28,
+            "standard": 32,
+            "touch": 44
+          }
+        }
+      }
+    }
+  },
+  "view-switcher": {
+    "bg": {
+      "$type": "color",
+      "$value": "{surface-sunken}",
+      "$description": "The Year · Month · Week · Day control's track.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "view-switcher"
+        }
+      }
+    },
+    "thumb": {
+      "$type": "color",
+      "$value": "{surface-raised}",
+      "$description": "The chosen segment.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "view-switcher"
+        }
+      }
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{ink}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "view-switcher"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-pill}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "view-switcher",
+          "density": {
+            "compact": "{radius-pill}",
+            "standard": "{radius-pill}",
+            "touch": "{radius-pill}"
+          }
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "view-switcher",
+          "density": {
+            "compact": 24,
+            "standard": 28,
+            "touch": 44
+          }
+        }
+      }
+    }
+  },
+  "color-tag": {
+    "size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "The dot beside a calendar or list name.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "color-tag",
+          "density": {
+            "compact": 8,
+            "standard": 10,
+            "touch": 12
+          }
+        }
+      }
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "{surface-raised}",
+      "$description": "Separates a dot from a fill of the same colour.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "color-tag"
+        }
+      }
+    }
+  },
+  "sidebar-row": {
+    "bg-selected": {
+      "$type": "color",
+      "$value": "{accent-veil}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "sidebar-row"
+        }
+      }
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{ink}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "sidebar-row"
+        }
+      }
+    },
+    "count": {
+      "$type": "color",
+      "$value": "{ink-muted}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "sidebar-row"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-sm}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "sidebar-row",
+          "density": {
+            "compact": "{radius-sm}",
+            "standard": "{radius-sm}",
+            "touch": "{radius-md}"
+          }
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": "{row-h}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "sidebar-row"
+        }
+      }
+    }
+  },
+  "checkbox": {
+    "ring": {
+      "$type": "color",
+      "$value": "{ink-muted}",
+      "$description": "The empty circle of a task or step.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "checkbox"
+        }
+      }
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{accent}",
+      "$description": "A done task's circle.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "checkbox"
+        }
+      }
+    },
+    "mark": {
+      "$type": "color",
+      "$value": "{accent-ink}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "checkbox"
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "The hit area around the circle.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "checkbox",
+          "density": {
+            "compact": 28,
+            "standard": 32,
+            "touch": 44
+          }
+        }
+      }
+    }
+  },
+  "date-badge": {
+    "today-bg": {
+      "$type": "color",
+      "$value": "{accent}",
+      "$description": "Today's day number, filled.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "date-badge"
+        }
+      }
+    },
+    "today-ink": {
+      "$type": "color",
+      "$value": "{accent-ink}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "date-badge"
+        }
+      }
+    },
+    "selected-bg": {
+      "$type": "color",
+      "$value": "{accent-veil}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "date-badge"
+        }
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "date-badge",
+          "density": {
+            "compact": 24,
+            "standard": 28,
+            "touch": 36
+          }
+        }
+      }
+    }
+  }
+}

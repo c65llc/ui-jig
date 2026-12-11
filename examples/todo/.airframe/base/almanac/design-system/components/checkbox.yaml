@@ -1,0 +1,12 @@
+id: checkbox
+noun: Round checkbox
+description: "The circle that completes a task or a step, and RSVPs going in the calendar."
+ruling: "@ruling:complete-a-task"
+tokens:
+  - checkbox-ring
+  - checkbox-fill
+  - checkbox-mark
+  - checkbox-target
+# Calendar and Tasks read this component as a default; each names its own
+# owners and implementations in its components/<id>.yaml.
+shared: true

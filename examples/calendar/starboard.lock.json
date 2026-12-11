@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "extends": {
+    "name": "almanac",
+    "repo": ".",
+    "commit": "df66591d3ebade2712c194748750d67b02a1ffa3",
+    "path": "examples/almanac-design",
+    "digest": "sha256:b4cedc2a268514d300386d530422cb671432ea1184edef634e4aaf58d9d7ffb5"
+  },
+  "widgets": [
+    "account-header",
+    "search-bar",
+    "color-picker",
+    "date-time-field",
+    "list-row"
+  ]
+}
