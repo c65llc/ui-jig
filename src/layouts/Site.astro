@@ -12,6 +12,12 @@ const brandIcon = '/assets/ui-jig-icon.svg';
 const links = [
   { href: '/walkthroughs/', label: 'Walkthroughs' },
   { href: '/tools/', label: 'Tools' },
+  { href: '/news/', label: 'News' },
+  { href: '/releases/', label: 'Releases' },
+];
+const feeds = [
+  { href: '/news/rss.xml', label: 'News feed', title: 'UI Jig news' },
+  { href: '/releases/rss.xml', label: 'Releases feed', title: 'UI Jig releases' },
 ];
 ---
 <!doctype html>
@@ -24,6 +30,7 @@ const links = [
   <title>{pageTitle}</title>
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
   <link rel="icon" type="image/svg+xml" href="/assets/ui-jig-favicon.svg">
+  {feeds.map(({ href, title }) => <link rel="alternate" type="application/rss+xml" {title} href={new URL(href, Astro.site)}>)}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +39,7 @@ const links = [
       <a class="brand" href="/" aria-label="UI Jig home"><img src={brandIcon} width="36" height="36" alt=""><span>UI Jig</span></a>
       <nav aria-label="Primary">
         {links.map(({ href, label }) => (
-          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+          <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
         ))}
       </nav>
     </div>
@@ -41,6 +48,9 @@ const links = [
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="brand" href="/" aria-label="UI Jig home"><img src={brandIcon} width="28" height="28" alt=""><span>UI Jig</span></a>
+      <nav aria-label="Feeds" class="footer-feeds">
+        {feeds.map(({ href, label }) => <a {href}>{label} (RSS)</a>)}
+      </nav>
     </div>
   </footer>
 </body>

@@ -11,9 +11,11 @@
     "dev": "astro dev",
     "check": "sagegrouse check",
     "build": "sagegrouse check && astro build && sh scripts/package-example.sh",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test scripts/feeds.test.mjs"
   },
   "dependencies": {
+    "@astrojs/rss": "4.0.19",
     "@sagegrouse/core": "0.1.0",
     "astro": "7.4.13"
   },

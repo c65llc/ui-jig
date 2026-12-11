@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import type { z as sagegrouse } from '@sagegrouse/core';
-import { home, tools, walkthroughs } from '../sagegrouse.config';
+import { home, news, tools, walkthroughs } from '../sagegrouse.config';
 
 function collection<Schema extends sagegrouse.ZodTypeAny>(
   { location, schema }: { location: string; schema: Schema },
@@ -28,4 +28,5 @@ export const collections = {
   home: collection(home),
   tools: collection(tools),
   walkthroughs: collection(walkthroughs),
+  news: collection(news),
 };
