@@ -5,7 +5,9 @@ import { render as art } from "../art.js";
 
 export function render({ state, params, query }) {
   const m = byId(params.id) || models[0];
-  const licence = oneOf(query.get("licence"), ["personal", "commercial"]);
+  const line = state.bag.find((l) => l.id === m.id);
+  // With no licence chosen in the link, show the one already in the bag.
+  const licence = oneOf(query.get("licence") || line?.licence, ["personal", "commercial"]);
   const tab = query.get("tab") || "about";
   const inBag = state.bag.some((l) => l.id === m.id);
   const owned = state.owned.includes(m.id);
@@ -38,7 +40,7 @@ export function render({ state, params, query }) {
           <a role="radio" aria-checked="${licence === "commercial"}" href="${licence === "commercial" ? q("licence", "commercial") : withOverlay("dialog", "licence")}">Commercial</a>
         </div>
         ${owned ? `<a class="button button--primary button--block" href="#/library?dialog=download&id=${m.id}">Download your files</a>`
-          : `<button class="button button--primary button--block" data-act="add" data-id="${m.id}" data-licence="${licence}">${inBag ? "In your bag ✓" : "Add to bag"}</button>`}
+          : `<button class="button button--primary button--block" data-act="add" data-id="${m.id}" data-licence="${licence}">${!inBag ? "Add to bag" : line.licence === licence ? "In your bag ✓" : `Change to ${licence}`}</button>`}
         <ul class="buy-box__perks"><li>Instant download · STL, 3MF</li><li>${m.supports ? "Pre-supported and unsupported" : "Prints without supports"}</li><li>Free updates from the sculptor</li></ul>
       </div>
     </section>
@@ -49,7 +51,8 @@ export function render({ state, params, query }) {
   </section>
   ${more.length ? `<section class="shelf"><div class="shelf__head"><h2>More from ${esc(creators[m.creator].name)}</h2></div><div class="shelf__row">${more.map((x) => modelCard(x)).join("")}</div></section>` : ""}
 </main>
-<div class="buy-bar">${priceTag(m, licence)}<button class="button button--primary" data-act="add" data-id="${m.id}" data-licence="${licence}">${inBag ? "In bag ✓" : "Add to bag"}</button></div>`;
+<div class="buy-bar">${priceTag(m, licence)}${owned ? `<a class="button button--primary" href="#/library?dialog=download&id=${m.id}">Download</a>`
+  : `<button class="button button--primary" data-act="add" data-id="${m.id}" data-licence="${licence}">${!inBag ? "Add to bag" : line.licence === licence ? "In bag ✓" : `Change to ${licence}`}</button>`}</div>`;
 }
 
 export const priceFor = price;

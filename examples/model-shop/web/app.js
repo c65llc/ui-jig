@@ -106,10 +106,14 @@ const actions = {
   collection: (el) => { state.collection = el.dataset.value; },
   add: (el) => {
     const { id, licence } = el.dataset;
+    if (state.owned.includes(id)) return; // owned already: the page offers the download instead
     const line = state.bag.find((l) => l.id === id);
     if (line) line.licence = licence; // adding again with the other licence changes it
     else state.bag.push({ id, licence });
-    return () => go(`${location.hash.split("?")[0]}?sheet=bag`);
+    // Keep the page's own query (the chosen licence, the open tab) under the bag.
+    const keep = new URLSearchParams(location.hash.split("?")[1] || "");
+    for (const k of ["sheet", "dialog", "id", "follow"]) keep.delete(k);
+    return () => go(`${location.hash.split("?")[0]}?sheet=bag${keep.size ? `&${keep}` : ""}`);
   },
   remove: (el) => { state.bag.splice(Number(el.dataset.index), 1); },
   pick: (el) => {
