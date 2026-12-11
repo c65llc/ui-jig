@@ -30,7 +30,7 @@ A given digit is bold in cell-given-ink; a digit the player entered is regular w
 
 ### [Number keypad](../../rulings/keypad.md)
 
-Nine keys in one row under the board, each at least key-target square, with the count still to place under the digit; a finished digit's key greys to key-done-ink.
+Nine keys in one row under the board, each at least key-target tall and sharing the row's width, with the count still to place under the digit; a finished digit's key greys to key-done-ink.
 
 ### [Pause](../../rulings/pause.md)
 

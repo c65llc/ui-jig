@@ -61,9 +61,11 @@ Latest amendment 2026-12-11: Cells may be smaller than the 44-point touch floor,
 
 ### Number keypad
 
-- iOS: Nine keys in one row under the board, each at least key-target square, with the count still to place under the digit; a finished digit's key greys to key-done-ink.
-- Android: Nine keys in one row under the board, each at least key-target square, with the count still to place under the digit; a finished digit's key greys to key-done-ink.
-- Web: Nine keys in one row on a narrow screen and a 3×3 block beside the board on a wide one, each at least key-target, with the count still to place; the keyboard's 1 to 9 work too.
+- iOS: Nine keys in one row under the board, each at least key-target tall and sharing the row's width, with the count still to place under the digit; a finished digit's key greys to key-done-ink.
+- Android: Nine keys in one row under the board, each at least key-target tall and sharing the row's width, with the count still to place under the digit; a finished digit's key greys to key-done-ink.
+- Web: Nine keys in one row on a narrow screen, each at least key-target tall and sharing the row's width, and a 3×3 block beside the board on a wide one, each at least key-target square, with the count still to place; the keyboard's 1 to 9 work too.
+
+Latest amendment 2026-12-11: On a phone the nine keys are key-target tall and share the row's width (about 38 points on a 390-point screen), because nine 44-point squares and their gaps need 428 points. The 3×3 block on a wide web page stays key-target square.
 
 ### Pause
 

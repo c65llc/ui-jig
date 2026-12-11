@@ -33,7 +33,7 @@ fun Keypad(model: GameViewModel) {
             Column(
                 Modifier
                     .weight(1f)
-                    .defaultMinSize(tokens.keyTarget, tokens.keyTarget)
+                    .defaultMinSize(minHeight = tokens.keyTarget) // nine keys share the row's width
                     .clip(RoundedCornerShape(tokens.keyRadius))
                     .background(tokens.keyBg)
                     .clickable {

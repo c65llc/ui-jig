@@ -20,18 +20,19 @@ const kotlin = ['components/Cell', 'components/BoardGrid', 'components/Keypad', 
   'screens/SolvedScreen', 'screens/SettingsScreen'].map((n) => `src/android/app/src/main/kotlin/${n}.kt`);
 const read = (f) => readFileSync(f, 'utf8');
 
-// key-target: every platform sizes a key from the key-target token.
+// key-target: every platform makes a key at least key-target tall. Nine keys
+// share a phone's width, so the width is the row's (the keypad amendment).
 function keyTargetProblems({ css, swiftSrc, kotlinSrc }) {
   const out = [];
   const block = css.match(/\.key\s*\{[^}]*\}/)?.[0] ?? '';
-  if (!/min-height:\s*var\(--key-target\)/.test(block) || !/min-width:\s*var\(--key-target\)/.test(block)) {
-    out.push({ file: files.keypadCss, rule: 'key-target', message: 'A key must be at least key-target high and wide.' });
+  if (!/min-height:\s*var\(--key-target\)/.test(block)) {
+    out.push({ file: files.keypadCss, rule: 'key-target', message: 'A key must be at least key-target high.' });
   }
-  if (!/minWidth:\s*tokens\.keyTarget[\s\S]*minHeight:\s*tokens\.keyTarget/.test(swiftSrc)) {
-    out.push({ file: files.keypadSwift, rule: 'key-target', message: 'KeypadView must frame each key at tokens.keyTarget or more.' });
+  if (!/minHeight:\s*tokens\.keyTarget/.test(swiftSrc)) {
+    out.push({ file: files.keypadSwift, rule: 'key-target', message: 'KeypadView must frame each key at least tokens.keyTarget high.' });
   }
-  if (!/defaultMinSize\(\s*tokens\.keyTarget,\s*tokens\.keyTarget\s*\)/.test(kotlinSrc)) {
-    out.push({ file: files.keypadKotlin, rule: 'key-target', message: 'Keypad must give each key defaultMinSize(tokens.keyTarget, tokens.keyTarget).' });
+  if (!/defaultMinSize\(\s*minHeight\s*=\s*tokens\.keyTarget\s*\)/.test(kotlinSrc)) {
+    out.push({ file: files.keypadKotlin, rule: 'key-target', message: 'Keypad must give each key defaultMinSize(minHeight = tokens.keyTarget).' });
   }
   return out;
 }
@@ -78,9 +79,9 @@ const sources = [
 
 const bad = { css: '.key { min-height: 32px; }', swiftSrc: '.frame(minWidth: 30)', kotlinSrc: 'Modifier.size(30.dp)' };
 const good = {
-  css: '.key { min-width: var(--key-target); min-height: var(--key-target); }',
-  swiftSrc: '.frame(minWidth: tokens.keyTarget, minHeight: tokens.keyTarget)',
-  kotlinSrc: 'Modifier.defaultMinSize(tokens.keyTarget, tokens.keyTarget)',
+  css: '.key { min-height: var(--key-target); }',
+  swiftSrc: '.frame(maxWidth: .infinity, minHeight: tokens.keyTarget)',
+  kotlinSrc: 'Modifier.defaultMinSize(minHeight = tokens.keyTarget)',
 };
 const badPause = { css: '.game__board { }', swiftSrc: 'board', kotlinSrc: 'board' };
 const goodPause = {

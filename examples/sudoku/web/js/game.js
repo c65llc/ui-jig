@@ -154,9 +154,14 @@ export function enter(d) {
   emit({ type: 'enter', i, d });
 }
 
+// A solved or paused game takes no more moves: undo or erase in the moment
+// before the solved dialog would empty a cell of a game already recorded as won.
+const locked = () => !game || game.solved || game.paused;
+
 export function erase() {
+  if (locked()) return;
   const i = game.selected;
-  if (!game || i < 0 || isGiven(i) || (game.grid[i] === 0 && game.notes[i] === 0)) return;
+  if (i < 0 || isGiven(i) || (game.grid[i] === 0 && game.notes[i] === 0)) return;
   game.history.push(snapshot(i));
   game.grid[i] = 0;
   game.notes[i] = 0;
@@ -165,7 +170,8 @@ export function erase() {
 }
 
 export function undo() {
-  const last = game?.history.pop();
+  if (locked()) return;
+  const last = game.history.pop();
   if (!last) return;
   game.grid[last.i] = last.digit;
   game.notes = last.notes;

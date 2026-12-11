@@ -18,8 +18,8 @@ struct KeypadView: View {
                             .font(.system(size: DesignTokens.textNote))
                             .foregroundStyle(DesignTokens.keyCountInk)
                     }
-                    .frame(maxWidth: .infinity)
-                    .frame(minWidth: tokens.keyTarget, minHeight: tokens.keyTarget)
+                    // Nine keys share the row: key-target tall, as wide as the row allows.
+                    .frame(maxWidth: .infinity, minHeight: tokens.keyTarget)
                     .background(DesignTokens.keyBg, in: RoundedRectangle(cornerRadius: tokens.keyRadius))
                 }
                 .buttonStyle(.plain)

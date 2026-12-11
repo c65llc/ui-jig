@@ -3,7 +3,7 @@
 @media (min-width: 900px) { .keypad { grid-template-columns: repeat(3, 1fr); gap: var(--gap-sm); } }
 .key {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  min-width: var(--key-target); min-height: var(--key-target);
+  min-height: var(--key-target);
   padding: var(--gap-xs) 0; border: 0;
   border-radius: var(--key-radius);
   background: var(--key-bg);
@@ -11,9 +11,9 @@
   font-family: var(--font-digit);
   transition: transform var(--motion-quick) var(--ease-standard);
 }
-@media (max-width: 480px) { .key { min-width: 0; } }
 .key:active { transform: scale(0.94); }
 .key__digit { font-size: var(--text-xl); font-weight: var(--weight-strong); line-height: 1; }
 .key__count { min-height: 1em; font-family: var(--font-ui); font-size: var(--text-note); color: var(--key-count-ink); }
 .key--done { color: var(--key-done-ink); }
-@media (min-width: 900px) { .key { min-height: calc(var(--key-target) * 1.4); } }
+/* Nine keys share a phone's width, so only the 3×3 block is key-target wide too. */
+@media (min-width: 900px) { .key { min-width: var(--key-target); min-height: calc(var(--key-target) * 1.4); } }

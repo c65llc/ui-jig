@@ -55,7 +55,7 @@ platforms:
 
 ### Invariants that know a board
 
-The invariants check the board as it is drawn. A digit in the selected cell's row sits on a translucent veil over the cell, so its contrast is measured against both layers, bottom first. Red is kept for mistakes. Every touch target is at least 44 points in every density, and the paper ramp stays neutral:
+The invariants check the board as it is drawn. A digit in the selected cell's row sits on a translucent veil over the cell, so its contrast is measured against both layers, bottom first. Red is kept for mistakes. Every `*-target` token is at least 44 points in every density, and the paper ramp stays neutral:
 
 ```yaml
 - {id: given-digit-in-peer, kind: contrast, fg: cell-given-ink, bg: [cell-bg, cell-peer-veil], min: 7, forEach: [appearance]}
@@ -147,7 +147,14 @@ assertions:
   - {kind: unit-test, ref: GameTest.conflictsMarkEveryCopy, platform: android}
 ```
 
-Gantry finds each unit test by name in that platform's tests (`node:test` on the web, XCTest on iOS, JUnit on Android), so renaming a test without the ruling breaks lint. The `ninefold` gate reads all three codebases and checks that keys use `key-target` as their minimum size, that pause blurs the board, and that no source file writes a colour literal. Like every gate, it proves it can still fail before it reports a pass.
+Gantry finds each unit test by name in that platform's tests (`node:test` on the web, XCTest on iOS, JUnit on Android), so renaming a test without the ruling breaks lint. The `ninefold` gate reads all three codebases and checks that every key is at least `key-target` tall, that pause blurs the board, and that no source file writes a colour literal. Like every gate, it proves it can still fail before it reports a pass.
+
+When the design meets the screen, a ruling changes on the record. Nine 44-point keys and their gaps need 428 points, more than a 390-point phone has. So the keypad ruling was amended: on a phone the keys are `key-target` tall and share the row's width, and only the 3×3 block on a wide web page stays square. The amendment is dated and tied to pass 001, and the gate checked the new answer from then on:
+
+```console
+$ gantry amend keypad --pass 001 --change answer --replaces none \
+    --summary "On a phone the nine keys are key-target tall and share the row's width …"
+```
 
 <figure class="shot">
   <a href="/walkthroughs/sudoku/gantry-ledger.webp"><img src="/walkthroughs/sudoku/gantry-ledger.webp" width="1600" height="1000" alt="Gantry's ledger of Ninefold's twelve rulings, each with a cell for iOS, Android and the web"></a>

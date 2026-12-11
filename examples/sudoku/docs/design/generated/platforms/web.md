@@ -30,7 +30,7 @@ A given digit is bold in cell-given-ink; a digit the player entered is regular w
 
 ### [Number keypad](../../rulings/keypad.md)
 
-Nine keys in one row on a narrow screen and a 3×3 block beside the board on a wide one, each at least key-target, with the count still to place; the keyboard's 1 to 9 work too.
+Nine keys in one row on a narrow screen, each at least key-target tall and sharing the row's width, and a 3×3 block beside the board on a wide one, each at least key-target square, with the count still to place; the keyboard's 1 to 9 work too.
 
 ### [Pause](../../rulings/pause.md)
 

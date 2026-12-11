@@ -134,6 +134,7 @@ class GameViewModel(private val prefs: SharedPreferences? = null) : ViewModel() 
 
     fun erase() {
         val s = state ?: return
+        if (s.solved || s.paused) return // a won game takes no more moves
         val i = s.selected
         if (isGiven(i) || (s.grid[i] == 0 && s.notes[i] == 0)) return
         state = s.copy(
@@ -145,6 +146,7 @@ class GameViewModel(private val prefs: SharedPreferences? = null) : ViewModel() 
 
     fun undo() {
         val s = state ?: return
+        if (s.solved || s.paused) return
         val last = s.history.lastOrNull() ?: return
         state = s.copy(
             grid = s.grid.copyOf().also { it[last.cell] = last.digit },

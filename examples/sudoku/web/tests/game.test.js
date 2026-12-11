@@ -95,3 +95,13 @@ test('the last digit solves the puzzle and records the time', () => {
   assert.equal(g.solved, true);
   assert.equal(game.remaining().slice(1).every((n) => n === 0), true);
 });
+
+test('a solved game takes no undo or erase', () => {
+  const g = start();
+  for (let i = 0; i < 81; i++) if (!g.grid[i]) { game.select(i); game.enter(g.solution[i]); }
+  assert.ok(game.current().solved);
+  const before = game.current().grid.slice();
+  game.undo();
+  game.erase();
+  assert.deepEqual(game.current().grid, before);
+});

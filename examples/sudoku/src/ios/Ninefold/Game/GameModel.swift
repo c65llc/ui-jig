@@ -116,7 +116,7 @@ final class GameModel: ObservableObject {
     }
 
     func erase() {
-        guard var s = state, !isGiven(s.selected), s.grid[s.selected] != 0 || s.notes[s.selected] != 0 else { return }
+        guard var s = state, !s.solved, !s.paused, !isGiven(s.selected), s.grid[s.selected] != 0 || s.notes[s.selected] != 0 else { return }
         s.history.append(.init(cell: s.selected, digit: s.grid[s.selected], notes: s.notes))
         s.grid[s.selected] = 0
         s.notes[s.selected] = 0
@@ -125,7 +125,7 @@ final class GameModel: ObservableObject {
     }
 
     func undo() {
-        guard var s = state, let last = s.history.popLast() else { return }
+        guard var s = state, !s.solved, !s.paused, let last = s.history.popLast() else { return }
         s.grid[last.cell] = last.digit
         s.notes = last.notes
         s.selected = last.cell
