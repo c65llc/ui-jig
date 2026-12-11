@@ -113,6 +113,7 @@ const actions = {
   add: (el) => {
     const { id, licence } = el.dataset;
     if (state.owned.includes(id)) return; // owned already: the page offers the download instead
+    if (state.bag.some((l) => (l.bundle || []).includes(id))) return () => go(`${location.hash.split("?")[0]}?sheet=bag`); // in a bundle already
     const line = state.bag.find((l) => l.id === id);
     if (line) line.licence = licence; // adding again with the other licence changes it
     else state.bag.push({ id, licence });
@@ -125,11 +126,11 @@ const actions = {
   pick: (el) => {
     const id = el.dataset.id;
     if (state.bundle.includes(id)) state.bundle = state.bundle.filter((x) => x !== id);
-    else if (state.bundle.length < bundle.BUNDLE_SIZE && !state.owned.includes(id)) state.bundle.push(id);
+    else if (state.bundle.length < bundle.BUNDLE_SIZE && !bundle.taken(state, id)) state.bundle.push(id);
   },
   "add-bundle": () => {
-    // Models bought since they were picked drop out; a short bundle waits for more picks.
-    state.bundle = state.bundle.filter((id) => !state.owned.includes(id));
+    // Models bought or bagged since they were picked drop out; a short bundle waits for more picks.
+    state.bundle = state.bundle.filter((id) => !bundle.taken(state, id));
     if (state.bundle.length < bundle.BUNDLE_SIZE) return;
     state.bag.push({ bundle: state.bundle }); state.bundle = []; return () => go("#/bundle?sheet=bag");
   },

@@ -4,6 +4,10 @@ import { header, modelCard, esc } from "../ui.js";
 
 export const BUNDLE_SIZE = 5, BUNDLE_PRICE = 45;
 
+/** taken says a model can't go in a new bundle: it is owned, or already in the bag, alone or in a bundle. */
+export const taken = (state, id) =>
+  state.owned.includes(id) || state.bag.some((l) => l.id === id || (l.bundle || []).includes(id));
+
 /** bundleCost is what a full bundle of ids costs: $45, or less when the models cost less on their own. */
 export const bundleCost = (ids) => {
   const full = ids.map(byId).filter(Boolean).reduce((s, m) => s + m.price, 0);
@@ -14,7 +18,7 @@ export function render({ state }) {
   const picks = state.bundle.map(byId).filter(Boolean);
   const { full, cost } = bundleCost(state.bundle);
   const saving = picks.length === BUNDLE_SIZE ? full - cost : 0;
-  const pool = models.filter((m) => m.cat === "minis" || m.cat === "terrain" || m.cat === "props").filter((m) => !m.collection && !state.owned.includes(m.id));
+  const pool = models.filter((m) => m.cat === "minis" || m.cat === "terrain" || m.cat === "props").filter((m) => !m.collection && !taken(state, m.id));
   return `${header(state)}
 <main class="page bundle">
   <aside class="bundle__summary" aria-label="Your warband">
