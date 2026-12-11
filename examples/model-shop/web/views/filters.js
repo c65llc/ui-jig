@@ -1,7 +1,6 @@
 // catalog.filters: on a phone, the filter groups in a sheet over the
 // results; on a wide screen the same groups render in the rail.
-import { models } from "../data/catalog.js";
-import { matches } from "./browse.js";
+import { results } from "./browse.js";
 
 const radio = (name, value, label, q) => `<label class="option"><input type="radio" name="${name}" value="${value}" data-act="filter"${(q.get(name) || "") === value ? " checked" : ""}> ${label}</label>`;
 
@@ -23,8 +22,8 @@ export function filterGroups(q) {
   </details>`;
 }
 
-export function render({ query }) {
-  const n = models.filter((m) => matches(m, query)).length;
+export function render({ state, query }) {
+  const n = results(query, state).length;
   const reset = new URLSearchParams(query); for (const k of ["scale", "supports", "printer", "max", "category"]) reset.delete(k);
   const apply = new URLSearchParams(query); apply.delete("sheet");
   return `<div class="sheet__bar"><a class="link" href="#/browse?${reset}">Reset</a><h2 class="sheet__title">Filters</h2><a class="link" href="#/browse?${apply}" aria-label="Close filters">Close</a></div>

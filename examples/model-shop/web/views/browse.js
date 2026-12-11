@@ -1,5 +1,5 @@
 // catalog.browse: the catalog, with the filter rail on wide screens.
-import { models, categories } from "../data/catalog.js";
+import { models, categories, creators } from "../data/catalog.js";
 import { header, collectionSwitch, modelCard, esc } from "../ui.js";
 import { filterGroups } from "./filters.js";
 
@@ -10,15 +10,25 @@ export function matches(m, q) {
   if (q.get("printer") && m.printer !== q.get("printer")) return false;
   if (q.get("max") && m.price > Number(q.get("max"))) return false;
   const text = (q.get("q") || "").toLowerCase();
-  if (text && !`${m.name} ${m.creator} ${m.game} ${m.set || ""}`.toLowerCase().includes(text)) return false;
+  if (text && !`${m.name} ${creators[m.creator]?.name || m.creator} ${m.game} ${m.set || ""}`.toLowerCase().includes(text)) return false;
   return true;
+}
+
+/**
+ * results is what the catalog lists: the shop's collection, unless the
+ * shopper asked for a category or searched, which reach the whole catalog
+ * (Printer upgrades from the tabletop storefront still finds them).
+ */
+export function results(q, state) {
+  const wide = q.get("category") || q.get("q");
+  return models.filter((m) => (wide || (m.collection || "tabletop") === state.collection) && matches(m, q));
 }
 
 const chipLabels = { scale: (v) => v, supports: () => "Pre-supported", printer: (v) => v, max: (v) => `Under $${v}`, q: (v) => `“${v}”`, category: (v) => categories.find((c) => c.id === v)?.label || v };
 
 export function render({ query }) {
   const state = arguments[0].state;
-  let list = models.filter((m) => matches(m, query));
+  let list = results(query, state);
   const sort = query.get("sort") || "new";
   if (sort === "rating") list = [...list].sort((a, b) => b.rating - a.rating);
   if (sort === "price") list = [...list].sort((a, b) => a.price - b.price);
