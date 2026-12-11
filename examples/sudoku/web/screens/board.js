@@ -118,8 +118,9 @@ export function render({ go, game, params }) {
     e.preventDefault();
   };
 
+  let solvedTimer;
   const off = game.subscribe((e) => {
-    if (e.type === 'solved') setTimeout(() => go('game', { sheet: 'solved', replace: true }), 700);
+    if (e.type === 'solved') solvedTimer = setTimeout(() => go('game', { sheet: 'solved', replace: true }), 700);
     draw(e);
   });
   document.addEventListener('keydown', onKey);
@@ -128,6 +129,7 @@ export function render({ go, game, params }) {
   return {
     el,
     title: 'Play',
-    cleanup: () => { off(); game.stopClock(); document.removeEventListener('keydown', onKey); },
+    // A board left before the solved dialog opens must not pull the player back.
+    cleanup: () => { clearTimeout(solvedTimer); off(); game.stopClock(); document.removeEventListener('keydown', onKey); },
   };
 }
