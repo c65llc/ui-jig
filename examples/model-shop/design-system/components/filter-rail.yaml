@@ -1,0 +1,9 @@
+id: filter-rail
+noun: Filter rail
+description: "The filter groups beside the results on a wide screen, and the chips of active filters."
+ruling: "@ruling:filter-placement"
+tokens: [filter-rail-bg, filter-rail-chip, filter-rail-width]
+owners: [web/css/filter-rail.css]
+implementations:
+  web: web/css/filter-rail.css
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"

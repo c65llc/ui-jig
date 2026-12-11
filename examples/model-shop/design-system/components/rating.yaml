@@ -1,0 +1,9 @@
+id: rating
+noun: Rating
+description: "Stars and the review count."
+ruling: "@ruling:model-card"
+tokens: [rating-fill, rating-empty]
+owners: [web/css/rating.css]
+implementations:
+  web: web/css/rating.css
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"

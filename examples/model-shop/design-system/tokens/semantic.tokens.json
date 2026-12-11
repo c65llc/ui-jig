@@ -1,0 +1,251 @@
+{
+  "surface": {
+    "$type": "color",
+    "$value": "{parchment.50}",
+    "$description": "The page background.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "surface-raised": {
+    "$type": "color",
+    "$value": "{parchment.100}",
+    "$description": "Cards, the header and panels that sit on the page.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "surface-sunken": {
+    "$type": "color",
+    "$value": "{parchment.200}",
+    "$description": "Wells: the model viewer stage, search fields, the filter rail.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "ink": {
+    "$type": "color",
+    "$value": "{obsidian.900}",
+    "$description": "Body text, labels and icons.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "ink-muted": {
+    "$type": "color",
+    "$value": "{obsidian.700}",
+    "$description": "Secondary text: creator names, counts, captions.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "border": {
+    "$type": "color",
+    "$value": "{parchment.400}",
+    "$description": "Card, field and divider lines.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": "{ember.600}",
+    "$description": "The primary action, links and the current selection; set per collection.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "accent-ink": {
+    "$type": "color",
+    "$value": "{parchment.50}",
+    "$description": "Text and icons on the accent.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "accent-soft": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "from": "{accent}",
+      "components": [
+        "l",
+        "c",
+        "h"
+      ],
+      "alpha": "alpha * 0.14"
+    },
+    "$description": "A wash of the accent behind a selected chip or row.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "price": {
+    "$type": "color",
+    "$value": "{obsidian.950}",
+    "$description": "Prices.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "sale": {
+    "$type": "color",
+    "$value": "{ruby.500}",
+    "$description": "Sale prices and the sale badge.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "rating": {
+    "$type": "color",
+    "$value": "{gold.400}",
+    "$description": "Filled rating stars.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap-sm": {
+    "$type": "dimension",
+    "$value": "{space.2}",
+    "$description": "The space between items in a row or list.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap-md": {
+    "$type": "dimension",
+    "$value": "{space.4}",
+    "$description": "The space between cards and inside them.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap-lg": {
+    "$type": "dimension",
+    "$value": "{space.8}",
+    "$description": "The space between page sections.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-sm": {
+    "$type": "dimension",
+    "$value": "{corner.md}",
+    "$description": "The corners of fields, chips and buttons.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-lg": {
+    "$type": "dimension",
+    "$value": "{corner.lg}",
+    "$description": "The corners of cards, sheets and the viewer.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-pill": {
+    "$type": "dimension",
+    "$value": "{corner.pill}",
+    "$description": "Fully rounded chips and badges.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "font-sans": {
+    "$type": "fontFamily",
+    "$value": "{type.family.sans}",
+    "$description": "The interface typeface.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "font-display": {
+    "$type": "fontFamily",
+    "$value": "{type.family.display}",
+    "$description": "Headings, model names and prices.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-sm": {
+    "$type": "dimension",
+    "$value": "{type.size.body}",
+    "$description": "Body and label text.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-caption": {
+    "$type": "dimension",
+    "$value": "{type.size.sm}",
+    "$description": "Captions, counts and badges.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-title": {
+    "$type": "dimension",
+    "$value": "{type.size.xl}",
+    "$description": "Page and model titles.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-hero": {
+    "$type": "dimension",
+    "$value": "{type.size.hero}",
+    "$description": "The storefront hero headline.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  }
+}

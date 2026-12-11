@@ -1,0 +1,7 @@
+{
+  "capabilities": [
+    {"name": "signedIn", "about": "Has an account and is signed in."},
+    {"name": "ownsModel", "about": "Has bought the model, so may download its files."},
+    {"name": "commercialLicense", "about": "Holds a commercial licence to sell prints of the model."}
+  ]
+}

@@ -1,0 +1,915 @@
+screens:
+  store.home:
+    title: Storefront
+    area: store
+    purpose: Show what is new and featured, and send shoppers into a collection, a category or a bundle.
+    presentation: root
+    files:
+      web: [web/views/home.js]
+    layout:
+      - {region: header, widget: site-header}
+      - region: collection
+        kind: menu
+        items:
+          - {label: Tabletop, to: catalog.browse, params: {collection: tabletop}}
+          - {label: Print gear, to: catalog.browse, params: {collection: print}}
+      - region: page
+        kind: scroll
+        children:
+          - region: hero
+            kind: carousel
+            children:
+              - region: hero-slide
+                kind: overlay
+                width: 1/1
+                children:
+                  - {region: hero-art, kind: media, label: Featured set render}
+                  - region: hero-copy
+                    kind: column
+                    align: start
+                    justify: end
+                    padding: 24
+                    children:
+                      - {region: hero-title, kind: header, label: The Sunken Crypt terrain set}
+                      - region: hero-shop
+                        kind: primary-action
+                        label: Shop the set
+                        to: model.detail
+          - region: categories
+            kind: wrap
+            gap: 8
+            children:
+              - region: minis
+                kind: action
+                label: Miniatures
+                to: catalog.browse
+                params:
+                  category: minis
+              - region: terrain
+                kind: action
+                label: Terrain
+                to: catalog.browse
+                params:
+                  category: terrain
+              - region: props
+                kind: action
+                label: Props and dice towers
+                to: catalog.browse
+                params:
+                  category: props
+              - region: printers
+                kind: action
+                label: Printer upgrades
+                to: catalog.browse
+                params:
+                  category: printers
+          - {region: new-title, kind: header, label: New this week}
+          - region: new
+            kind: carousel
+            children:
+              - {region: new-1, widget: model-card, width: 3/5}
+              - {region: new-2, widget: model-card, width: 3/5}
+              - {region: new-3, widget: model-card, width: 3/5}
+          - {region: warband, widget: bundle-deal}
+          - region: footer
+            kind: footer
+            children:
+              - region: library-link
+                kind: action
+                label: Your library
+                to: account.library
+                requires: signedIn
+              - {region: sign-in-link, kind: action, label: Sign in, to: auth.sign-in}
+    layouts:
+      web-wide:
+        - {region: header, widget: site-header}
+        - region: collection
+          kind: menu
+          items:
+            - {label: Tabletop, to: catalog.browse, params: {collection: tabletop}}
+            - {label: Print gear, to: catalog.browse, params: {collection: print}}
+        - region: page
+          kind: scroll
+          children:
+            - region: hero
+              kind: carousel
+              children:
+                - region: hero-slide
+                  kind: overlay
+                  width: 1/1
+                  children:
+                    - {region: hero-art, kind: media, label: Featured set render}
+                    - region: hero-copy
+                      kind: column
+                      align: start
+                      justify: center
+                      padding: 48
+                      children:
+                        - {region: hero-title, kind: header, label: The Sunken Crypt terrain set}
+                        - region: hero-shop
+                          kind: primary-action
+                          label: Shop the set
+                          to: model.detail
+            - region: categories
+              kind: grid
+              columns: 4
+              gap: 16
+              children:
+                - region: minis
+                  kind: action
+                  label: Miniatures
+                  to: catalog.browse
+                  params:
+                    category: minis
+                - region: terrain
+                  kind: action
+                  label: Terrain
+                  to: catalog.browse
+                  params:
+                    category: terrain
+                - region: props
+                  kind: action
+                  label: Props and dice towers
+                  to: catalog.browse
+                  params:
+                    category: props
+                - region: printers
+                  kind: action
+                  label: Printer upgrades
+                  to: catalog.browse
+                  params:
+                    category: printers
+            - {region: new-title, kind: header, label: New this week}
+            - region: new
+              kind: grid
+              columns: 3
+              gap: 16
+              children:
+                - {region: new-1, widget: model-card}
+                - {region: new-2, widget: model-card}
+                - {region: new-3, widget: model-card}
+            - {region: warband, widget: bundle-deal}
+            - region: footer
+              kind: footer
+              justify: space-between
+              children:
+                - region: library-link
+                  kind: action
+                  label: Your library
+                  to: account.library
+                  requires: signedIn
+                - {region: sign-in-link, kind: action, label: Sign in, to: auth.sign-in}
+  catalog.browse:
+    title: Browse models
+    area: catalog
+    purpose: Narrow the catalog by game, scale and printer, then pick a model to look at.
+    presentation: route
+    states: [empty, loading]
+    files:
+      web: [web/views/browse.js]
+    layout:
+      - {region: header, widget: site-header}
+      - region: toolbar
+        kind: bar
+        justify: space-between
+        children:
+          - {region: count, kind: text, label: 248 models}
+          - {region: filter, kind: action, label: Filters · 2, to: catalog.filters}
+          - region: sort
+            kind: menu
+            items:
+              - {label: Newest}
+              - {label: Best rated}
+              - {label: Price}
+      - region: active
+        kind: wrap
+        gap: 8
+        children:
+          - {region: chip-scale, kind: action, label: 32 mm ×}
+          - {region: chip-supports, kind: action, label: Pre-supported ×}
+      - region: results
+        kind: list
+        item: {widget: model-card}
+        empty:
+          label: No models match. Clear a filter?
+    layouts:
+      web-wide:
+        - {region: header, widget: site-header}
+        - region: body
+          kind: sidebar
+          children:
+            - region: filter-rail
+              kind: accordion
+              children:
+                - region: game
+                  kind: section
+                  children:
+                    - {region: game-pick, kind: field, label: Category}
+                - region: scale
+                  kind: section
+                  children:
+                    - {region: scale-pick, kind: field, label: 'Scale · 28 mm, 32 mm, 75 mm'}
+                - region: printer
+                  kind: section
+                  children:
+                    - {region: printer-pick, kind: field, label: Resin or filament}
+                - region: price
+                  kind: section
+                  children:
+                    - {region: price-pick, kind: field, label: Price range}
+            - region: main
+              kind: column
+              gap: 16
+              children:
+                - region: toolbar
+                  kind: bar
+                  justify: space-between
+                  children:
+                    - {region: count, kind: text, label: 248 models}
+                    - region: sort
+                      kind: menu
+                      items:
+                        - {label: Newest}
+                        - {label: Best rated}
+                        - {label: Price}
+                - region: active
+                  kind: wrap
+                  gap: 8
+                  children:
+                    - {region: chip-scale, kind: action, label: 32 mm ×}
+                    - {region: chip-supports, kind: action, label: Pre-supported ×}
+                - region: results
+                  kind: grid
+                  columns: 4
+                  gap: 16
+                  children:
+                    - {region: result-1, widget: model-card}
+                    - {region: result-2, widget: model-card}
+                    - {region: result-3, widget: model-card}
+                    - {region: result-4, widget: model-card}
+                    - {region: result-5, widget: model-card}
+                    - {region: result-6, widget: model-card}
+                    - {region: result-7, widget: model-card}
+                    - {region: result-8, widget: model-card}
+  catalog.filters:
+    title: Filters
+    area: catalog
+    purpose: On a phone, choose filters in a sheet over the results and see the count change before applying them.
+    presentation: sheet
+    formFactors: [web-narrow]
+    files:
+      web: [web/views/filters.js]
+    layout:
+      - region: sheet-bar
+        kind: bar
+        justify: space-between
+        children:
+          - {region: reset, kind: action, label: Reset}
+          - {region: sheet-title, kind: header, label: Filters}
+      - region: groups
+        kind: accordion
+        children:
+          - region: game
+            kind: section
+            children:
+              - {region: game-pick, kind: field, label: Category}
+          - region: scale
+            kind: section
+            children:
+              - {region: scale-pick, kind: field, label: 'Scale · 28 mm, 32 mm, 75 mm'}
+          - region: printer
+            kind: section
+            children:
+              - {region: printer-pick, kind: field, label: Resin or filament}
+          - region: price
+            kind: section
+            children:
+              - {region: price-pick, kind: field, label: Price range}
+      - region: apply-bar
+        kind: footer
+        children:
+          - {region: apply, kind: primary-action, label: Show 31 models, to: catalog.browse}
+  model.detail:
+    title: Model
+    area: model
+    purpose: Everything a buyer needs to choose a model - renders, the files, print settings, licence and reviews - and the button to buy it.
+    presentation: route
+    files:
+      web: [web/views/model.js]
+    layout:
+      - {region: header, widget: site-header}
+      - region: page
+        kind: scroll
+        children:
+          - region: gallery
+            kind: carousel
+            children:
+              - {region: render-1, kind: media, label: Painted render, width: 1/1}
+              - {region: render-2, kind: media, label: Grey render, width: 1/1}
+              - {region: render-3, kind: media, label: Supports preview, width: 1/1}
+          - {region: open-viewer, kind: action, label: Spin in 3D, to: model.viewer}
+          - {region: name, kind: header, label: Drowned Knight Captain}
+          - {region: creator, kind: action, label: by Saltmarsh Forge, to: creator.profile}
+          - region: buy-box
+            kind: card
+            gap: 8
+            children:
+              - {region: price, kind: text, label: $14 · personal licence}
+              - region: licence
+                kind: menu
+                items:
+                  - {label: Personal}
+                  - {label: Commercial, to: model.licence}
+              - {region: add, kind: primary-action, label: Add to bag, to: cart.bag}
+              - region: print-for-me
+                kind: action
+                label: Order a printed copy
+                to: model.print-order
+                status: proposed
+          - region: details
+            kind: tab-group
+            children:
+              - region: about
+                kind: section
+                children:
+                  - region: about-text
+                    kind: text
+                    label: 'A 32 mm hero in barnacled plate, with two weapon options and a scenic base. Tested on resin and filament printers.'
+              - region: print-settings
+                kind: section
+                children:
+                  - region: settings-list
+                    kind: list
+                    item: {kind: text, label: Setting · value}
+              - region: files
+                kind: section
+                children:
+                  - region: file-list
+                    kind: list
+                    item: {kind: text, label: File · format · size}
+              - region: reviews
+                kind: section
+                children:
+                  - region: review-list
+                    kind: list
+                    item: {kind: card, label: Stars · print photo · review}
+          - {region: more-title, kind: header, label: From the same set}
+          - region: more
+            kind: carousel
+            children:
+              - {region: more-1, widget: model-card, width: 3/5}
+              - {region: more-2, widget: model-card, width: 3/5}
+      - region: buy-bar
+        kind: footer
+        align: center
+        justify: space-between
+        children:
+          - {region: bar-price, kind: text, label: $14}
+          - {region: bar-add, kind: primary-action, label: Add to bag, to: cart.bag}
+    layouts:
+      web-wide:
+        - {region: header, widget: site-header}
+        - region: page
+          kind: scroll
+          children:
+            - region: top
+              kind: split
+              children:
+                - region: viewer-side
+                  kind: column
+                  width: 3/5
+                  gap: 12
+                  children:
+                    - region: gallery
+                      kind: carousel
+                      children:
+                        - {region: render-1, kind: media, label: Painted render, width: 1/1}
+                        - {region: render-2, kind: media, label: Grey render, width: 1/1}
+                        - {region: render-3, kind: media, label: Supports preview, width: 1/1}
+                    - {region: open-viewer, kind: action, label: Spin in 3D, to: model.viewer}
+                - region: buy-side
+                  kind: column
+                  gap: 12
+                  children:
+                    - {region: name, kind: header, label: Drowned Knight Captain}
+                    - region: creator
+                      kind: action
+                      label: by Saltmarsh Forge
+                      to: creator.profile
+                    - region: buy-box
+                      kind: card
+                      gap: 8
+                      children:
+                        - {region: price, kind: text, label: $14 · personal licence}
+                        - region: licence
+                          kind: menu
+                          items:
+                            - {label: Personal}
+                            - {label: Commercial, to: model.licence}
+                        - {region: add, kind: primary-action, label: Add to bag, to: cart.bag}
+                        - region: print-for-me
+                          kind: action
+                          label: Order a printed copy
+                          to: model.print-order
+                          status: proposed
+            - region: details
+              kind: tab-group
+              children:
+                - region: about
+                  kind: section
+                  children:
+                    - region: about-text
+                      kind: text
+                      label: 'A 32 mm hero in barnacled plate, with two weapon options and a scenic base. Tested on resin and filament printers.'
+                - region: print-settings
+                  kind: section
+                  children:
+                    - region: settings-list
+                      kind: list
+                      item: {kind: text, label: Setting · value}
+                - region: files
+                  kind: section
+                  children:
+                    - region: file-list
+                      kind: list
+                      item: {kind: text, label: File · format · size}
+                - region: reviews
+                  kind: section
+                  children:
+                    - region: review-list
+                      kind: list
+                      item: {kind: card, label: Stars · print photo · review}
+            - {region: more-title, kind: header, label: From the same set}
+            - region: more
+              kind: grid
+              columns: 4
+              gap: 16
+              children:
+                - {region: more-1, widget: model-card}
+                - {region: more-2, widget: model-card}
+                - {region: more-3, widget: model-card}
+                - {region: more-4, widget: model-card}
+  model.licence:
+    title: Commercial licence
+    area: model
+    purpose: Explain what a commercial licence allows before the buyer switches to it.
+    presentation: dialog
+    files:
+      web: [web/views/licence.js]
+    layout:
+      - {region: licence-title, kind: header, label: Sell prints of this model}
+      - region: terms
+        kind: text
+        label: 'Sell up to 500 printed copies a year, painted or not. The digital files stay yours alone.'
+      - {region: choose, kind: primary-action, label: Use commercial · $39, to: model.detail}
+      - {region: keep, kind: action, label: Keep personal}
+  model.print-order:
+    title: Order a printed copy
+    area: model
+    purpose: Have the shop's print partner print and post the model, for buyers without a printer.
+    presentation: route
+    status: proposed
+    layout:
+      - {region: header, widget: site-header}
+      - {region: material, kind: field, label: Resin grey or painted}
+      - {region: quantity, kind: field, label: Quantity}
+      - {region: order, kind: primary-action, label: Order print · from $9, to: cart.bag}
+  model.viewer:
+    title: 3D viewer
+    area: model
+    purpose: Spin, zoom and slice the model, see it beside a 32 mm reference and check where the supports go.
+    presentation: sheet
+    files:
+      web: [web/views/viewer.js]
+    layout:
+      - region: viewer-bar
+        kind: bar
+        justify: space-between
+        children:
+          - {region: viewer-title, kind: header, label: Drowned Knight Captain}
+          - {region: close, kind: action, label: Done, to: model.detail}
+      - region: stage
+        kind: freeform
+        children:
+          - region: model
+            kind: media
+            label: Turntable render
+            position:
+              x: 16
+              y: 16
+              width: 358
+              height: 420
+          - {region: scale-ref, kind: text, label: 32 mm reference, position: {x: 24, y: 400}}
+          - region: view-modes
+            kind: popover
+            position: {x: 230, y: 24, width: 136}
+            children:
+              - {region: mode-painted, kind: action, label: Painted}
+              - {region: mode-supports, kind: action, label: Supports}
+      - region: controls
+        kind: bar
+        justify: center
+        children:
+          - {region: rotate, kind: action, label: Rotate}
+          - {region: zoom, kind: action, label: Zoom}
+          - {region: slice, kind: action, label: Slice}
+    layouts:
+      web-wide:
+        - region: viewer-bar
+          kind: bar
+          justify: space-between
+          children:
+            - {region: viewer-title, kind: header, label: Drowned Knight Captain}
+            - {region: close, kind: action, label: Done, to: model.detail}
+        - region: body
+          kind: row
+          children:
+            - region: stage
+              kind: freeform
+              children:
+                - region: model
+                  kind: media
+                  label: Turntable render
+                  position:
+                    x: 24
+                    y: 24
+                    width: 900
+                    height: 640
+                - {region: scale-ref, kind: text, label: 32 mm reference, position: {x: 40, y: 620}}
+                - region: view-modes
+                  kind: popover
+                  position: {x: 760, y: 40, width: 150}
+                  children:
+                    - {region: mode-painted, kind: action, label: Painted}
+                    - {region: mode-supports, kind: action, label: Supports}
+            - region: controls
+              kind: column
+              width: 240
+              gap: 12
+              children:
+                - {region: rotate, kind: action, label: Rotate}
+                - {region: zoom, kind: action, label: Zoom}
+                - {region: slice, kind: action, label: Slice}
+                - region: print-notes
+                  kind: disclosure
+                  children:
+                    - region: print-notes-text
+                      kind: text
+                      label: 'Layer height 0.05 mm, 35° tilt, 41 supports'
+  creator.profile:
+    title: Creator
+    area: creator
+    purpose: A sculptor's shop front - their sets, their followers and their release schedule.
+    presentation: route
+    files:
+      web: [web/views/creator.js]
+    layout:
+      - {region: header, widget: site-header}
+      - region: banner
+        kind: overlay
+        children:
+          - {region: cover, kind: media, label: Studio cover art}
+          - region: identity
+            kind: row
+            align: end
+            padding: 16
+            gap: 12
+            children:
+              - {region: avatar, kind: media, label: Avatar, width: 72}
+              - {region: creator-name, kind: header, label: Saltmarsh Forge}
+      - region: follow-bar
+        kind: bar
+        justify: space-between
+        children:
+          - {region: followers, kind: text, label: 12.4k followers · 86 models}
+          - {region: follow, kind: primary-action, label: Follow, requires: signedIn}
+      - region: sets
+        kind: tab-group
+        children:
+          - region: all
+            kind: section
+            children:
+              - region: all-models
+                kind: list
+                item: {widget: model-card}
+          - region: upcoming
+            kind: section
+            children:
+              - {region: upcoming-text, kind: text, label: 'Next drop: The Gilded Reef, 12 March'}
+    layouts:
+      web-wide:
+        - {region: header, widget: site-header}
+        - region: banner
+          kind: overlay
+          children:
+            - {region: cover, kind: media, label: Studio cover art}
+            - region: identity
+              kind: row
+              align: end
+              padding: 32
+              gap: 16
+              children:
+                - {region: avatar, kind: media, label: Avatar, width: 96}
+                - {region: creator-name, kind: header, label: Saltmarsh Forge}
+        - region: follow-bar
+          kind: bar
+          justify: space-between
+          children:
+            - {region: followers, kind: text, label: 12.4k followers · 86 models}
+            - {region: follow, kind: primary-action, label: Follow, requires: signedIn}
+        - region: sets
+          kind: tab-group
+          children:
+            - region: all
+              kind: section
+              children:
+                - region: all-models
+                  kind: grid
+                  columns: 4
+                  gap: 16
+                  children:
+                    - {region: set-1, widget: model-card}
+                    - {region: set-2, widget: model-card}
+                    - {region: set-3, widget: model-card}
+                    - {region: set-4, widget: model-card}
+            - region: upcoming
+              kind: section
+              children:
+                - {region: upcoming-text, kind: text, label: 'Next drop: The Gilded Reef, 12 March'}
+  bundle.builder:
+    title: Build a warband
+    area: bundle
+    purpose: Pick any five models from a set for one bundle price, watching the saving grow.
+    presentation: route
+    files:
+      web: [web/views/bundle.js]
+    layout:
+      - {region: header, widget: site-header}
+      - {region: bundle-title, kind: header, label: Build a warband · any 5 for $45}
+      - {region: progress, kind: banner, label: 3 of 5 picked · saving $12}
+      - region: picks
+        kind: grid
+        columns: 2
+        gap: 12
+        children:
+          - {region: pick-1, widget: model-card}
+          - {region: pick-2, widget: model-card}
+          - {region: pick-3, widget: model-card}
+          - {region: pick-4, widget: model-card}
+      - region: bundle-bar
+        kind: footer
+        align: center
+        justify: space-between
+        children:
+          - {region: bundle-total, kind: text, label: $45 · was $57}
+          - {region: add-bundle, kind: primary-action, label: Add warband, to: cart.bag}
+    layouts:
+      web-wide:
+        - {region: header, widget: site-header}
+        - region: body
+          kind: sidebar
+          children:
+            - region: summary
+              kind: column
+              gap: 12
+              children:
+                - {region: bundle-title, kind: header, label: Build a warband · any 5 for $45}
+                - {region: progress, kind: banner, label: 3 of 5 picked · saving $12}
+                - region: chosen
+                  kind: list
+                  item: {kind: text, label: Picked model · price}
+                - {region: bundle-total, kind: text, label: $45 · was $57}
+                - {region: add-bundle, kind: primary-action, label: Add warband, to: cart.bag}
+            - region: picks
+              kind: grid
+              columns: 4
+              gap: 16
+              children:
+                - {region: pick-1, widget: model-card}
+                - {region: pick-2, widget: model-card}
+                - {region: pick-3, widget: model-card}
+                - {region: pick-4, widget: model-card}
+                - {region: pick-5, widget: model-card}
+                - {region: pick-6, widget: model-card}
+                - {region: pick-7, widget: model-card}
+                - {region: pick-8, widget: model-card}
+  cart.bag:
+    title: Bag
+    area: cart
+    purpose: Review what is in the bag, change licences, and go to checkout.
+    presentation: sheet
+    states: [empty]
+    files:
+      web: [web/views/bag.js]
+    layout:
+      - region: bag-bar
+        kind: bar
+        justify: space-between
+        children:
+          - {region: bag-title, kind: header, label: Your bag · 3}
+          - {region: close, kind: action, label: Close}
+      - region: lines
+        kind: list
+        item: {kind: card, label: Thumb · model · licence · price}
+        empty:
+          label: Your bag is empty. The crypt awaits.
+      - region: totals
+        kind: section
+        children:
+          - {region: subtotal, kind: text, label: Subtotal · $73}
+          - {region: saving, kind: text, label: Bundle saving · −$12}
+      - region: checkout-bar
+        kind: footer
+        children:
+          - {region: checkout, kind: primary-action, label: Check out · $61, to: checkout.pay}
+  checkout.done:
+    title: Order complete
+    area: cart
+    purpose: Confirm the order and hand the buyer straight to their files.
+    presentation: route
+    files:
+      web: [web/views/done.js]
+    layout:
+      - {region: header, widget: site-header}
+      - region: thanks
+        kind: column
+        align: center
+        justify: center
+        gap: 16
+        children:
+          - {region: done-title, kind: header, label: Your models are ready}
+          - region: done-text
+            kind: text
+            label: A receipt is on its way. Every file is in your library.
+          - region: to-library
+            kind: primary-action
+            label: Go to your library
+            to: account.library
+  checkout.pay:
+    title: Checkout
+    area: cart
+    purpose: Pay for the bag. Files are digital, so there is no shipping step.
+    presentation: route
+    files:
+      web: [web/views/checkout.js]
+    layout:
+      - {region: header, widget: site-header}
+      - region: form
+        kind: section
+        gap: 12
+        children:
+          - {region: email, kind: field, label: Email for the receipt}
+          - {region: card, kind: field, label: Card number}
+          - region: card-row
+            kind: row
+            gap: 12
+            children:
+              - {region: expiry, kind: field, label: MM / YY}
+              - {region: cvc, kind: field, label: CVC}
+      - region: order-summary
+        kind: disclosure
+        children:
+          - region: summary-lines
+            kind: list
+            item: {kind: text, label: Model · licence · price}
+      - region: pay-bar
+        kind: footer
+        children:
+          - {region: pay, kind: primary-action, label: Pay $61, to: checkout.done}
+    layouts:
+      web-wide:
+        - {region: header, widget: site-header}
+        - region: body
+          kind: split
+          children:
+            - region: form
+              kind: section
+              width: 3/5
+              gap: 12
+              children:
+                - {region: email, kind: field, label: Email for the receipt}
+                - {region: card, kind: field, label: Card number}
+                - region: card-row
+                  kind: row
+                  gap: 12
+                  children:
+                    - {region: expiry, kind: field, label: MM / YY}
+                    - {region: cvc, kind: field, label: CVC}
+                - {region: pay, kind: primary-action, label: Pay $61, to: checkout.done}
+            - region: order-summary
+              kind: section
+              children:
+                - region: summary-lines
+                  kind: list
+                  item: {kind: text, label: Model · licence · price}
+  account.download:
+    title: Download files
+    area: account
+    purpose: Choose which version of the files to download - supported or not, and which format.
+    presentation: dialog
+    files:
+      web: [web/views/download.js]
+    layout:
+      - {region: download-title, kind: header, label: Drowned Knight Captain}
+      - {region: variant, kind: field, label: Pre-supported or unsupported}
+      - {region: format, kind: field, label: STL · 3MF · OBJ}
+      - {region: get, kind: primary-action, label: Download · 84 MB, requires: ownsModel}
+      - {region: cancel, kind: action, label: Cancel, to: account.library}
+  account.library:
+    title: Your library
+    area: account
+    purpose: Every model the buyer owns, with its files ready to download again at any time.
+    presentation: route
+    states: [empty]
+    files:
+      web: [web/views/library.js]
+    layout:
+      - {region: header, widget: site-header}
+      - {region: library-title, kind: header, label: Your library · 12 models}
+      - region: owned
+        kind: list
+        item:
+          kind: card
+          children:
+            - {region: owned-name, kind: text, label: Model · bought date}
+            - region: download
+              kind: action
+              label: Download
+              to: account.download
+              requires: ownsModel
+        empty:
+          label: Nothing here yet. Your first model is a click away.
+    layouts:
+      web-wide:
+        - {region: header, widget: site-header}
+        - {region: library-title, kind: header, label: Your library · 12 models}
+        - region: owned
+          kind: list
+          item:
+            kind: card
+            children:
+              - {region: owned-name, kind: text, label: Model · bought date · licence}
+              - region: download
+                kind: action
+                label: Download
+                to: account.download
+                requires: ownsModel
+          empty:
+            label: Nothing here yet. Your first model is a click away.
+  auth.sign-in:
+    title: Sign in
+    area: account
+    purpose: Sign in to see the library and follow creators.
+    presentation: dialog
+    files:
+      web: [web/views/signin.js]
+    layout:
+      - {region: signin-title, kind: header, label: 'Welcome back, adventurer'}
+      - {region: email, kind: field, label: Email}
+      - region: send-link
+        kind: primary-action
+        label: Email me a sign-in link
+        to: account.library
+      - {region: cancel, kind: action, label: Not now}
+widgets:
+  bundle-deal:
+    title: Bundle deal
+    purpose: The banner that sells a pick-your-own bundle, on the storefront and in the bag.
+    layout:
+      - region: deal
+        kind: section
+        padding: 24
+        gap: 12
+        style: {surface: surface-sunken}
+        children:
+          - {region: deal-title, kind: header, label: Build a warband · any 5 for $45}
+          - region: deal-text
+            kind: text
+            label: Mix sculptors and sets. The saving shows as you pick.
+            style:
+              text: ink-muted
+          - {region: deal-start, kind: primary-action, label: Start picking, to: bundle.builder}
+  model-card:
+    title: Model card
+    purpose: One model in a grid or carousel - its render, name, sculptor, rating and price.
+    layout:
+      - region: card
+        kind: card
+        gap: 8
+        children:
+          - {region: thumb, kind: media, label: Model render}
+          - {region: model-name, kind: header, label: Model name, to: model.detail}
+          - {region: creator, kind: text, label: Sculptor}
+          - {region: meta, kind: text, label: ★ 4.8 · $14}
+  site-header:
+    title: Site header
+    purpose: The shop's name, search and the bag, on every page.
+    layout:
+      - region: bar
+        kind: bar
+        align: center
+        justify: space-between
+        children:
+          - {region: logo, kind: header, label: Hoardstone, to: store.home}
+          - {region: search, kind: field, label: 'Search models, sculptors, games'}
+          - {region: bag, kind: action, label: Bag · 3, to: cart.bag}

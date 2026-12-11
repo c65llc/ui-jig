@@ -1,0 +1,9 @@
+id: badge
+noun: Badge
+description: "A small pill on a render or file row: Pre-supported, New, STL."
+ruling: "@ruling:model-card"
+tokens: [badge-bg, badge-ink, badge-radius]
+owners: [web/css/badge.css]
+implementations:
+  web: web/css/badge.css
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"

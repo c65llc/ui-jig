@@ -1,0 +1,37 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "mode": "appearance:dark"
+    }
+  },
+  "surface": {
+    "$value": "{obsidian.950}"
+  },
+  "surface-raised": {
+    "$value": "{obsidian.900}"
+  },
+  "surface-sunken": {
+    "$value": "{obsidian.800}"
+  },
+  "ink": {
+    "$value": "{parchment.50}"
+  },
+  "ink-muted": {
+    "$value": "{parchment.400}"
+  },
+  "border": {
+    "$value": "{obsidian.700}"
+  },
+  "price": {
+    "$value": "{parchment.50}"
+  },
+  "sale": {
+    "$value": "{ruby.300}"
+  },
+  "accent": {
+    "$value": "{ember.500}"
+  },
+  "accent-ink": {
+    "$value": "{obsidian.950}"
+  }
+}

@@ -1,0 +1,4 @@
+/* The price tag component: owns the price-tag-* tokens. */
+.price-tag { color: var(--price-tag-ink); font-family: var(--price-tag-font); font-weight: 700; white-space: nowrap; }
+.price-tag--sale { color: var(--price-tag-sale); }
+.price-tag s { color: var(--ink-muted); font-weight: 400; font-size: var(--text-caption); }

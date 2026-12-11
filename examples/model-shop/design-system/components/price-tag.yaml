@@ -1,0 +1,9 @@
+id: price-tag
+noun: Price tag
+description: "A price in the display face; a sale price in the sale colour beside the struck old one."
+ruling: "@ruling:price-display"
+tokens: [price-tag-ink, price-tag-sale, price-tag-font]
+owners: [web/css/price-tag.css]
+implementations:
+  web: web/css/price-tag.css
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"
