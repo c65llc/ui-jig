@@ -1,5 +1,5 @@
 // Unit tests for Ninefold's engine and game, named by the Gantry rulings
-// they hold. Run with: node --test web/tests/
+// they hold. Run with: node --test "web/tests/*.test.js"
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generate, countSolutions, conflicts, PEERS, DIFFICULTIES } from '../js/sudoku.js';
@@ -104,4 +104,34 @@ test('a solved game takes no undo or erase', () => {
   game.undo();
   game.erase();
   assert.deepEqual(game.current().grid, before);
+});
+
+test('abandoning a puzzle resets its streak, continuing keeps it', () => {
+  const store = new Map();
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)) },
+  });
+  game.setPersistence(true);
+  try {
+    const solve = () => {
+      const g = game.current();
+      for (let i = 0; i < 81; i++) if (!g.grid[i]) { game.select(i); game.enter(g.solution[i]); }
+    };
+    start('easy');
+    solve();
+    assert.equal(game.getStats().easy.streak, 1);
+    start('easy'); // the solved game is not abandoned
+    game.resume(); // continuing a saved game keeps the streak
+    assert.equal(game.getStats().easy.streak, 1);
+    start('easy'); // abandons the unfinished one
+    assert.equal(game.getStats().easy.streak, 0);
+    solve();
+    assert.equal(game.getStats().easy.streak, 1);
+  } finally {
+    game.setPersistence(false);
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous);
+    else delete globalThis.localStorage;
+  }
 });

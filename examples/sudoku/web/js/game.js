@@ -59,6 +59,10 @@ export function dailySeed(date = new Date()) {
 }
 
 export function newGame({ difficulty = 'easy', seed = Math.floor(Math.random() * 2 ** 31), daily = false } = {}) {
+  const stats = getStats();
+  // Replacing an unfinished puzzle ends that difficulty's streak.
+  const abandoned = game && !game.solved ? game : savedGame();
+  if (abandoned && !abandoned.solved && stats[abandoned.difficulty]) stats[abandoned.difficulty].streak = 0;
   const { puzzle, solution } = generate(seed, difficulty);
   game = {
     seed, difficulty, daily, puzzle, solution,
@@ -75,7 +79,6 @@ export function newGame({ difficulty = 'easy', seed = Math.floor(Math.random() *
     flash: [],
     hintCell: -1,
   };
-  const stats = getStats();
   const s = (stats[difficulty] ??= { played: 0, solved: 0, best: null, streak: 0 });
   s.played++;
   write(STATS_KEY, stats);

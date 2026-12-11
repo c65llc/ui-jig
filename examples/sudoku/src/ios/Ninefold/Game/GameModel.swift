@@ -67,6 +67,8 @@ final class GameModel: ObservableObject {
     var savedGame: GameState? { state.flatMap { $0.solved ? nil : $0 } }
 
     func newGame(_ difficulty: Difficulty, seed: UInt32 = .random(in: 0..<UInt32.max), daily: Bool = false) {
+        // Replacing an unfinished puzzle ends that difficulty's streak.
+        if let abandoned = savedGame { stats[abandoned.difficulty]?.streak = 0 }
         let (puzzle, solution) = Sudoku.generate(seed: seed, difficulty: difficulty)
         state = GameState(seed: seed, difficulty: difficulty, daily: daily, puzzle: puzzle, solution: solution,
                           grid: puzzle, notes: Array(repeating: 0, count: 81), selected: puzzle.firstIndex(of: 0) ?? 0)
