@@ -15,7 +15,7 @@ import * as done from "./views/done.js";
 import * as library from "./views/library.js";
 import * as download from "./views/download.js";
 import * as signin from "./views/signin.js";
-import { byId, models } from "./data/catalog.js";
+import { byId, creators, models } from "./data/catalog.js";
 import { withoutOverlay } from "./ui.js";
 
 const KEY = "hoardstone";
@@ -119,7 +119,7 @@ const actions = {
   },
   "add-bundle": () => { state.bag.push({ bundle: state.bundle }); state.bundle = []; return () => go("#/bundle?sheet=bag"); },
   follow: (el) => {
-    if (!state.signedIn) return () => go(`${location.hash.split("?")[0]}?dialog=signin`);
+    if (!state.signedIn) return () => go(`${location.hash.split("?")[0]}?dialog=signin&follow=${encodeURIComponent(el.dataset.id)}`);
     const id = el.dataset.id;
     state.following = state.following.includes(id) ? state.following.filter((x) => x !== id) : [...state.following, id];
   },
@@ -153,7 +153,14 @@ document.addEventListener("submit", (e) => {
   e.preventDefault();
   const act = form.dataset.act;
   if (act === "search") return go(`#/browse?q=${encodeURIComponent(new FormData(form).get("q"))}`);
-  if (act === "signin") { state.signedIn = true; save(); return go(withoutOverlay()); }
+  if (act === "signin") {
+    state.signedIn = true;
+    // Finish the follow that asked for sign-in, as follow-a-sculptor promises.
+    const pending = new URLSearchParams(location.hash.split("?")[1] || "").get("follow");
+    if (creators[pending] && !state.following.includes(pending)) state.following.push(pending);
+    save();
+    return go(withoutOverlay());
+  }
   if (act === "pay") {
     if ([...form.querySelectorAll("input")].some((i) => !i.value.trim())) { form.querySelector("[data-error]").hidden = false; return; }
     const ids = state.bag.flatMap((l) => l.bundle || [l.id]);

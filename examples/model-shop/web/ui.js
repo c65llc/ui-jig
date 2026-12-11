@@ -66,7 +66,7 @@ export function withOverlay(kind, value, extra = {}) {
 export function withoutOverlay() {
   const [path, query = ""] = location.hash.slice(1).split("?");
   const q = new URLSearchParams(query);
-  for (const k of ["sheet", "dialog", "id"]) q.delete(k);
+  for (const k of ["sheet", "dialog", "id", "follow"]) q.delete(k);
   const s = q.toString();
   return `#${path || "/"}${s ? `?${s}` : ""}`;
 }
