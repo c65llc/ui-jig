@@ -139,7 +139,7 @@ function settingsBody() {
   return `<div class="settings__body" data-region="general">${accountHeader()}`
     + `<label class="field field--check" data-region="add-to-top"><input type="checkbox" data-action="add-on-top"${store.addOnTop ? " checked" : ""}><span class="field__label">Add new tasks on top</span></label>`
     + `<label class="field field--check" data-region="hide-completed"><input type="checkbox" data-action="hide-completed"${hidden ? " checked" : ""}><span class="field__label">Hide completed tasks</span></label>`
-    + `<label class="field field--check" data-region="sound"><input type="checkbox" checked><span class="field__label">Completion sound</span></label>`
+    + `<label class="field field--check" data-region="sound"><input type="checkbox" data-action="sound"${store.sound ? " checked" : ""}><span class="field__label">Completion sound</span></label>`
     + `<label class="field" data-region="density"><span class="field__label">Row density</span><select data-action="density">${["compact", "standard", "touch"].map((d) => `<option value="${d}"${density === d ? " selected" : ""}>${d[0].toUpperCase() + d.slice(1)}</option>`).join("")}</select></label></div>`;
 }
 

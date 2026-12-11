@@ -16,6 +16,8 @@ export const store = {
   events: seedEvents(),
   calendars: CALENDARS.map((c) => ({ ...c, on: true })),
   weekStart: 1, // Monday
+  defaultCal: "work",
+  timeZones: false,
   draft: null,
 };
 
@@ -196,6 +198,9 @@ const actions = {
     store.weekStart = Number(el.value);
     render();
   },
+  "default-calendar": (el) => {
+    store.defaultCal = el.value;
+  },
   density: (el) => {
     root.dataset.density = el.value;
     syncControls();
@@ -227,7 +232,7 @@ function saveDraft() {
   const endDay = addDays(day, span);
   const fields = {
     title: String(data.get("title") || "").trim() || "New event",
-    cal: String(data.get("calendar") || "work"),
+    cal: String(data.get("calendar") || store.defaultCal),
     place: String(data.get("place") || ""),
     notes: String(data.get("notes") || ""),
     allDay,
@@ -261,6 +266,10 @@ document.addEventListener("click", (e) => {
   fn(el);
 });
 document.addEventListener("change", (e) => {
+  if (e.target.matches("input[data-setting='time-zones']")) {
+    store.timeZones = e.target.checked;
+    return;
+  }
   const el = e.target.closest("select[data-action]");
   if (el) actions[el.dataset.action]?.(el);
 });

@@ -247,9 +247,9 @@ function accountHeader() {
 function settingsBody(s) {
   return `<div class="settings__body" data-region="general">${accountHeader()}`
     + `<label class="field" data-region="week-starts"><span class="field__label">Start week on</span><select data-action="week-start"><option value="1"${store.weekStart === 1 ? " selected" : ""}>Monday</option><option value="0"${store.weekStart === 0 ? " selected" : ""}>Sunday</option></select></label>`
-    + `<label class="field" data-region="default-calendar"><span class="field__label">Default calendar</span><select>${store.calendars.map((c) => `<option>${esc(c.name)}</option>`).join("")}</select></label>`
+    + `<label class="field" data-region="default-calendar"><span class="field__label">Default calendar</span><select data-action="default-calendar">${store.calendars.map((c) => `<option value="${c.id}"${store.defaultCal === c.id ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>`
     + `<label class="field" data-region="density"><span class="field__label">Row density</span><select data-action="density">${["compact", "standard", "touch"].map((d) => `<option value="${d}"${(document.documentElement.dataset.density ?? "standard") === d ? " selected" : ""}>${d[0].toUpperCase() + d.slice(1)}</option>`).join("")}</select></label>`
-    + `<label class="field field--check" data-region="time-zones"><input type="checkbox"><span class="field__label">Time zone support</span></label></div>`;
+    + `<label class="field field--check" data-region="time-zones"><input type="checkbox" data-setting="time-zones"${store.timeZones ? " checked" : ""}><span class="field__label">Time zone support</span></label></div>`;
 }
 
 function settingsView(s) {
@@ -301,7 +301,7 @@ function editForm(s) {
   const foot = s.platform === "macos" || s.platform === "windows"
     ? `<footer class="sheet__foot">${button("Cancel", "back", { kind: "secondary", region: "cancel" })}${button(save, "save", { kind: "primary", region: "save" })}</footer>`
     : "";
-  const calOptions = store.calendars.map((c) => `<option value="${c.id}"${(e?.cal ?? "work") === c.id ? " selected" : ""}>${esc(c.name)}</option>`).join("");
+  const calOptions = store.calendars.map((c) => `<option value="${c.id}"${(e?.cal ?? store.defaultCal) === c.id ? " selected" : ""}>${esc(c.name)}</option>`).join("");
   return `<form class="edit" data-screen="event.edit" autocomplete="off">${bar}${s.platform === "macos" ? `<h2 class="sheet__title sheet__title--mac" data-region="heading">${heading}</h2>` : ""}<div class="edit__fields" data-region="form">`
     + `<label class="field field--title" data-region="title"><span class="field__label">Title</span><input name="title" value="${esc(e?.title ?? "")}" placeholder="Title" autofocus></label>`
     + `<label class="field" data-region="place"><span class="field__label">Location or video call</span><input name="place" value="${esc(e?.place ?? "")}" placeholder="Location or video call"></label>`

@@ -17,6 +17,7 @@ export const store = {
   lists: LISTS.map((l) => ({ ...l })),
   showCompleted: new Set(["groceries", "launch"]),
   addOnTop: true,
+  sound: true,
   toast: null,
 };
 
@@ -182,6 +183,9 @@ const actions = {
     store.deleted = { t, at };
     toast(`Deleted “${t.title}”`, "deleted");
     go({ sheet: null, task: null });
+  },
+  sound: (el) => {
+    store.sound = el.checked;
   },
   "new-list": () => go({ sheet: "new-list" }),
   rename: () => go({ sheet: "rename" }),
