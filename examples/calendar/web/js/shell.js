@@ -387,7 +387,7 @@ function sidebar(s) {
 
 function macShell(s) {
   const e = findEvent(s.event);
-  const showInspector = e && ["day", "week", "month", "year"].includes(s.view);
+  const showInspector = e && ["day", "week", "month", "year", "search"].includes(s.view);
   return `<div class="window window--macos" data-platform-shell="macos">`
     + `<header class="toolbar toolbar--macos" data-region="toolbar">${trafficLights()}`
     + `<div class="toolbar__nav">${button("", "prev", { ic: "left", attrs: 'aria-label="Previous"' })}${button("Today", "today", { kind: "secondary", region: "today" })}${button("", "next", { ic: "right", attrs: 'aria-label="Next"' })}</div>`
@@ -400,7 +400,7 @@ function macShell(s) {
 
 function winShell(s) {
   const e = findEvent(s.event);
-  const showInspector = e && ["day", "week", "month", "year"].includes(s.view);
+  const showInspector = e && ["day", "week", "month", "year", "search"].includes(s.view);
   return `<div class="window window--windows" data-platform-shell="windows">`
     + `<header class="titlebar"><span class="titlebar__app">${icon("today")}Almanac Calendar</span><span class="titlebar__caps"><span class="win-caption">—</span><span class="win-caption">▢</span><span class="win-caption win-caption--close">${icon("close")}</span></span></header>`
     + `<div class="commandbar" data-region="toolbar">${button("New event", "new", { kind: "primary", region: "add", ic: "plus" })}`
