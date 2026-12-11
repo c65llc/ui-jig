@@ -1,0 +1,22 @@
+# Hoardstone's design system: an Airframe project. Two runtime axes: the
+# appearance (parchment by day, obsidian by night) and the collection, an
+# accent group that turns the shop ember for tabletop models and verdigris
+# for printing gear. Starboard themes the wireframes from the JSON contract;
+# the runnable shop under web/ reads the CSS.
+version: 1
+content: design-system
+modes:
+  appearance: {values: [light, dark], binding: runtime, web: {light: ":root", dark: ":root[data-theme='dark']"}}
+  collection: {values: [tabletop, print], base: tabletop, binding: runtime, group: accent, web: {attr: data-collection}}
+accentGroups:
+  required: [accent, accent-ink]
+platforms:
+  web:
+    emit: [css]
+    out: {css: web/tokens.css}
+    consumers: ["web/**/*.css"]
+    options:
+      declarations:
+        base: {color-scheme: light}
+        "appearance:dark": {color-scheme: dark}
+  json: {emit: [json]}

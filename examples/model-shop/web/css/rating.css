@@ -1,0 +1,5 @@
+/* The rating component: owns the rating-* tokens. */
+.rating { display: inline-flex; align-items: center; gap: 1px; font-size: var(--text-caption); }
+.rating__star { color: var(--rating-empty); }
+.rating__star--on { color: var(--rating-fill); }
+.rating__count { margin-left: 6px; color: var(--ink-muted); }

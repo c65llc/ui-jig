@@ -1,0 +1,13 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "mode": "collection:print"
+    }
+  },
+  "accent": {
+    "$value": "{verdigris.600}"
+  },
+  "accent-ink": {
+    "$value": "{parchment.50}"
+  }
+}

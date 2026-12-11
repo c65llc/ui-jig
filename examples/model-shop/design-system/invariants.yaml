@@ -1,0 +1,22 @@
+- id: ink-on-surface
+  kind: contrast
+  fg: ink
+  bg: surface
+  min: 4.5
+  forEach: [appearance]
+- id: muted-ink-on-raised
+  kind: contrast
+  fg: ink-muted
+  bg: surface-raised
+  min: 4.5
+  forEach: [appearance]
+- id: accent-ink-on-accent
+  kind: contrast
+  fg: accent-ink
+  bg: accent
+  min: 4.5
+  forEach: [appearance, collection]
+- id: touch-floor
+  kind: min-dimension
+  match: "*-target"
+  min: 44
