@@ -23,6 +23,13 @@ Files:
 
 Screenshots: none.
 
+Comp:
+
+- web-narrow: ![home.start comp on web-narrow](../comps/home.start.web-narrow.png)
+- web-wide: ![home.start comp on web-wide](../comps/home.start.web-wide.png)
+
+Fidelity: not judged
+
 Navigates to:
 
 - `help.how-to`
@@ -66,6 +73,13 @@ Files:
 
 Screenshots: none.
 
+Comp:
+
+- web-narrow: ![home.stats comp on web-narrow](../comps/home.stats.web-narrow.png)
+- web-wide: ![home.stats comp on web-wide](../comps/home.stats.web-wide.png)
+
+Fidelity: not judged
+
 Navigates to:
 
 - `home.start`
@@ -98,6 +112,13 @@ Files:
 - web: [web/screens/board.js](../../../web/screens/board.js)
 
 Screenshots: none.
+
+Comp:
+
+- web-narrow: ![play.board comp on web-narrow](../comps/play.board.web-narrow.png)
+- web-wide: ![play.board comp on web-wide](../comps/play.board.web-wide.png)
+
+Fidelity: not judged
 
 Navigates to:
 
@@ -136,6 +157,13 @@ Files:
 
 Screenshots: none.
 
+Comp:
+
+- web-narrow: ![play.pause comp on web-narrow](../comps/play.pause.web-narrow.png)
+- web-wide: ![play.pause comp on web-wide](../comps/play.pause.web-wide.png)
+
+Fidelity: not judged
+
 Navigates to:
 
 - `home.start`
@@ -169,6 +197,13 @@ Files:
 
 Screenshots: none.
 
+Comp:
+
+- web-narrow: ![play.solved comp on web-narrow](../comps/play.solved.web-narrow.png)
+- web-wide: ![play.solved comp on web-wide](../comps/play.solved.web-wide.png)
+
+Fidelity: not judged
+
 Navigates to:
 
 - `home.start`
@@ -201,6 +236,13 @@ Files:
 
 Screenshots: none.
 
+Comp:
+
+- web-narrow: ![settings.main comp on web-narrow](../comps/settings.main.web-narrow.png)
+- web-wide: ![settings.main comp on web-wide](../comps/settings.main.web-wide.png)
+
+Fidelity: not judged
+
 Navigates to:
 
 - `home.start`
@@ -231,6 +273,13 @@ Files:
 - web: [web/screens/how-to.js](../../../web/screens/how-to.js)
 
 Screenshots: none.
+
+Comp:
+
+- web-narrow: ![help.how-to comp on web-narrow](../comps/help.how-to.web-narrow.png)
+- web-wide: ![help.how-to comp on web-wide](../comps/help.how-to.web-wide.png)
+
+Fidelity: not judged
 
 Navigates to:
 

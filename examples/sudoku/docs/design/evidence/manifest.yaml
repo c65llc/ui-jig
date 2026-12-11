@@ -1,0 +1,181 @@
+frames:
+  - id: 001-web-help-how-to-web-narrow
+    sha256: abdc188013c622fbb387202de5f33df7980e52c5d1f0270f1bd65f8d7d7a1ffd
+    bytes: 72009
+    mime: image/png
+    width: 390
+    height: 844
+    platform: web
+    device: web-narrow
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-help-how-to-web-wide
+    sha256: a21e80abf01495b5e0e737ddbfd47539069eb39aa7e1658a9a166a6e86a2b289
+    bytes: 92808
+    mime: image/png
+    width: 1440
+    height: 900
+    platform: web
+    device: web-wide
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-home-start-web-narrow
+    sha256: 4de30a6532bda07acbfed030f6442c7485bdf3a2d97cd61e35a16a8b4d2905b3
+    bytes: 42311
+    mime: image/png
+    width: 390
+    height: 844
+    platform: web
+    device: web-narrow
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-home-start-web-wide
+    sha256: 65519665840841283d390a2dd76767933b490c77475156133e3d8bec9aca6ce1
+    bytes: 60184
+    mime: image/png
+    width: 1440
+    height: 900
+    platform: web
+    device: web-wide
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-home-stats-web-narrow
+    sha256: 59d1889ab8bdf2ba446a74d32d06f1dce53a4ff4abb453ddae8e23327b356dc8
+    bytes: 43387
+    mime: image/png
+    width: 390
+    height: 844
+    platform: web
+    device: web-narrow
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-home-stats-web-wide
+    sha256: 9dd8372e12552cab27ecb4a15d5f8cbdc8ee511f90714308fb5f88ef15546636
+    bytes: 51131
+    mime: image/png
+    width: 1440
+    height: 900
+    platform: web
+    device: web-wide
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-play-board-hint-dark
+    sha256: 3dba80d1f6a1bbb97b6b9185aa5ba356d0052e9c6ac81515616655d584104956
+    bytes: 53735
+    mime: image/png
+    width: 390
+    height: 844
+    platform: web
+    appearance: dark
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+    note: Hint scenario, dark appearance, web-narrow
+  - id: 001-web-play-board-web-narrow
+    sha256: 22fac8f47e97c50aa703f1eb173ffaa3e3ce7dc6bb653f1c11130214c1bf2f5b
+    bytes: 61338
+    mime: image/png
+    width: 390
+    height: 844
+    platform: web
+    device: web-narrow
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-play-board-web-wide
+    sha256: c4a4780be0ca2fbcff0f968e2fd580de706f839e6f723e2042b3468111af5979
+    bytes: 88782
+    mime: image/png
+    width: 1440
+    height: 900
+    platform: web
+    device: web-wide
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-play-pause-web-narrow
+    sha256: ae58e36ff4ab320e9570b2c14a64ecc14e65fe8133aab4b0664f5ecec1ca916a
+    bytes: 124663
+    mime: image/png
+    width: 390
+    height: 844
+    platform: web
+    device: web-narrow
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-play-pause-web-wide
+    sha256: e0d042e8afaf25f487852150ed23f0f7cc89f33772db619d1916461700dcc60b
+    bytes: 181126
+    mime: image/png
+    width: 1440
+    height: 900
+    platform: web
+    device: web-wide
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-play-solved-web-narrow
+    sha256: c28a36284620adda93e3f6c6b5883be99eef823fcefea5aad538417d31e197d0
+    bytes: 51685
+    mime: image/png
+    width: 390
+    height: 844
+    platform: web
+    device: web-narrow
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-play-solved-web-wide
+    sha256: ec5311febac053cdb481e92265c5f00a06ac05af8ebc0198033f88a9eeae5f8c
+    bytes: 94136
+    mime: image/png
+    width: 1440
+    height: 900
+    platform: web
+    device: web-wide
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-settings-main-web-narrow
+    sha256: 0ca06c8b77bcbd604b61a2b761f808081e6928384928a5cd89584b35e79996c9
+    bytes: 65068
+    mime: image/png
+    width: 390
+    height: 844
+    platform: web
+    device: web-narrow
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true
+  - id: 001-web-settings-main-web-wide
+    sha256: 615ddbeb387171c0ca6e3104cc40eba93752b70579edbd394926946d47866c43
+    bytes: 84862
+    mime: image/png
+    width: 1440
+    height: 900
+    platform: web
+    device: web-wide
+    appearance: light
+    pass: "001"
+    commit: bff68b896d79455359d1e93bfdb09b6b1e914556
+    dirty: true

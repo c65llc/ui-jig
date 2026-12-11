@@ -11,6 +11,13 @@ assertions:
   - {kind: gate-check, ref: "ninefold#paused-hides-board", platform: web}
   - {kind: gate-check, ref: "ninefold#paused-hides-board", platform: ios}
   - {kind: gate-check, ref: "ninefold#paused-hides-board", platform: android}
+amendments:
+  - date: "2026-12-11"
+    pass: "001"
+    by: Ninefold
+    summary: Pass 001 records the web pause sheet hiding the board, as ruled.
+    replaces: none
+    evidence: [001-web-play-pause-web-narrow]
 ---
 
 A pause that leaves the board readable is free thinking time, so the board

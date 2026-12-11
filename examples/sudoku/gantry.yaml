@@ -36,6 +36,9 @@ gates:
   ninefold:
     run: node checks/ninefold.mjs
     checks: [key-target, paused-hides-board, no-literal-colour]
+  fidelity:
+    run: gantry fidelity
+    checks: [perceptual, structural]
 evidence:
   store:
-    backend: lfs
+    backend: git

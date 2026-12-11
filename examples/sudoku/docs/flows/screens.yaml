@@ -9,6 +9,9 @@ screens:
       ios: [src/ios/Ninefold/Screens/HomeView.swift]
       android: [src/android/app/src/main/kotlin/screens/HomeScreen.kt]
       web: [web/screens/home.js]
+    comp:
+      web-narrow: docs/flows/comps/home.start.web-narrow.png
+      web-wide: docs/flows/comps/home.start.web-wide.png
     layout:
       - region: app-bar
         kind: bar
@@ -51,6 +54,9 @@ screens:
       ios: [src/ios/Ninefold/Screens/StatsView.swift]
       android: [src/android/app/src/main/kotlin/screens/StatsScreen.kt]
       web: [web/screens/stats.js]
+    comp:
+      web-narrow: docs/flows/comps/home.stats.web-narrow.png
+      web-wide: docs/flows/comps/home.stats.web-wide.png
     layout:
       - region: app-bar
         kind: bar
@@ -111,6 +117,9 @@ screens:
       ios: [src/ios/Ninefold/Screens/BoardView.swift]
       android: [src/android/app/src/main/kotlin/screens/BoardScreen.kt]
       web: [web/screens/board.js]
+    comp:
+      web-narrow: docs/flows/comps/play.board.web-narrow.png
+      web-wide: docs/flows/comps/play.board.web-wide.png
     layout:
       - region: app-bar
         kind: bar
@@ -168,6 +177,9 @@ screens:
       ios: [src/ios/Ninefold/Screens/PauseView.swift]
       android: [src/android/app/src/main/kotlin/screens/PauseScreen.kt]
       web: [web/screens/pause.js]
+    comp:
+      web-narrow: docs/flows/comps/play.pause.web-narrow.png
+      web-wide: docs/flows/comps/play.pause.web-wide.png
     layout:
       - {region: title, kind: header, label: Paused}
       - {region: summary, kind: text, label: 'Medium · 4:12 · 0 mistakes'}
@@ -184,6 +196,9 @@ screens:
       ios: [src/ios/Ninefold/Screens/SolvedView.swift]
       android: [src/android/app/src/main/kotlin/screens/SolvedScreen.kt]
       web: [web/screens/solved.js]
+    comp:
+      web-narrow: docs/flows/comps/play.solved.web-narrow.png
+      web-wide: docs/flows/comps/play.solved.web-wide.png
     layout:
       - {region: title, kind: header, label: Solved}
       - {region: time, kind: header, label: "6:24"}
@@ -216,6 +231,9 @@ screens:
       ios: [src/ios/Ninefold/Screens/SettingsView.swift]
       android: [src/android/app/src/main/kotlin/screens/SettingsScreen.kt]
       web: [web/screens/settings.js]
+    comp:
+      web-narrow: docs/flows/comps/settings.main.web-narrow.png
+      web-wide: docs/flows/comps/settings.main.web-wide.png
     layout:
       - region: app-bar
         kind: bar
@@ -244,6 +262,9 @@ screens:
     platformNote: The phone apps teach the rules in a first-run tour over the board.
     files:
       web: [web/screens/how-to.js]
+    comp:
+      web-narrow: docs/flows/comps/help.how-to.web-narrow.png
+      web-wide: docs/flows/comps/help.how-to.web-wide.png
     layout:
       - region: app-bar
         kind: bar

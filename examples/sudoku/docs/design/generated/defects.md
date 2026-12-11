@@ -2,4 +2,8 @@
 
 # Defects
 
-No open defects.
+## polish
+
+### residue
+
+- [D-001](../defects/D-001.md) · Hint cell reads as a mistake in dark mode · web · [conflict-is-red](../rulings/conflict-is-red.md)

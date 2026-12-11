@@ -11,7 +11,7 @@ One row per pattern. Read its row before changing the UI it names.
 | [Board frame](../rulings/board-frame.md) | system | ✓ | ✓ | ✓ | 3 | - |
 | [Buttons](../rulings/primary-button.md) | os | ✓ | ✓ | ✓ | 3 | - |
 | [Cell size](../rulings/cell-size.md) | os | ✓ | ✓ | ✓ | 3 | - |
-| [Conflicting digit](../rulings/conflict-is-red.md) | system | ✓ | ✓ | ✓ | 4 | - |
+| [Conflicting digit](../rulings/conflict-is-red.md) | system | ✓ | ✓ | ✓ | 4 | [D-001](../defects/D-001.md) |
 | [Difficulty picker](../rulings/difficulty-picker.md) | system | ✓ | ✓ | ✓ | 3 | - |
 | [Given and entered digits](../rulings/given-and-entered.md) | system | ✓ | ✓ | ✓ | 3 | - |
 | [Number keypad](../rulings/keypad.md) | split | ✓ | ✓ | ✓ | 3 | - |
@@ -70,6 +70,8 @@ Latest amendment 2026-12-11: Cells may be smaller than the 44-point touch floor,
 - iOS: Pause stops the clock and blurs the board behind a sheet; leaving the app pauses too.
 - Android: Pause stops the clock and blurs the board behind a bottom sheet; leaving the app pauses too.
 - Web: Pause (or Esc) stops the clock and blurs the board behind a sheet; the timer turns timer-paused-ink.
+
+Latest amendment 2026-12-11: Pass 001 records the web pause sheet hiding the board, as ruled.
 
 ### Pencil marks
 
