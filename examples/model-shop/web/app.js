@@ -63,8 +63,13 @@ function parse() {
 const page = document.getElementById("page");
 const layer = document.getElementById("layer");
 let lastPath = "";
+// What opened the overlay, so focus can go back to it when it closes. The
+// page is redrawn, so it is found again by its link or action.
+let opener = null;
+const keyOf = (el) => el?.closest?.("a[href], button[data-act]") && (el.getAttribute("href") ? `[href="${CSS.escape(el.getAttribute("href"))}"]` : `[data-act="${CSS.escape(el.dataset.act)}"]${el.dataset.id ? `[data-id="${CSS.escape(el.dataset.id)}"]` : ""}`);
 
 function draw() {
+  const focused = keyOf(document.activeElement); // before the redraw replaces it
   const route = parse();
   const asked = route.query.get("collection");
   if (asked && asked !== state.collection && ["tabletop", "print"].includes(asked)) { state.collection = asked; save(); }
@@ -79,13 +84,17 @@ function draw() {
   const sheet = sheets[ctx.query.get("sheet")];
   const dialog = dialogs[ctx.query.get("dialog")];
   const over = sheet || dialog;
+  const wasOpen = !layer.hidden;
+  if (over && !wasOpen) opener = focused;
   layer.hidden = !over;
+  page.inert = !!over; // the page behind a sheet or dialog takes no focus or clicks
   layer.className = sheet ? "layer layer--sheet" : "layer layer--dialog";
   if (over) {
     layer.innerHTML = `<a class="layer__scrim" href="${withoutOverlay()}" aria-label="Close"></a><div class="${sheet ? "sheet" : "dialog"}" role="dialog" aria-modal="true" tabindex="-1" data-screen="${over[1]}">${over[0].render(ctx)}</div>`;
     over[0].wire?.(layer, ctx);
     layer.querySelector("[role=dialog]").focus({ preventScroll: true });
   }
+  if (!over && wasOpen && opener) { page.querySelector(opener)?.focus({ preventScroll: true }); opener = null; }
   document.body.classList.toggle("has-layer", !!over);
   if (path !== lastPath) { window.scrollTo(0, 0); lastPath = path; }
   document.title = `${(over ? over[1] : ctx.screen).split(".").pop().replace(/-/g, " ")} · Hoardstone`;
@@ -186,7 +195,16 @@ document.addEventListener("submit", (e) => {
   }
 });
 
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !layer.hidden) go(withoutOverlay()); });
+document.addEventListener("keydown", (e) => {
+  if (layer.hidden) return;
+  if (e.key === "Escape") return go(withoutOverlay());
+  if (e.key !== "Tab") return;
+  // Keep Tab inside the overlay: wrap from its last control to its first.
+  const stops = [...layer.querySelectorAll("a[href], button:not([disabled]), input, select, summary")].filter((el) => !el.closest("[hidden]"));
+  const first = stops[0], last = stops[stops.length - 1];
+  if (e.shiftKey && (document.activeElement === first || !layer.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (document.activeElement === last || !layer.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+});
 addEventListener("hashchange", draw);
 
 // For tours and tests: window.hoardstone.seed("bag"), .reset()
