@@ -23,12 +23,12 @@ for tool in starboard gantry airframe; do
   if [ ! -d "$src/.git" ]; then
     git clone --quiet --filter=blob:none "https://github.com/c65llc/$tool" "$src"
   fi
-  git -C "$src" fetch --quiet --tags origin
+  git -C "$src" fetch --quiet --tags --force origin
   git -C "$src" checkout --quiet --detach "$ref" 2>/dev/null || {
     git -C "$src" fetch --quiet origin "$ref"
     git -C "$src" checkout --quiet --detach FETCH_HEAD
   }
-  (cd "$src" && make wasm web-install >/dev/null && cd web && pnpm --filter "./app..." build >/dev/null)
+  (cd "$src" && make wasm web-install >/dev/null && cd web && pnpm --filter "{./app}..." build >/dev/null)
   rm -rf "$work/apps/$tool"
   cp -R "$src/web/app/dist" "$work/apps/$tool"
   git -C "$src" rev-parse HEAD > "$work/apps/$tool/.ref"
