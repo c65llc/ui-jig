@@ -1,0 +1,80 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import '../styles/workflow.css';
+
+interface Props {
+  projects: CollectionEntry<'tools'>[];
+}
+const { projects } = Astro.props;
+// Asset filenames stay stable so new screenshots and app marks need no layout changes.
+const stages = [
+  { id: 'airframe', purpose: 'Design the system', tagline: 'Colors, type & components', shot: 'airframe-tokens', alt: 'Airframe editing the Greenhouse design tokens, including light and dark color swatches.' },
+  { id: 'starboard', purpose: 'Compose the experience', tagline: 'Screens, layouts & flows', shot: 'starboard-screen', alt: 'Starboard editing the My plants screen, with the layout tree beside the wireframe.' },
+  { id: 'gantry', purpose: 'Review & uphold it', tagline: 'Decisions, evidence & checks', shot: 'gantry-ledger', alt: 'Gantry’s Greenhouse ledger showing design rulings, platform status and a linked defect.' },
+].map(stage => {
+  const project = projects.find(project => project.id === stage.id);
+  if (!project) throw new Error(`Missing tool content for ${stage.id}`);
+  return { ...stage, title: project.data.title, website: project.data.website };
+});
+---
+<section class="board" data-workflow aria-labelledby="workflow-graphic-title">
+  <div class="board-heading">
+    <h2 id="workflow-graphic-title">From design system to screens to decisions.</h2>
+    <span class="project">One project open in all three apps</span>
+  </div>
+  <div class="workflow">
+    {stages.map(({ id, title, website, purpose, tagline, shot, alt }, index) => (
+      <>
+        <a href={website} class:list={['app', id]}>
+          <div class="identity"><h3>{title}</h3></div>
+          <h4>{purpose}</h4>
+          <div class="screen-stage">
+            <img class="floating-icon" src={`/assets/${id}-mark.svg`} width="84" height="84" alt="" />
+            <div class="window">
+              <div class="windowbar" aria-hidden="true">
+                <span class="dots">● ● ●</span><span>{title} / greenhouse</span><span class="expand">↗</span>
+              </div>
+              <div class="screen">
+                <img src={`/walkthroughs/suite/${shot}.webp`} width="1600" height="1000" {alt} />
+              </div>
+            </div>
+          </div>
+          <div class="subhead"><span class="nav-arrow" aria-hidden="true">↖</span><span>{tagline}</span></div>
+        </a>
+        {index < 2 && (
+          <div class:list={['connector', index === 0 ? 'first' : 'second']}>
+            <span>{index === 0 ? <>Tokens &<br />components</> : <>Screens &<br />captures</>}</span>
+            <svg viewBox="0 0 68 24" aria-hidden="true" focusable="false">
+              <path d="M0 12H62M53 3l10 9-10 9" />
+              <path class="travel" pathLength="100" d="M0 12H62M53 3l10 9-10 9" />
+            </svg>
+          </div>
+        )}
+      </>
+    ))}
+  </div>
+  <div class="return">
+    <svg viewBox="0 0 1000 65" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M998 0V43Q998 52 986 52H12Q2 52 2 43V3M-3 10L2 3l5 7" />
+      <path class="travel" pathLength="100" d="M998 0V43Q998 52 986 52H12Q2 52 2 43V3M-3 10L2 3l5 7" />
+    </svg>
+    <span class="return-label">Rulings feed back into the design system</span>
+  </div>
+  <div class="repo">
+    <span class="branch" aria-hidden="true">⑂</span><strong>One shared Git repository</strong>
+    <span class="separator" aria-hidden="true">/</span><span>The apps, CLI and CI all work from the same files.</span>
+  </div>
+  <div class="checks">
+    <div class="terminal"><code aria-hidden="true">&gt;_</code><strong>Keep it in check</strong><span>Run locally on the command line. Enforce in CI.</span></div>
+    <div class="check-pills">
+      <span><b aria-hidden="true">✓</b> Tokens & references</span>
+      <span><b aria-hidden="true">✓</b> Layouts & flows</span>
+      <span><b aria-hidden="true">✓</b> Rulings & fidelity</span>
+    </div>
+  </div>
+</section>
+<script>
+  import { attachWorkflowMotion } from '../scripts/workflow-motion.mjs';
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('[data-workflow]').forEach(board => attachWorkflowMotion(board, preference));
+</script>

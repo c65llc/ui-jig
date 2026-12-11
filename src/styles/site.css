@@ -39,7 +39,6 @@ a:focus-visible { outline: 3px solid #b54828; outline-offset: 5px; }
 nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); }
 nav a { font-size: .9375rem; font-weight: 600; text-decoration: none; }
 nav a:hover, .site-footer a:hover { text-decoration: underline; text-underline-offset: .3em; }
-.hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.75rem, 5.5vw, 5.75rem); }
 .eyebrow, .category { font-family: var(--mono); font-size: .875rem; letter-spacing: .04em; }
 .eyebrow { display: flex; align-items: center; gap: .65rem; text-transform: uppercase; }
 .square { width: .625rem; height: .625rem; flex: none; background: var(--orange); }
@@ -67,40 +66,6 @@ h3 { font-size: clamp(1.55rem, 2.6vw, 2.25rem); letter-spacing: -.06em; line-hei
 .site-footer { padding-block: 1.2rem; }
 .site-footer .brand { font-size: 1.125rem; }
 nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }
-.reference-map {
-  overflow: hidden;
-  padding: clamp(1.35rem, 3vw, 2.4rem);
-  border: 1px solid #33475f;
-  border-radius: .7rem;
-  background-color: var(--ink);
-  background-image: linear-gradient(#7088a51a 1px, transparent 1px), linear-gradient(90deg, #7088a51a 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: #f3f5f8;
-}
-.reference-map h2 { font-size: clamp(1.6rem, 3vw, 2.7rem); letter-spacing: -.055em; }
-.reference-map ul { list-style: none; padding: 0; margin: 1rem 0 0; }
-.reference-map li {
-  display: grid;
-  grid-template-columns: minmax(max-content, .65fr) minmax(0, 1.45fr);
-  align-items: start;
-  gap: .85rem;
-  padding-block: .85rem;
-  border-top: 1px solid #8298af66;
-}
-.map-tool {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: .4rem;
-  font-weight: 700;
-  text-underline-offset: .2em;
-}
-.map-tool img { flex: none; }
-.map-tool.air { color: #ffab83; }
-.map-tool.star { color: #88eadb; }
-.map-tool.gan { color: #b6d1ff; }
-.map-ref { font-size: .95rem; }
-.map-ref code { color: #d2dff0; font: .875rem/1.5 var(--mono); overflow-wrap: anywhere; }
 .walkthrough-section { padding-block: clamp(3rem, 6vw, 6rem); border-bottom: 1px solid var(--border); }
 .overview-copy { max-width: 50ch; color: var(--muted); }
 .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
@@ -149,8 +114,7 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
   .tool-heading { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 48rem) {
-  .hero, .section-heading, .tools-grid, .guide-grid, .article-layout { grid-template-columns: 1fr; }
-  .hero { gap: 2.25rem; }
+  .section-heading, .tools-grid, .guide-grid, .article-layout { grid-template-columns: 1fr; }
   h1 { max-width: 14ch; font-size: clamp(3rem, 9.4vw, 4.4rem); }
   .tool-heading { align-items: center; flex-direction: row; }
   .contents nav { position: static; }
@@ -159,7 +123,6 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
   .header-inner { gap: .5rem; }
   nav { gap: .75rem; }
   nav a { font-size: .875rem; }
-  .map-ref { font-size: .875rem; }
 }
 
 /* Screenshots in walkthroughs */

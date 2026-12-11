@@ -27,3 +27,25 @@ For new tools, use the same 112 × 112 viewBox, midnight tile, and rounded corne
 ## Production deployment
 
 Cloudflare Workers Builds watches the `main` branch of `c65llc/ui-jig`. It runs `pnpm run build` and then `pnpm exec wrangler deploy`. The `ui-jig` Worker serves `dist/` at [uijig.com](https://uijig.com/), using the domain and assets declared in `wrangler.jsonc`.
+
+## Home page workflow graphic
+
+`src/components/Workflow.astro` renders the three linked app panels. Tool names
+and destinations come from `content/tools`; the headline and lead come from
+`content/home/intro`. The stage purposes, screenshot filenames and alternative
+text live in the component. Presentation lives in `src/styles/workflow.css`.
+
+To refresh the graphic, replace the existing assets in place:
+
+- App icons: `public/assets/{airframe,starboard,gantry}-mark.svg`.
+- Screenshots: `public/walkthroughs/suite/{airframe-tokens,starboard-screen,gantry-ledger}.webp`.
+
+Use the same Greenhouse project in all three screenshots. Keep screenshots at
+1600 × 1000, or update their dimensions in the component when changing the
+capture size. Keep icon viewBoxes consistent with the suite icon guidance above.
+The icons, labels and connection arrows remain separate from the screenshots.
+
+The circular animation plays once on load, then once on mouse/pen or keyboard
+entry. Entries during playback do not restart it. Reduced-motion preferences
+prevent animation and stop any active pass. `pnpm check` includes the animation
+lifecycle tests using Node's built-in test runner; no browser dependency is needed.
