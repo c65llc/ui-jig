@@ -233,13 +233,20 @@ function saveDraft() {
     allDay,
     start: allDay ? day : new Date(day.getFullYear(), day.getMonth(), day.getDate(), sh, sm),
     end: allDay ? endDay
-      : span ? new Date(endDay.getFullYear(), endDay.getMonth(), endDay.getDate(), eh, em)
-      : new Date(day.getFullYear(), day.getMonth(), day.getDate(), Math.max(eh, sh), eh < sh ? sm : em),
+      : new Date(endDay.getFullYear(), endDay.getMonth(), endDay.getDate(), eh, em),
   };
+  if (!allDay && fields.end <= fields.start) {
+    const ends = f.querySelector("input[name='ends']");
+    ends.setCustomValidity("Ends must be after Starts.");
+    ends.reportValidity();
+    ends.addEventListener("input", () => ends.setCustomValidity(""), { once: true });
+    return;
+  }
+  fields.alert = Number(data.get("alert") ?? 10);
   let ev = existing;
   if (ev) Object.assign(ev, fields);
   else {
-    ev = { id: `new-${Date.now().toString(36)}`, invitees: [], alert: 10, ...fields };
+    ev = { id: `new-${Date.now().toString(36)}`, invitees: [], ...fields };
     store.events.push(ev);
   }
   go({ sheet: null, event: ev.id, date: startOfDay(ev.start) });

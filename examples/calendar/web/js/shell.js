@@ -268,7 +268,7 @@ function detail(e, s, { inspector = false } = {}) {
   const rows = [
     e.place && `<div class="detail__row" data-region="place">${icon("pin")}<span>${esc(e.place)}</span></div>`,
     e.invitees.length && `<div class="detail__row" data-region="invitees">${icon("people")}<span>${e.invitees.map(esc).join(", ")}</span></div>`,
-    `<div class="detail__row" data-region="alert">${icon("bell")}<span>Alert ${e.alert} minutes before</span></div>`,
+    `<div class="detail__row" data-region="alert">${icon("bell")}<span>${e.alert === 0 ? "No alert" : e.alert === 60 ? "Alert 1 hour before" : `Alert ${e.alert} minutes before`}</span></div>`,
     e.series && `<div class="detail__row">${icon("today")}<span>Repeats ${e.series === "standup" ? "every weekday" : "every Monday and Thursday"}</span></div>`,
     e.notes && `<div class="detail__row" data-region="notes">${icon("note")}<span>${esc(e.notes)}</span></div>`,
   ].filter(Boolean).join("");
@@ -305,7 +305,7 @@ function editForm(s) {
     + `<div class="date-time-field" data-region="starts" data-widget="date-time-field"><span class="field__label">Starts</span><input type="date" name="date" value="${iso(day)}" aria-label="Date"><input type="time" name="starts" value="${start}" aria-label="Starts"></div>`
     + `<div class="date-time-field" data-region="ends" data-widget="date-time-field"><span class="field__label">Ends</span><input type="time" name="ends" value="${end}" aria-label="Ends"></div>`
     + `<label class="field" data-region="calendar"><span class="field__label">Calendar</span><select name="calendar">${calOptions}</select></label>`
-    + `<label class="field" data-region="alert"><span class="field__label">Alert</span><select name="alert"><option>None</option><option selected>10 minutes before</option><option>1 hour before</option></select></label>`
+    + `<label class="field" data-region="alert"><span class="field__label">Alert</span><select name="alert">${[[0, "None"], [5, "5 minutes before"], [10, "10 minutes before"], [60, "1 hour before"]].map(([v, l]) => `<option value="${v}"${(e?.alert ?? 10) === v ? " selected" : ""}>${l}</option>`).join("")}</select></label>`
     + `<label class="field field--notes" data-region="notes"><span class="field__label">Notes</span><textarea name="notes" rows="3" placeholder="Notes">${esc(e?.notes ?? "")}</textarea></label>`
     + `</div>${foot}</form>`;
 }
