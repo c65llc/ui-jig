@@ -2,10 +2,11 @@
 import { byId, price } from "../data/catalog.js";
 import { header, esc } from "../ui.js";
 import { totals } from "./bag.js";
+import { bundleCost } from "./bundle.js";
 
 export function render({ state }) {
   const { total, saving } = totals(state);
-  const lines = state.bag.map((l) => l.bundle ? `<li><span>Warband bundle · ${l.bundle.length} models</span><span>$45</span></li>` : `<li><span>${esc(byId(l.id).name)} · ${l.licence}</span><span>$${price(byId(l.id), l.licence)}</span></li>`).join("");
+  const lines = state.bag.map((l) => l.bundle ? `<li><span>Warband bundle · ${l.bundle.length} models</span><span>$${bundleCost(l.bundle).cost}</span></li>` : `<li><span>${esc(byId(l.id).name)} · ${l.licence}</span><span>$${price(byId(l.id), l.licence)}</span></li>`).join("");
   return `${header(state)}
 <main class="page checkout">
   <form class="checkout__form" data-act="pay" novalidate>
