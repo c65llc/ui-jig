@@ -116,7 +116,8 @@ function toast(text, undo) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     store.toast = null;
-    render();
+    // Remove only the toast, so text being typed elsewhere is kept.
+    document.querySelector("#stage .toast")?.remove();
   }, 4000);
 }
 
