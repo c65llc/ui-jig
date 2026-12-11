@@ -1,0 +1,25 @@
+---
+import Site from '../../layouts/Site.astro';
+import { day, news } from '../../lib/suite';
+
+const items = await news();
+const description = 'News from UI Jig, with the articles from the Airframe, Starboard and Gantry blogs, newest first.';
+---
+<Site title="News" {description}>
+  <div class="wrap index-shell">
+    <h1>News</h1>
+    <p class="lede">{description} Subscribe to <a href="/news/rss.xml">the news feed (RSS)</a>, which carries all of it.</p>
+    <ol class="feed-list">
+      {items.map((item) => (
+        <li class:list={['feed-item', item.tool?.id]}>
+          <p class="feed-meta">
+            <time datetime={item.date.toISOString()}>{day.format(item.date)}</time>
+            <span class="feed-source">{item.tool ? `${item.tool.title} blog` : 'UI Jig'}</span>
+          </p>
+          <h2><a href={item.href}>{item.title}</a></h2>
+          {item.description && <p>{item.description}</p>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</Site>

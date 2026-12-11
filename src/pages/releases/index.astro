@@ -1,0 +1,31 @@
+---
+import Site from '../../layouts/Site.astro';
+import { day, releases, tools } from '../../lib/suite';
+
+const list = await releases();
+const suite = await tools();
+const description = 'Every Airframe, Starboard and Gantry release, newest first, each linking to its release on GitHub.';
+---
+<Site title="Release history" {description}>
+  <div class="wrap index-shell">
+    <h1>Release history</h1>
+    <p class="lede">
+      {description} Subscribe to <a href="/releases/rss.xml">the release feed (RSS)</a>. Each tool's site has its own
+      history with the full notes:{' '}
+      {suite.map((tool, i) => <>{i > 0 && (i === suite.length - 1 ? ' and ' : ', ')}<a href={new URL('releases/', `${tool.website}/`).href}>{tool.title}</a></>)}.
+    </p>
+    {list.length === 0 && <p>The releases could not be loaded for this build. Each tool's releases are on GitHub.</p>}
+    <ol class="feed-list releases">
+      {list.map((r) => (
+        <li class:list={['feed-item', r.tool]}>
+          <p class="feed-meta">
+            <time datetime={r.date.toISOString()}>{day.format(r.date)}</time>
+            <span class="feed-source">{r.toolName}</span>
+            {r.prerelease && <span class="feed-badge">Pre-release</span>}
+          </p>
+          <h2><a href={r.link}>{r.toolName} {r.name}</a></h2>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Site>
