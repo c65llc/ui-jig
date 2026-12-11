@@ -10,7 +10,7 @@ Several apps that belong together should look like one family, and each copy of 
 
 The base is an ordinary Airframe project. UI Jig's lives in the Airframe repository, in the [`app-design/`](https://github.com/c65llc/airframe/tree/main/app-design) folder. It holds:
 
-- **Tokens** for system greys in light and dark, the system font stack, and the type, spacing, radius and control-size scales. Colours can be [relative colours](https://airframe.uijig.com/guides/colors/): a ramp, a hover state or a translucent fill written as OKLCH arithmetic on one seed, so moving the seed moves the family.
+- **Tokens** for system greys in light and dark, the system font stack, and the type, spacing, radius and control-size scales. Colours can be [relative colours](https://github.com/c65llc/airframe/blob/main/docs/guides/colors.md): a ramp, a hover state or a translucent fill written as OKLCH arithmetic on one seed, so moving the seed moves the family.
 - **Components** for the controls every app has: button, segmented control, search field, select, source-list row, toolbar, sidebar, inspector form row and group box.
 - **Invariants** that every app inherits. One checks the search field's placeholder at 4.5:1 against the field *over* the sidebar, two translucent layers composited the way a browser draws them.
 - **Mode axes**: `appearance` (light, dark), `density` and `titlebar`, so a macOS overlay title bar is a mode, not a fork.
@@ -43,7 +43,7 @@ When the base changes, `airframe extends diff` shows what moved and which of the
 
 Each app's own screens are in its Starboard registry, beside its product screens: the start screen, the project window, About. Starboard's `starboard.yaml` links the app's design system (`design: {path: web/app, …}`), so the apps draw those wireframes in the chrome's tokens.
 
-The parts every screen repeats are [widgets](https://starboard.uijig.com/guides/widgets/): a window toolbar, a sidebar, a segmented control. `airframe widget declare` mints a design token for each styled part of a widget, and `starboard widget link` points the widget at them. The screen editor's library then lists those widgets under **Airframe**, with a drawing of each, ready to drag onto a screen.
+The parts every screen repeats are [widgets](https://github.com/c65llc/starboard/blob/main/docs/guides/widgets.md): a window toolbar, a sidebar, a segmented control. `airframe widget declare` mints a design token for each styled part of a widget, and `starboard widget link` points the widget at them. The screen editor's library then lists those widgets under **Airframe**, with a drawing of each, ready to drag onto a screen.
 
 ## 4. Rule it in Gantry
 
