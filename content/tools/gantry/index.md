@@ -21,6 +21,12 @@ Gantry holds each screen to its Starboard comp. `gantry fidelity` runs as a gate
 
 The `shipped-unseen` rule fails a change that moves a ruling to `ruled`, or a screen to `shipped`, without a new frame of it on each platform. `gantry pr-evidence` prints a table for the pull request with each touched screen's comp beside its latest capture, and `gantry fidelity --file-defects` turns a scheduled pass into one defect for each screen that drifted.
 
+## In the app
+
+The web and desktop apps open a project folder and edit the same records the CLI lints. The Ledger shows each ruling against each platform, Defects lists what diverged and what is owed before closing, and Compare puts two frames side by side. Amending a ruling previews the change as a diff before it is written.
+
+The agent panel can start a ruling, file a defect or amend one with Gantry's own tools, through an API key or, in the desktop app, the Claude Code, Codex or Gemini CLI already on your computer. Every change is shown before it is saved. The desktop app shows the count of open blocking defects on its Dock icon or in its window title. See [The Gantry app](https://gantry.uijig.com/guides/app/).
+
 ## Try it
 
 See the whole workflow in screenshots in [From design system to enforced UI](/walkthroughs/end-to-end/#7-record-the-decisions-in-gantry): record rulings that cite tokens, components and screens, attach evidence, and enforce them with a gate.
