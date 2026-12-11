@@ -1,0 +1,148 @@
+---
+// /compare/: UI Jig beside the tools people weigh it against. Keep every
+// claim about another product checkable from its own docs (linked under
+// "Sources"), and update the "Checked" date when you re-check them.
+import Article from '../../layouts/Article.astro';
+
+const title = 'Comparison and alternatives';
+const description =
+  'How plain-text, Git-native UI governance with Airframe, Starboard and Gantry compares with Style Dictionary, Tokens Studio, Figma Dev Mode and screenshot diffing, and when to use each.';
+const checked = 'December 2026';
+const sections = [
+  ['at-a-glance', 'At a glance'],
+  ['airframe-vs-style-dictionary', 'Airframe vs Style Dictionary'],
+  ['airframe-vs-tokens-studio', 'Airframe vs Tokens Studio'],
+  ['ui-jig-vs-figma-dev-mode', 'UI Jig vs Figma Dev Mode'],
+  ['gantry-vs-screenshot-diffing', 'Gantry vs screenshot diffing'],
+  ['using-them-together', 'Using them together'],
+  ['sources', 'Sources'],
+];
+const headings = sections.map(([slug, text]) => ({ depth: 2, slug, text }));
+---
+<Article {title} {description} section={{ href: '/tools/', label: 'Tools' }} {headings}>
+  <p>
+    UI Jig keeps a product's UI design in its Git repository as plain text: design tokens and components in{' '}
+    <a href="https://airframe.uijig.com/">Airframe</a>, screens, regions and flows in{' '}
+    <a href="https://starboard.uijig.com/">Starboard</a>, and design decisions, defects and screenshot evidence in{' '}
+    <a href="https://gantry.uijig.com/">Gantry</a>. Each is a Go CLI that lints its files in CI, checks the typed
+    references the others make into it (<code>@token:</code>, <code>@screen:</code>, <code>@ruling:</code>), and serves
+    the project to coding agents over MCP. The tools below solve overlapping problems in other ways, and several work
+    well beside UI Jig. Facts about other products were checked against their own documentation in {checked}.
+  </p>
+
+  <h2 id="at-a-glance">At a glance</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th scope="col"></th><th scope="col">UI Jig</th><th scope="col">Style Dictionary</th><th scope="col">Tokens Studio</th><th scope="col">Figma Dev Mode</th><th scope="col">Screenshot diffing</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">What it holds</th><td>Tokens, components, screens, flows, rulings, defects, evidence</td><td>Tokens</td><td>Tokens</td><td>Designs, for developers to inspect</td><td>Screenshots of past builds</td></tr>
+        <tr><th scope="row">Source of truth</th><td>Text files in your repository</td><td>JSON or JS files in your repository</td><td>Figma, synced to Git or its Studio platform</td><td>Figma files</td><td>An approved baseline image</td></tr>
+        <tr><th scope="row">Checks in CI</th><td>Lint of every file and every cross-tool reference, plus gates</td><td>Build only</td><td>Not its role</td><td>Not its role</td><td>Pixel change against the baseline</td></tr>
+        <tr><th scope="row">Checks app code</th><td>Token reads per tier and owner (Airframe), platform assertions (Gantry)</td><td>No</td><td>No</td><td>No</td><td>Only what renders</td></tr>
+        <tr><th scope="row">For coding agents</th><td>An MCP server per tool, read-only mode, previewed writes</td><td>No MCP server of its own</td><td>Exports agents can read</td><td>Figma's MCP server, metered by seat</td><td>Varies by product</td></tr>
+        <tr><th scope="row">Runs offline</th><td>Yes, CLIs and local-first apps</td><td>Yes</td><td>Needs Figma</td><td>Needs Figma</td><td>Local tools yes, hosted services no</td></tr>
+        <tr><th scope="row">Licence</th><td>AGPL-3.0, free</td><td>Apache-2.0, free</td><td>Free tier; Git sync on paid plans</td><td>Paid Dev or Full seats</td><td>Open source or paid, by product</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="airframe-vs-style-dictionary">Airframe vs Style Dictionary</h2>
+  <p>
+    <a href="https://styledictionary.com/">Style Dictionary</a> is a JavaScript build system for design tokens: it reads
+    token files (with first-class support for the W3C DTCG format since version 4) and turns them into code for each
+    platform through configurable transforms and formats, CSS, JS, iOS and Android among them. It is a flexible pipeline:
+    you decide what the tokens mean and what each output looks like.
+  </p>
+  <p>
+    Airframe also builds DTCG JSON tokens into CSS, a JSON contract, Swift with asset catalogs, Kotlin/Compose and WinUI
+    XAML, but its centre is the checks around the build. Tokens have tiers (a primitive aliases nothing, a semantic token
+    reads primitives, a component token reads semantics), owners and mode axes; <code>invariants.yaml</code> holds contrast
+    floors and other rules lint computes in every mode; and lint reads the app code on each platform to report a read of
+    a primitive, a component token used outside its owners, a retired token or a hard-coded fallback. Components name
+    the Gantry ruling they answer to. <code>airframe rename</code> is a codemod across token files and every platform's
+    code, and <code>airframe diff</code> shows how tokens changed between two Git refs.
+  </p>
+  <p>
+    <strong>Choose Style Dictionary</strong> when you need custom transforms or output formats, a JavaScript pipeline,
+    or its plugin ecosystem. <strong>Choose Airframe</strong> when you want the token system enforced, in the tokens and
+    in the code that reads them, and kept consistent with the screens and decisions of the rest of UI Jig.
+  </p>
+
+  <h2 id="airframe-vs-tokens-studio">Airframe vs Tokens Studio</h2>
+  <p>
+    <a href="https://tokens.studio/">Tokens Studio</a> is a Figma plugin and a hosted platform for managing tokens where
+    designers work. Tokens are edited in Figma, can be written in the W3C DTCG format, and sync to a Git repository with
+    the plugin's direct Git sync, a paid feature, or live in the Studio platform.
+  </p>
+  <p>
+    Airframe starts from the other end: the repository is the source of truth, and tokens are edited in the CLI, its web,
+    desktop or VS Code apps, or by a coding agent through its MCP server, each edit previewed, formatted and linted.
+    It does not read Figma files today; a design comp reaches UI Jig as an image or HTML board a Starboard screen names.
+  </p>
+  <p>
+    <strong>Choose Tokens Studio</strong> when designers own the tokens and work in Figma.{' '}
+    <strong>Choose Airframe</strong> when engineers and agents own them in code, and the rules around them need to hold
+    in CI.
+  </p>
+
+  <h2 id="ui-jig-vs-figma-dev-mode">UI Jig vs Figma Dev Mode</h2>
+  <p>
+    <a href="https://www.figma.com/dev-mode/">Figma Dev Mode</a> is Figma's view for developers: inspect a design's
+    measurements, styles and variables, link components to code with Code Connect, and give coding agents design
+    context through Figma's MCP server. Its source is the Figma file, and access follows Figma seats; on View and Collab
+    seats the MCP server allows up to 20 calls a month, and Dev or Full seats on paid plans get daily limits.
+  </p>
+  <p>
+    UI Jig is not a design tool. It holds what was agreed, after design, as files that change in pull requests: the
+    tokens, the screen registry and its flows, and the rulings that say how each pattern behaves on every platform. CI
+    fails when the code, the references or the evidence drift from it, and agents read and edit it locally over MCP with
+    no seat or rate limit.
+  </p>
+  <p>
+    <strong>Use Figma Dev Mode</strong> to hand a design to the developers building it. <strong>Use UI Jig</strong>{' '}
+    to keep the agreed reference in the repository and hold every platform to it. Many teams will use both.
+  </p>
+
+  <h2 id="gantry-vs-screenshot-diffing">Gantry vs screenshot diffing</h2>
+  <p>
+    Visual regression tools, from Playwright's <code>toHaveScreenshot</code> to hosted review services, compare a new
+    screenshot with a baseline taken from an earlier build. They catch change. Whether the change is right, and whether
+    either image matches the design, is up to whoever approves the new baseline.
+  </p>
+  <p>
+    Gantry compares a capture with the design instead. <code>starboard capture</code> screenshots every shipped screen
+    at each form factor and records it as Gantry evidence with its provenance, in Git LFS; <code>gantry fidelity</code>{' '}
+    scores each capture against its Starboard comp as a gate, and can file a defect against the ruling the drift breaks.
+    A defect's class says what closing it owes (an assertion, a primer line, an amendment or a gate check), and lint holds the project to it.
+    When the build is right to differ, an amendment to the ruling says so, with the evidence.
+  </p>
+  <p>
+    <strong>Keep a screenshot diff</strong> to catch unintended change between builds. <strong>Add Gantry</strong> to
+    check the build against the design and to keep the decisions and their proof in the repository.
+  </p>
+
+  <h2 id="using-them-together">Using them together</h2>
+  <ul>
+    <li>Design in Figma, export comps for Starboard's screens, and let Gantry score the build against them.</li>
+    <li>Keep Style Dictionary for an output Airframe does not emit, and Airframe for the rules the tokens must keep.</li>
+    <li>Run a visual regression suite on every pull request, and a Gantry fidelity pass on a schedule.</li>
+  </ul>
+  <p>
+    Start with the <a href="/walkthroughs/end-to-end/">end-to-end walkthrough</a>, or read the{' '}
+    <a href="/llms.txt">llms.txt</a> summary of all three tools.
+  </p>
+
+  <h2 id="sources">Sources</h2>
+  <p>Checked {checked}. Products change; follow these links for their current details.</p>
+  <ul>
+    <li><a href="https://styledictionary.com/info/dtcg/">Style Dictionary: Design Tokens Community Group format</a></li>
+    <li><a href="https://docs.tokens.studio/manage-settings/token-format">Tokens Studio: token format (DTCG)</a></li>
+    <li><a href="https://tokens.studio/pricing">Tokens Studio: plans and pricing</a></li>
+    <li><a href="https://www.figma.com/dev-mode/">Figma: Dev Mode</a></li>
+    <li><a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/">Figma MCP server: rate limits and access</a></li>
+    <li><a href="https://playwright.dev/docs/test-snapshots">Playwright: visual comparisons</a></li>
+    <li><a href="https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/">W3C Design Tokens Format Module 2025.10</a></li>
+  </ul>
+</Article>

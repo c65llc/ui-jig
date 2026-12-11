@@ -1,0 +1,76 @@
+# UI Jig
+
+> UI Jig is a family of three open-source Go CLIs from C65 LLC that keep a product's UI design as plain text in its Git repository, check it in CI, and serve it to coding agents over MCP: Airframe (design tokens and components), Starboard (screens, regions, widgets and flows) and Gantry (design rulings, defects and screenshot evidence). Each tool owns one part of the design and checks the typed references the others make into it.
+
+All three are single binaries with no runtime dependencies, licensed AGPL-3.0, for macOS, Linux and Windows. Each also has a local-first web app, a desktop app that installs its CLI, a VS Code extension and a GitHub Action. Each tool's own llms.txt lists every command, flag and MCP tool, checked against its binary when its site is built.
+
+## Architecture: parent to child
+
+UI Jig is the parent; the three tools are its children, and each holds one layer:
+
+- Airframe: what things are built from. Design tokens in DTCG JSON (`<content>/**/*.tokens.json`) with tiers (primitive, semantic, component), mode axes, owners and invariants, plus a component inventory (`<content>/components/<id>.yaml`). Config: airframe.yaml.
+- Starboard: where things appear. A screen registry (screens.yaml) of screens, regions, layouts and reusable widgets, and Markdown flow files of ordered steps. Config: starboard.yaml.
+- Gantry: what was decided, and the proof it held. Rulings (rulings/<id>.md, one current answer per UI pattern with a cell per platform), defects, passes, platform primers and screenshot evidence in Git LFS. Config: gantry.yaml.
+
+The tools link with typed references, and a tool checks a sibling's references only when that sibling's config file is in the same repository:
+
+- `@token:<name>` names an Airframe token, its group path joined with `-` (`{"tabbar": {"h": …}}` is `@token:tabbar-h`). `@component:<id>` names an Airframe component. Gantry records cite them; `gantry lint` resolves them against Airframe's files when airframe.yaml is present.
+- `@screen:<id>` or `@screen:<id>#<region>` names a Starboard screen or one of its regions, and `@widget:<id>[#<region>]` a widget. Gantry records cite them; `gantry lint` resolves them against screens.yaml when starboard.yaml is present. Inside Starboard's own flow files a step cites a screen without the kind: `@<id>` or `@<id>#<region>`.
+- `@ruling:<id>` names a Gantry ruling. Every Airframe component must carry `ruling: "@ruling:<id>"`; with gantry.yaml present, `airframe lint` checks that the ruling exists and is ruled. Gantry records also cite each other with `@ruling:`, `@defect:`, `@pass:` and `@evidence:`.
+- An unresolved reference is the `ref-unresolved` finding in Gantry (`component-unruled` in Airframe). A reference Gantry cannot check because the sibling's config is absent is counted in a `sibling-unchecked` info, never passed silently.
+
+Data also flows between them: Starboard draws its wireframes in the tokens of a linked Airframe project (`design.path` in starboard.yaml, read from Airframe's built JSON); `airframe widget declare --from-starboard` turns a Starboard widget's style picks into tokens and `starboard widget link` points the widget at them; `starboard capture` records screenshots as Gantry evidence; and `gantry fidelity` scores those captures against Starboard's design comps.
+
+## Repositories
+
+- [c65llc/airframe](https://github.com/c65llc/airframe): Airframe source, releases and issues
+- [c65llc/starboard](https://github.com/c65llc/starboard): Starboard source, releases and issues
+- [c65llc/gantry](https://github.com/c65llc/gantry): Gantry source, releases and issues
+
+## Install
+
+With Go 1.27 or later:
+
+```sh
+go install github.com/c65llc/airframe/cmd/airframe@latest
+go install github.com/c65llc/starboard/cmd/starboard@latest
+go install github.com/c65llc/gantry/cmd/gantry@latest
+```
+
+Pin a release by replacing `@latest` with its tag (`@vX.Y.Z`, listed on each repository's releases page). Each release also attaches archives for darwin, linux and windows on amd64 and arm64 with a checksums.txt, and desktop apps that put the CLI on your PATH (Install Command Line Tools…). Check each with `airframe version`, `starboard version` and `gantry version`.
+
+In CI, each repository is a GitHub Action: `uses: c65llc/airframe@v0`, `uses: c65llc/starboard@v0`, `uses: c65llc/gantry@v0`.
+
+## MCP servers for coding agents
+
+Each CLI is also an MCP server on stdio: `airframe mcp`, `starboard mcp`, `gantry mcp`. Each serves tools only (no resources or prompts), reads the project afresh on every call, stays inside the project root, fences project content as untrusted data, and logs each call to stderr. `--read-only` leaves out the write tools; CI and unattended agents must use it. Write tools preview first (`preview: true`), refuse a conflicting edit (`baseVersion`), write canonical formatting and return the lint report. `<tool> skills mcp [--read-only] <agent>` prints the client configuration for claude-code, cursor, copilot, codex or gemini, and `<tool> skills install` installs agent skills (also for aider). For Claude Code, `.mcp.json`:
+
+```json
+{"mcpServers": {
+  "airframe": {"type": "stdio", "command": "airframe", "args": ["mcp"]},
+  "starboard": {"type": "stdio", "command": "starboard", "args": ["mcp"]},
+  "gantry": {"type": "stdio", "command": "gantry", "args": ["mcp"]}
+}}
+```
+
+## The tools
+
+- [Airframe llms.txt](https://airframe.uijig.com/llms.txt): Airframe's CLI flags, MCP tools and docs
+- [Starboard llms.txt](https://starboard.uijig.com/llms.txt): Starboard's CLI flags, MCP tools and docs
+- [Gantry llms.txt](https://gantry.uijig.com/llms.txt): Gantry's CLI flags, MCP tools and docs
+- [Airframe](https://airframe.uijig.com/), [Starboard](https://starboard.uijig.com/) and [Gantry](https://gantry.uijig.com/): each tool's site, docs and web app
+- [Tools overview](https://uijig.com/tools/): what each tool owns and how it references the others
+
+## Walkthroughs
+
+- [From design system to enforced UI](https://uijig.com/walkthroughs/end-to-end/): one app through all three tools, in screenshots
+- [Connect a checkout action](https://uijig.com/walkthroughs/checkout/): a screen region, a token and a ruling linked end to end
+- [Rename a token safely](https://uijig.com/walkthroughs/rename/): the stale citation Gantry catches
+- [Review and close a defect](https://uijig.com/walkthroughs/review/)
+- [Bring an existing iOS and Android app into UI Jig](https://uijig.com/walkthroughs/native-app/)
+- [All walkthroughs](https://uijig.com/walkthroughs/)
+
+## Optional
+
+- [Comparison and alternatives](https://uijig.com/compare/): UI Jig beside Style Dictionary, Tokens Studio, Figma Dev Mode and screenshot diffing
+- [News](https://uijig.com/news/) and [releases](https://uijig.com/releases/), with RSS feeds at /news/rss.xml and /releases/rss.xml
