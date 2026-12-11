@@ -159,7 +159,7 @@ function detail(t, s, { pane = false } = {}) {
     + `<div class="detail__card"><button type="button" class="detail__action" data-action="my-day" data-region="my-day" aria-pressed="${t.myDay}">${icon("sun")}<span>${t.myDay ? "Added to My Day" : "Add to My Day"}</span></button></div>`
     + `<div class="detail__card"><div class="detail__action" data-region="remind">${icon("bell")}<span>${t.remind ? `Remind me at ${esc(t.remind)}` : "Remind me"}</span></div>`
     + `<div class="detail__action" data-region="due" data-widget="date-time-field"${overdue(t) ? ' data-overdue="true"' : ""}>${icon("calendar")}<span>${t.due ? `Due ${dueText(t)}` : "Add due date"}</span></div></div>`
-    + `<label class="detail__card detail__notes" data-region="notes"><span class="field__label">Notes</span><textarea rows="4" placeholder="Add a note">${esc(t.notes)}</textarea></label>`
+    + `<label class="detail__card detail__notes" data-region="notes"><span class="field__label">Notes</span><textarea rows="4" placeholder="Add a note" data-notes>${esc(t.notes)}</textarea></label>`
     + `<footer class="detail__footer" data-region="footer"><span class="detail__created" data-region="created">Created ${sameDay(t.created, NOW) ? "today" : `${DAYS[t.created.getDay()].slice(0, 3)} ${t.created.getDate()} ${MONTHS[t.created.getMonth()]}`}</span>`
     + `<button type="button" class="icon-button icon-button--danger" data-action="ask-delete" data-region="delete" aria-label="Delete task">${icon("trash")}</button></footer></article>`;
 }

@@ -257,6 +257,11 @@ document.addEventListener("submit", (e) => {
   if (e.target.matches("[data-form='step']")) addStep(e.target);
 });
 document.addEventListener("input", (e) => {
+  if (e.target.matches("textarea[data-notes]")) {
+    const t = findTask(state.task);
+    if (t) t.notes = e.target.value;
+    return;
+  }
   const el = e.target.closest("input[data-search]");
   if (!el) return;
   state.q = el.value;

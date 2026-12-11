@@ -221,6 +221,10 @@ function saveDraft() {
   const [sh, sm] = String(data.get("starts") || "09:00").split(":").map(Number);
   const [eh, em] = String(data.get("ends") || "10:00").split(":").map(Number);
   const allDay = data.get("all-day") === "on";
+  // The editor has no end date, so a multi-day event keeps its span.
+  const existing = findEvent(state.event);
+  const span = existing ? Math.round((startOfDay(existing.end) - startOfDay(existing.start)) / 86400000) : 0;
+  const endDay = addDays(day, span);
   const fields = {
     title: String(data.get("title") || "").trim() || "New event",
     cal: String(data.get("calendar") || "work"),
@@ -228,9 +232,11 @@ function saveDraft() {
     notes: String(data.get("notes") || ""),
     allDay,
     start: allDay ? day : new Date(day.getFullYear(), day.getMonth(), day.getDate(), sh, sm),
-    end: allDay ? day : new Date(day.getFullYear(), day.getMonth(), day.getDate(), Math.max(eh, sh), eh < sh ? sm : em),
+    end: allDay ? endDay
+      : span ? new Date(endDay.getFullYear(), endDay.getMonth(), endDay.getDate(), eh, em)
+      : new Date(day.getFullYear(), day.getMonth(), day.getDate(), Math.max(eh, sh), eh < sh ? sm : em),
   };
-  let ev = findEvent(state.event);
+  let ev = existing;
   if (ev) Object.assign(ev, fields);
   else {
     ev = { id: `new-${Date.now().toString(36)}`, invitees: [], alert: 10, ...fields };
