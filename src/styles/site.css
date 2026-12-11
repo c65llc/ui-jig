@@ -65,6 +65,7 @@ h3 { font-size: clamp(1.55rem, 2.6vw, 2.25rem); letter-spacing: -.06em; line-hei
 .project-link { align-self: flex-start; margin-top: auto; font-weight: 700; text-underline-offset: .28em; text-decoration: underline var(--accent) 2px; }
 .tool:is(:hover, :focus-visible) .project-link { text-decoration-color: currentColor; }
 .site-footer { padding-block: 1.2rem; }
+.footer-inner { flex-wrap: wrap; row-gap: .75rem; }
 .site-footer .brand { font-size: 1.125rem; }
 nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }
 .reference-map {

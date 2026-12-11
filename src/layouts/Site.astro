@@ -1,4 +1,5 @@
 ---
+import C65Credit from '../components/C65Credit.astro';
 import '../styles/site.css';
 
 interface Props {
@@ -51,6 +52,7 @@ const feeds = [
       <nav aria-label="Feeds" class="footer-feeds">
         {feeds.map(({ href, label }) => <a {href}>{label} (RSS)</a>)}
       </nav>
+      <C65Credit />
     </div>
   </footer>
 </body>
