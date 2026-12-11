@@ -1,0 +1,1509 @@
+{
+  "slate": {
+    "$type": "color",
+    "$description": "Cool greys from one seed: every step derives from slate.500.",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.55,
+          0.016,
+          255
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "0": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.995,
+          "c * 0.1",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "25": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.985,
+          "c * 0.2",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "50": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.97,
+          "c * 0.3",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.945,
+          "c * 0.4",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "150": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.92,
+          "c * 0.5",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.885,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.8,
+          "c * 0.8",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "400": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.68,
+          "c",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.47,
+          "c",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.39,
+          "c",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.3,
+          "c",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "850": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.255,
+          "c",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.215,
+          "c",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "950": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{slate.500}",
+        "components": [
+          0.17,
+          "c",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "indigo": {
+    "$type": "color",
+    "$description": "The Almanac accent: one indigo for both apps.",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.53,
+          0.19,
+          274
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.94,
+          "c * 0.25",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.88,
+          "c * 0.45",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.78,
+          "c * 0.65",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "400": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.66,
+          "c * 0.9",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.47,
+          "c",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.41,
+          "c * 0.95",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{indigo.500}",
+        "components": [
+          0.27,
+          "c * 0.6",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "red": {
+    "$type": "color",
+    "$description": "Destructive actions and the time-now line.",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.58,
+          0.2,
+          27
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{red.500}",
+        "components": [
+          0.76,
+          "c * 0.7",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{red.500}",
+        "components": [
+          0.5,
+          "c",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{red.500}",
+        "components": [
+          0.94,
+          "c * 0.2",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "coral": {
+    "$type": "color",
+    "$description": "The coral calendar and list colour.",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6,
+          0.15,
+          42
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.94,
+          "c * 0.3",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.89,
+          "c * 0.45",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.8,
+          "c * 0.75",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.42,
+          "c * 0.85",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.36,
+          "c * 0.7",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{coral.500}",
+        "components": [
+          0.28,
+          "c * 0.55",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "amber": {
+    "$type": "color",
+    "$description": "The amber calendar and list colour.",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6,
+          0.15,
+          75
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.94,
+          "c * 0.3",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.89,
+          "c * 0.45",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.8,
+          "c * 0.75",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.42,
+          "c * 0.85",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.36,
+          "c * 0.7",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{amber.500}",
+        "components": [
+          0.28,
+          "c * 0.55",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "sage": {
+    "$type": "color",
+    "$description": "The sage calendar and list colour.",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6,
+          0.15,
+          150
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sage.500}",
+        "components": [
+          0.94,
+          "c * 0.3",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sage.500}",
+        "components": [
+          0.89,
+          "c * 0.45",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sage.500}",
+        "components": [
+          0.8,
+          "c * 0.75",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sage.500}",
+        "components": [
+          0.42,
+          "c * 0.85",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sage.500}",
+        "components": [
+          0.36,
+          "c * 0.7",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sage.500}",
+        "components": [
+          0.28,
+          "c * 0.55",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "teal": {
+    "$type": "color",
+    "$description": "The teal calendar and list colour.",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6,
+          0.15,
+          200
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{teal.500}",
+        "components": [
+          0.94,
+          "c * 0.3",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{teal.500}",
+        "components": [
+          0.89,
+          "c * 0.45",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{teal.500}",
+        "components": [
+          0.8,
+          "c * 0.75",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{teal.500}",
+        "components": [
+          0.42,
+          "c * 0.85",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{teal.500}",
+        "components": [
+          0.36,
+          "c * 0.7",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{teal.500}",
+        "components": [
+          0.28,
+          "c * 0.55",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "sky": {
+    "$type": "color",
+    "$description": "The sky calendar and list colour.",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6,
+          0.15,
+          238
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sky.500}",
+        "components": [
+          0.94,
+          "c * 0.3",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sky.500}",
+        "components": [
+          0.89,
+          "c * 0.45",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sky.500}",
+        "components": [
+          0.8,
+          "c * 0.75",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sky.500}",
+        "components": [
+          0.42,
+          "c * 0.85",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sky.500}",
+        "components": [
+          0.36,
+          "c * 0.7",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{sky.500}",
+        "components": [
+          0.28,
+          "c * 0.55",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "violet": {
+    "$type": "color",
+    "$description": "The violet calendar and list colour.",
+    "500": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6,
+          0.15,
+          305
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{violet.500}",
+        "components": [
+          0.94,
+          "c * 0.3",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{violet.500}",
+        "components": [
+          0.89,
+          "c * 0.45",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{violet.500}",
+        "components": [
+          0.8,
+          "c * 0.75",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{violet.500}",
+        "components": [
+          0.42,
+          "c * 0.85",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{violet.500}",
+        "components": [
+          0.36,
+          "c * 0.7",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "oklch",
+        "from": "{violet.500}",
+        "components": [
+          0.28,
+          "c * 0.55",
+          "h"
+        ]
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "7": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "10": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "12": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "14": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "round": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "full": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 0.6875,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.8125,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 0.9375,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1.125,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "xxl": {
+      "$value": {
+        "value": 2.25,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "typeface": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Inter",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "rounded": {
+      "$type": "fontFamily",
+      "$value": [
+        "ui-rounded",
+        "SF Pro Rounded",
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "JetBrains Mono",
+        "ui-monospace",
+        "monospace"
+      ],
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "regular": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "medium": {
+      "$type": "fontWeight",
+      "$value": 500,
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "bold": {
+      "$type": "fontWeight",
+      "$value": 650,
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "ease": {
+    "standard": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": {
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "slow": {
+      "$value": {
+        "value": 240,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,658 @@
+{
+  "surface": {
+    "$type": "color",
+    "$value": "{slate.25}",
+    "$description": "The window and page background.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "overridable": true
+      }
+    }
+  },
+  "surface-raised": {
+    "$type": "color",
+    "$value": "{slate.0}",
+    "$description": "Cards, popovers, sheets and the event editor.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "surface-sunken": {
+    "$type": "color",
+    "$value": "{slate.100}",
+    "$description": "Wells: the mini month, the completed-tasks group, input fields.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "sidebar": {
+    "$type": "color",
+    "$value": "{slate.50}",
+    "$description": "The source list on desktop: calendars, task lists.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "ink": {
+    "$type": "color",
+    "$value": "{slate.900}",
+    "$description": "Body text and icons.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "ink-muted": {
+    "$type": "color",
+    "$value": "{slate.600}",
+    "$description": "Secondary text: times, counts, notes previews.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "ink-faint": {
+    "$type": "color",
+    "$value": "{slate.400}",
+    "$description": "Disabled text, weekend day numbers, placeholders. Not for text that must be read.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "border": {
+    "$type": "color",
+    "$value": "{slate.200}",
+    "$description": "Hairlines between rows, grid lines of the calendar.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "border-strong": {
+    "$type": "color",
+    "$value": "{slate.300}",
+    "$description": "Field outlines and the high-contrast hairline.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": "{indigo.600}",
+    "$description": "Almanac indigo: primary actions, today, the selection.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "overridable": true
+      }
+    }
+  },
+  "accent-ink": {
+    "$type": "color",
+    "$value": "{slate.0}",
+    "$description": "Text and icons on the accent.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "accent-hover": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "from": "{accent}",
+      "components": [
+        "l - 0.05",
+        "c",
+        "h"
+      ]
+    },
+    "$description": "The accent under the pointer.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": {
+            "colorSpace": "oklch",
+            "from": "{accent}",
+            "components": [
+              "l + 0.05",
+              "c",
+              "h"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "accent-veil": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "from": "{accent}",
+      "components": [
+        "l",
+        "c",
+        "h"
+      ],
+      "alpha": 0.14
+    },
+    "$description": "The selected row and the selected day: the accent at 14%.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "focus-ring": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "from": "{accent}",
+      "components": [
+        "l",
+        "c",
+        "h"
+      ],
+      "alpha": 0.55
+    },
+    "$description": "The keyboard focus outline.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "danger": {
+    "$type": "color",
+    "$value": "{red.600}",
+    "$description": "Delete and discard.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "danger-ink": {
+    "$type": "color",
+    "$value": "{slate.0}",
+    "$description": "Text on danger.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "now-line": {
+    "$type": "color",
+    "$value": "{red.500}",
+    "$description": "The current-time line in the week and day views.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "scrim": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "from": "{slate.950}",
+      "components": [
+        "l",
+        "c",
+        "h"
+      ],
+      "alpha": 0.4
+    },
+    "$description": "Dims the window behind a sheet or dialog.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-coral": {
+    "$type": "color",
+    "$value": "{coral.500}",
+    "$description": "The coral colour's dot and the bar of a timed event.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-coral-bg": {
+    "$type": "color",
+    "$value": "{coral.100}",
+    "$description": "The fill of a coral all-day event or list chip.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-coral-ink": {
+    "$type": "color",
+    "$value": "{coral.800}",
+    "$description": "Text on a coral fill.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-amber": {
+    "$type": "color",
+    "$value": "{amber.500}",
+    "$description": "The amber colour's dot and the bar of a timed event.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-amber-bg": {
+    "$type": "color",
+    "$value": "{amber.100}",
+    "$description": "The fill of a amber all-day event or list chip.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-amber-ink": {
+    "$type": "color",
+    "$value": "{amber.800}",
+    "$description": "Text on a amber fill.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-sage": {
+    "$type": "color",
+    "$value": "{sage.500}",
+    "$description": "The sage colour's dot and the bar of a timed event.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-sage-bg": {
+    "$type": "color",
+    "$value": "{sage.100}",
+    "$description": "The fill of a sage all-day event or list chip.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-sage-ink": {
+    "$type": "color",
+    "$value": "{sage.800}",
+    "$description": "Text on a sage fill.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-teal": {
+    "$type": "color",
+    "$value": "{teal.500}",
+    "$description": "The teal colour's dot and the bar of a timed event.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-teal-bg": {
+    "$type": "color",
+    "$value": "{teal.100}",
+    "$description": "The fill of a teal all-day event or list chip.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-teal-ink": {
+    "$type": "color",
+    "$value": "{teal.800}",
+    "$description": "Text on a teal fill.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-sky": {
+    "$type": "color",
+    "$value": "{sky.500}",
+    "$description": "The sky colour's dot and the bar of a timed event.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-sky-bg": {
+    "$type": "color",
+    "$value": "{sky.100}",
+    "$description": "The fill of a sky all-day event or list chip.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-sky-ink": {
+    "$type": "color",
+    "$value": "{sky.800}",
+    "$description": "Text on a sky fill.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-violet": {
+    "$type": "color",
+    "$value": "{violet.500}",
+    "$description": "The violet colour's dot and the bar of a timed event.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-violet-bg": {
+    "$type": "color",
+    "$value": "{violet.100}",
+    "$description": "The fill of a violet all-day event or list chip.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "tag-violet-ink": {
+    "$type": "color",
+    "$value": "{violet.800}",
+    "$description": "Text on a violet fill.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap-xs": {
+    "$type": "dimension",
+    "$value": "{space.1}",
+    "$description": "Between an icon and its label.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap-sm": {
+    "$type": "dimension",
+    "$value": "{space.2}",
+    "$description": "Between related controls.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "density:touch": "{space.3}"
+        }
+      }
+    }
+  },
+  "gap-md": {
+    "$type": "dimension",
+    "$value": "{space.4}",
+    "$description": "Between groups; the page inset on phones.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "density:compact": "{space.3}",
+          "density:touch": "{space.5}"
+        }
+      }
+    }
+  },
+  "gap-lg": {
+    "$type": "dimension",
+    "$value": "{space.6}",
+    "$description": "Between sections; the page inset on desktop.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "density:compact": "{space.5}"
+        }
+      }
+    }
+  },
+  "row-h": {
+    "$type": "dimension",
+    "$value": "{space.10}",
+    "$description": "A list row: a task, a calendar in the sidebar.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "density:compact": "{space.7}",
+          "density:touch": "{space.12}"
+        }
+      }
+    }
+  },
+  "hour-h": {
+    "$type": "dimension",
+    "$value": "{space.12}",
+    "$description": "The height of one hour in the week and day views.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "density:compact": "{space.10}",
+          "density:touch": "{space.14}"
+        }
+      }
+    }
+  },
+  "radius-sm": {
+    "$type": "dimension",
+    "$value": "{round.sm}",
+    "$description": "Chips, fields, small buttons.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-md": {
+    "$type": "dimension",
+    "$value": "{round.md}",
+    "$description": "Cards, popovers and event blocks.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-lg": {
+    "$type": "dimension",
+    "$value": "{round.lg}",
+    "$description": "Sheets and dialogs.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-pill": {
+    "$type": "dimension",
+    "$value": "{round.full}",
+    "$description": "Pills: the view switcher, the add-task field.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "font-sans": {
+    "$type": "fontFamily",
+    "$value": "{typeface.sans}",
+    "$description": "Every label and body text.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "font-display": {
+    "$type": "fontFamily",
+    "$value": "{typeface.rounded}",
+    "$description": "Big numerals: the month name, the day number, My Day's date.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "weight-regular": {
+    "$type": "fontWeight",
+    "$value": "{typeface.regular}",
+    "$description": "Body text.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "weight-strong": {
+    "$type": "fontWeight",
+    "$value": "{typeface.bold}",
+    "$description": "Titles and today's number.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-xs": {
+    "$type": "dimension",
+    "$value": "{size.xs}",
+    "$description": "Week numbers and the mini month.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-sm": {
+    "$type": "dimension",
+    "$value": "{size.sm}",
+    "$description": "Event titles in a grid, secondary text.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-md": {
+    "$type": "dimension",
+    "$value": "{size.md}",
+    "$description": "Body text and list rows.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-lg": {
+    "$type": "dimension",
+    "$value": "{size.lg}",
+    "$description": "Section titles.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-title": {
+    "$type": "dimension",
+    "$value": "{size.xl}",
+    "$description": "A screen's title.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-display": {
+    "$type": "dimension",
+    "$value": "{size.xxl}",
+    "$description": "The month name and My Day's date.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "motion-ease": {
+    "$type": "cubicBezier",
+    "$value": "{ease.standard}",
+    "$description": "Every transition.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "motion-fast": {
+    "$type": "duration",
+    "$value": "{duration.fast}",
+    "$description": "Hover, press and check.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "motion-slow": {
+    "$type": "duration",
+    "$value": "{duration.slow}",
+    "$description": "Sheets and the view switch.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  }
+}

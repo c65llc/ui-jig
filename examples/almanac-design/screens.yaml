@@ -1,0 +1,94 @@
+screens: {}
+# The parts both Almanac apps draw the same way. Each widget's style picks
+# name the tokens airframe widget declare minted for it, in
+# design-system/widgets/; starboard widget link points them there.
+widgets:
+  account-header:
+    title: Account header
+    purpose: Who is signed in and whether everything is synced, at the top of the sidebar or the settings.
+    tokens: account-header
+    layout:
+      - region: header
+        kind: row
+        align: center
+        gap: 8
+        style: {surface: account-header-header-surface, text: account-header-header-text}
+        children:
+          - {region: avatar, kind: media, label: Avatar, width: 32}
+          - region: who
+            kind: column
+            children:
+              - {region: name, kind: header, label: Account name}
+              - region: sync
+                kind: text
+                label: Synced just now
+                style:
+                  text: account-header-sync-text
+          - {region: settings, kind: action, label: Settings}
+  search-bar:
+    title: Search bar
+    purpose: Search events or tasks by title, notes and place; results update as you type.
+    tokens: search-bar
+    layout:
+      - region: bar
+        kind: row
+        align: center
+        style: {surface: search-bar-bar-surface, radius: search-bar-bar-radius}
+        children:
+          - {region: field, kind: field, label: Search}
+          - {region: cancel, kind: action, label: Cancel}
+  color-picker:
+    title: Colour picker
+    purpose: The six Almanac colours a calendar or a list can take, as a row of tags.
+    tokens: color-picker
+    layout:
+      - region: colours
+        kind: wrap
+        gap: 8
+        children:
+          - {region: coral, kind: action, label: Coral, style: {accent: color-picker-coral-accent}}
+          - {region: amber, kind: action, label: Amber, style: {accent: color-picker-amber-accent}}
+          - {region: sage, kind: action, label: Sage, style: {accent: color-picker-sage-accent}}
+          - {region: teal, kind: action, label: Teal, style: {accent: color-picker-teal-accent}}
+          - {region: sky, kind: action, label: Sky, style: {accent: color-picker-sky-accent}}
+          - region: violet
+            kind: action
+            label: Violet
+            style:
+              accent: color-picker-violet-accent
+  date-time-field:
+    title: Date and time field
+    purpose: A date, an optional time and a repeat rule; the event editor's start and end, and a task's due date.
+    tokens: date-time-field
+    layout:
+      - region: when
+        kind: section
+        label: When
+        style: {surface: date-time-field-when-surface, radius: date-time-field-when-radius}
+        children:
+          - region: line
+            kind: row
+            gap: 8
+            children:
+              - {region: date, kind: field, label: Date}
+              - {region: time, kind: field, label: Time}
+          - {region: repeat, kind: field, label: Repeat}
+  list-row:
+    title: List row
+    purpose: One calendar or task list in a source list, its colour tag, name and count.
+    tokens: list-row
+    layout:
+      - region: row
+        kind: row
+        align: center
+        gap: 8
+        style: {surface: list-row-row-surface, text: list-row-row-text, radius: list-row-row-radius}
+        children:
+          - region: tag
+            kind: media
+            label: Colour
+            width: 12
+            style:
+              surface: list-row-tag-surface
+          - {region: name, kind: text, label: List name}
+          - {region: count, kind: text, label: Count, width: 32, style: {text: list-row-count-text}}
