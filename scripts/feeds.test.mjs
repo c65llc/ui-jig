@@ -66,3 +66,29 @@ test('repoOf reads owner/repo from a GitHub URL and refuses anything else', () =
   assert.equal(repoOf(tools[0]), 'c65llc/airframe');
   assert.throws(() => repoOf({ id: 'x', repository: 'https://example.com/x' }), /not a GitHub repository URL/);
 });
+
+test('toolReleases reads every page of the GitHub API', async () => {
+  const realFetch = globalThis.fetch;
+  const pages = [];
+  globalThis.fetch = async (url) => {
+    const page = Number(new URL(url).searchParams.get('page'));
+    pages.push(page);
+    const count = page === 1 ? 100 : 1;
+    const body = Array.from({ length: count }, (_, i) => ({
+      tag_name: `v0.${page}.${i}`,
+      name: '',
+      html_url: `https://github.com/c65llc/gantry/releases/tag/v0.${page}.${i}`,
+      draft: false,
+      prerelease: false,
+      published_at: new Date(Date.UTC(2026, 0, page, 0, i)).toISOString(),
+    }));
+    return new Response(JSON.stringify(body), { status: 200 });
+  };
+  try {
+    const releases = await toolReleases([tools[2]], {});
+    assert.equal(releases.length, 101);
+    assert.deepEqual(pages, [1, 2]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

@@ -126,12 +126,19 @@ export async function toolReleases(tools, env = process.env) {
         if (saved === null) throw new Error('no fixture');
         if (saved !== undefined) return releasesFromApi(tool, JSON.parse(saved));
         try {
-          const json = await get(`https://api.github.com/repos/${repoOf(tool)}/releases?per_page=100`, {
+          const headers = {
             Accept: 'application/vnd.github+json',
             'X-GitHub-Api-Version': '2022-11-28',
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          });
-          return releasesFromApi(tool, JSON.parse(json));
+          };
+          // Every page: a page shorter than 100 is the last.
+          const all = [];
+          for (let page = 1; page <= 20; page += 1) {
+            const batch = JSON.parse(await get(`https://api.github.com/repos/${repoOf(tool)}/releases?per_page=100&page=${page}`, headers));
+            all.push(...batch);
+            if (batch.length < 100) break;
+          }
+          return releasesFromApi(tool, all);
         } catch (error) {
           console.warn(`[feeds] ${tool.title} releases from GitHub: ${error.message}; trying its site's feed`);
           return releasesFromRss(tool, await get(site(tool, 'releases/rss.xml')));
