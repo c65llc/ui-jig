@@ -16,6 +16,10 @@ const FIRST_HOUR = 0, LAST_HOUR = 24, SCROLL_HOUR = 8;
 
 // ---- shared pieces -----------------------------------------------------
 
+// Hours on the clock, not hours elapsed, so blocks stay on the hour grid on
+// days when daylight saving starts or ends.
+const wallHour = (t) => t.getHours() + t.getMinutes() / 60;
+
 function icon(name) {
   const paths = {
     plus: "M12 5v14M5 12h14",
@@ -156,12 +160,12 @@ function hourGrid(days, s, screen) {
     const evs = eventsOn(d).filter((e) => !e.allDay);
     const lanes = layoutLanes(evs);
     const blocks = evs.map((e) => {
-      const st = Math.max(0, (e.start - startOfDay(d)) / 36e5), en = Math.min(24, (e.end - startOfDay(d)) / 36e5);
+      const st = e.start < startOfDay(d) ? 0 : wallHour(e.start), en = e.end >= addDays(d, 1) ? 24 : wallHour(e.end);
       const { lane, of } = lanes.get(e);
       const short = en - st < 0.75 ? " event-block--short" : "";
       return `<button type="button" class="event-block${short}" data-tag="${tagOf(e)}" data-action="open" data-event="${e.id}" aria-pressed="${s.event === e.id}" style="top:calc(${st - FIRST_HOUR} * ${hourH});height:calc(${Math.max(en - st, 0.25)} * ${hourH} - 2px);left:calc(${lane} / ${of} * 100%);width:calc(100% / ${of} - 2px)"><span class="event-block__title">${esc(e.title)}</span><span class="event-block__time">${time(e.start, s.platform)}</span></button>`;
     }).join("");
-    const now = sameDay(d, NOW) ? `<div class="hours__now" data-region="now" style="top:calc(${(NOW - startOfDay(NOW)) / 36e5 - FIRST_HOUR} * ${hourH})"></div>` : "";
+    const now = sameDay(d, NOW) ? `<div class="hours__now" data-region="now" style="top:calc(${wallHour(NOW) - FIRST_HOUR} * ${hourH})"></div>` : "";
     return `<div class="hours__col"${sameDay(d, NOW) ? ' data-today="true"' : ""}>${blocks}${now}</div>`;
   }).join("");
   return `<div class="hours" data-screen="${screen}" data-days="${days.length}" style="--days:${days.length}">${heads}`
