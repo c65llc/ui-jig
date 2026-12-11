@@ -103,7 +103,13 @@ const setQuery = (key, value) => {
 
 const actions = {
   theme: () => { state.theme = state.theme === "dark" ? "light" : "dark"; },
-  collection: (el) => { state.collection = el.dataset.value; },
+  collection: (el) => {
+    state.collection = el.dataset.value;
+    // A link that chose a collection (?collection=print) must not undo the switch.
+    const [path, qs = ""] = location.hash.slice(1).split("?");
+    const q = new URLSearchParams(qs);
+    if (q.has("collection")) { q.delete("collection"); history.replaceState(null, "", `#${path}${q.size ? `?${q}` : ""}`); }
+  },
   add: (el) => {
     const { id, licence } = el.dataset;
     if (state.owned.includes(id)) return; // owned already: the page offers the download instead
