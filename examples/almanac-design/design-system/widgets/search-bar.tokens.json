@@ -1,0 +1,33 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "widget": "search-bar"
+    }
+  },
+  "search-bar": {
+    "bar": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius-pill}",
+        "$description": "The radius of region bar in widget search-bar.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "search-bar"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{surface-sunken}",
+        "$description": "The surface of region bar in widget search-bar.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "search-bar"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "widget": "account-header"
+    }
+  },
+  "account-header": {
+    "header": {
+      "surface": {
+        "$type": "color",
+        "$value": "{sidebar}",
+        "$description": "The surface of region header in widget account-header.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "account-header"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ink}",
+        "$description": "The text of region header in widget account-header.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "account-header"
+          }
+        }
+      }
+    },
+    "sync": {
+      "text": {
+        "$type": "color",
+        "$value": "{ink-muted}",
+        "$description": "The text of region sync in widget account-header.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "account-header"
+          }
+        }
+      }
+    }
+  }
+}
