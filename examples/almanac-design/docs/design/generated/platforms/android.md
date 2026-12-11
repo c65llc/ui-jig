@@ -8,6 +8,10 @@
 
 The same dot; the tag also tints the event's container (tag-*-bg) in the month grid.
 
+### [Completing a task](../../rulings/complete-a-task.md)
+
+A round checkbox; the snackbar offers Undo for four seconds.
+
 ### [Deleting](../../rulings/destructive-confirm.md)
 
 A dialog for calendars, lists and repeating events; a snackbar with Undo for a task.
@@ -35,6 +39,10 @@ A search bar at the top of the screen that expands to a full-screen search view.
 ### [Today](../../rulings/today.md)
 
 A filled date badge; the top app bar's Today icon goes back to it.
+
+### [View switcher](../../rulings/view-switcher.md)
+
+A single-choice segmented button row under the top app bar.
 
 ## Primer
 

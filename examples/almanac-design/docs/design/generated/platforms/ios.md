@@ -8,6 +8,10 @@
 
 The same dot, 12 pt at touch density.
 
+### [Completing a task](../../rulings/complete-a-task.md)
+
+A round checkbox with a light haptic; swiping right also completes.
+
 ### [Deleting](../../rulings/destructive-confirm.md)
 
 An action sheet with a red Delete. Swiping a task to delete shows Undo in a banner.
@@ -35,6 +39,10 @@ Pull down to reveal a search bar above the list.
 ### [Today](../../rulings/today.md)
 
 A filled date badge; the bottom toolbar's Today button goes back to it.
+
+### [View switcher](../../rulings/view-switcher.md)
+
+A segmented control under the navigation bar; the choice is kept per window.
 
 ## Primer
 

@@ -457,6 +457,17 @@
       }
     }
   },
+  "page-inset": {
+    "$type": "dimension",
+    "$value": "{gap-lg}",
+    "$description": "The page inset on every side, as a WinUI Thickness for Padding.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "xaml": "thickness"
+      }
+    }
+  },
   "row-h": {
     "$type": "dimension",
     "$value": "{space.10}",

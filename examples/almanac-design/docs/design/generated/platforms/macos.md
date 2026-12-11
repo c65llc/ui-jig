@@ -8,6 +8,10 @@
 
 A @component:color-tag dot before every calendar and list name, and as the bar of a timed event.
 
+### [Completing a task](../../rulings/complete-a-task.md)
+
+A round @component:checkbox before the title; clicking it strikes the title through and moves the task to Completed after a moment.
+
 ### [Deleting](../../rulings/destructive-confirm.md)
 
 Deleting a calendar, a list or a repeating event asks in a sheet whose destructive button is red. A task's deletion is undone with Cmd+Z.
@@ -35,6 +39,10 @@ A search field in the toolbar; Cmd+F focuses it. Results replace the list as you
 ### [Today](../../rulings/today.md)
 
 Today's number is a filled @component:date-badge. The toolbar's Today button and Cmd+T go back to it.
+
+### [View switcher](../../rulings/view-switcher.md)
+
+A segmented @component:view-switcher in the toolbar; Cmd+1 to Cmd+4 pick Day, Week, Month and Year.
 
 ## Primer
 

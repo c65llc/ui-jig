@@ -81,6 +81,7 @@
   --motion-fast: var(--duration-fast);
   --motion-slow: var(--duration-slow);
   --now-line: var(--red-500);
+  --page-inset: var(--gap-lg);
   --radius-lg: var(--round-lg);
   --radius-md: var(--round-md);
   --radius-pill: var(--round-full);

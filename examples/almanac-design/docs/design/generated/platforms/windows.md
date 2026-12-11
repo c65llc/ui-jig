@@ -8,6 +8,10 @@
 
 The same dot; in high-contrast themes the dot draws in SystemColorHighlightColor with the name beside it.
 
+### [Completing a task](../../rulings/complete-a-task.md)
+
+A round CheckBox; Ctrl+Enter completes the focused task.
+
 ### [Deleting](../../rulings/destructive-confirm.md)
 
 A ContentDialog with the destructive button not the default; a task's deletion is undone from an in-app notification.
@@ -35,6 +39,10 @@ An AutoSuggestBox in the title bar; Ctrl+E focuses it.
 ### [Today](../../rulings/today.md)
 
 A filled date badge; the CommandBar's Today command and Ctrl+T go back to it.
+
+### [View switcher](../../rulings/view-switcher.md)
+
+A SelectorBar under the CommandBar; Ctrl+1 to Ctrl+4 pick the views.
 
 ## Primer
 

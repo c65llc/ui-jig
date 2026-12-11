@@ -9,6 +9,7 @@ One row per pattern. Read its row before changing the UI it names.
 | Pattern | Owner | macOS | iOS and iPadOS | Android | Windows | Assertions | Open defects |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Colour tags](../rulings/colour-tags.md) | system | ✓ | ✓ | ✓ | ✓ | 4 | - |
+| [Completing a task](../rulings/complete-a-task.md) | system | ✓ | ✓ | ✓ | ✓ | 4 | - |
 | [Deleting](../rulings/destructive-confirm.md) | split | ✓ | ✓ | ✓ | ✓ | 4 | - |
 | [Density](../rulings/density.md) | split | ✓ | ✓ | ✓ | ✓ | 4 | - |
 | [Following the system](../rulings/system-settings.md) | os | ✓ | ✓ | ✓ | ✓ | 4 | - |
@@ -16,6 +17,7 @@ One row per pattern. Read its row before changing the UI it names.
 | [Primary action](../rulings/primary-action.md) | system | ✓ | ✓ | ✓ | ✓ | 4 | - |
 | [Search](../rulings/search.md) | system | ✓ | ✓ | ✓ | ✓ | 4 | - |
 | [Today](../rulings/today.md) | system | ✓ | ✓ | ✓ | ✓ | 4 | - |
+| [View switcher](../rulings/view-switcher.md) | system | ✓ | ✓ | ✓ | ✓ | 4 | - |
 
 ### Colour tags
 
@@ -23,6 +25,13 @@ One row per pattern. Read its row before changing the UI it names.
 - iOS and iPadOS: The same dot, 12 pt at touch density.
 - Android: The same dot; the tag also tints the event's container (tag-*-bg) in the month grid.
 - Windows: The same dot; in high-contrast themes the dot draws in SystemColorHighlightColor with the name beside it.
+
+### Completing a task
+
+- macOS: A round @component:checkbox before the title; clicking it strikes the title through and moves the task to Completed after a moment.
+- iOS and iPadOS: A round checkbox with a light haptic; swiping right also completes.
+- Android: A round checkbox; the snackbar offers Undo for four seconds.
+- Windows: A round CheckBox; Ctrl+Enter completes the focused task.
 
 ### Deleting
 
@@ -72,3 +81,10 @@ One row per pattern. Read its row before changing the UI it names.
 - iOS and iPadOS: A filled date badge; the bottom toolbar's Today button goes back to it.
 - Android: A filled date badge; the top app bar's Today icon goes back to it.
 - Windows: A filled date badge; the CommandBar's Today command and Ctrl+T go back to it.
+
+### View switcher
+
+- macOS: A segmented @component:view-switcher in the toolbar; Cmd+1 to Cmd+4 pick Day, Week, Month and Year.
+- iOS and iPadOS: A segmented control under the navigation bar; the choice is kept per window.
+- Android: A single-choice segmented button row under the top app bar.
+- Windows: A SelectorBar under the CommandBar; Ctrl+1 to Ctrl+4 pick the views.
