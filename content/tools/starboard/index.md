@@ -25,7 +25,7 @@ A wireframe holds a screen's structure, not its look. A screen can also name its
 
 The web and desktop apps edit the same registry the CLI checks. The screen editor's sidebar is a searchable library of every region kind and the project's widgets, each with a drawing of its regions: drag one onto the canvas, or press Enter to add it after the selection. Layouts use the containers a design tool has, from grids, wraps, split views and sidebars to carousels, overlays, tab groups, accordions and popovers, with alignment, justification, padding and gap. Fixed positions are allowed only inside a `freeform` container, and lint flags one anywhere else. A widget's styled parts can become Airframe tokens with `airframe widget declare` and `starboard widget link`.
 
-The agent panel chats with the model you choose, through an API key or, in the desktop app, the Claude Code, Codex or Gemini CLI already on your computer, and shows every change before it is saved. See [Lay out a screen](https://github.com/c65llc/starboard/blob/main/docs/guides/layout.md) and [Reuse a widget](https://github.com/c65llc/starboard/blob/main/docs/guides/widgets.md).
+The agent panel chats with the model you choose, through an API key or, in the desktop app, the Claude Code, Codex or Gemini CLI already on your computer, and shows every change before it is saved. See [Lay out a screen](https://starboard.uijig.com/guides/layout/) and [Reuse a widget](https://starboard.uijig.com/guides/widgets/).
 
 ## Try it
 
