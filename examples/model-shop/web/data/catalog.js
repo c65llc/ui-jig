@@ -20,10 +20,10 @@ export const models = [
   { id: "barrel-pack", name: "Barrels, Crates & Sacks", creator: "quillmoss", cat: "props", art: "barrel", hue: 50, price: 4, rating: 4.9, reviews: 1290, scale: "32 mm", supports: false, game: "Roleplaying", printer: "Filament" },
   { id: "innkeeper", name: "Innkeeper Marla", creator: "quillmoss", cat: "minis", art: "keeper", hue: 40, price: 7, rating: 4.8, reviews: 88, scale: "32 mm", supports: true, game: "Roleplaying", printer: "Resin" },
   { id: "dice-tower", name: "Clockwork Dice Tower", creator: "latticeworks", cat: "props", art: "tower", hue: 270, price: 11, rating: 4.9, reviews: 342, scale: "Life size", supports: false, game: "Any", printer: "Filament", collection: "print" },
-  { id: "card-vault", name: "Card Vault Deck Box", creator: "latticeworks", cat: "props", art: "box", hue: 250, price: 6, rating: 4.6, reviews: 120, scale: "Life size", supports: false, game: "Any", printer: "Filament", collection: "print" },
+  { id: "card-vault", name: "Card Vault Deck Box", creator: "latticeworks", cat: "props", art: "box", hue: 250, price: 6, rating: 4.6, reviews: 120, scale: "Life size", supports: false, game: "Any", printer: "Filament", collection: "print", isNew: true },
   { id: "spool-arm", name: "Silent Spool Arm", creator: "latticeworks", cat: "printers", art: "spool", hue: 175, price: 5, rating: 4.7, reviews: 260, scale: "Life size", supports: false, game: "—", printer: "Filament", collection: "print", isNew: true },
-  { id: "resin-rack", name: "Resin Vat Drip Rack", creator: "latticeworks", cat: "printers", art: "rack", hue: 160, price: 7, rating: 4.5, reviews: 74, scale: "Life size", supports: false, game: "—", printer: "Resin", collection: "print" },
-  { id: "paint-rack", name: "Modular Paint Rack", creator: "latticeworks", cat: "printers", art: "paint", hue: 300, price: 9, was: 12, rating: 4.8, reviews: 198, scale: "Life size", supports: false, game: "—", printer: "Filament", collection: "print" },
+  { id: "resin-rack", name: "Resin Vat Drip Rack", creator: "latticeworks", cat: "printers", art: "rack", hue: 160, price: 7, rating: 4.5, reviews: 74, scale: "Life size", supports: false, game: "—", printer: "Resin", collection: "print", isNew: true },
+  { id: "paint-rack", name: "Modular Paint Rack", creator: "latticeworks", cat: "printers", art: "paint", hue: 300, price: 9, was: 12, rating: 4.8, reviews: 198, scale: "Life size", supports: false, game: "—", printer: "Filament", collection: "print", isNew: true },
 ];
 
 export const categories = [

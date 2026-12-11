@@ -11,8 +11,8 @@ screens:
       - region: collection
         kind: menu
         items:
-          - {label: Tabletop, to: catalog.browse}
-          - {label: Print gear, to: catalog.browse}
+          - {label: Tabletop, to: catalog.browse, params: {collection: tabletop}}
+          - {label: Print gear, to: catalog.browse, params: {collection: print}}
       - region: page
         kind: scroll
         children:
@@ -39,10 +39,30 @@ screens:
             kind: wrap
             gap: 8
             children:
-              - {region: minis, kind: action, label: Miniatures, to: catalog.browse}
-              - {region: terrain, kind: action, label: Terrain, to: catalog.browse}
-              - {region: props, kind: action, label: Props and dice towers, to: catalog.browse}
-              - {region: printers, kind: action, label: Printer upgrades, to: catalog.browse}
+              - region: minis
+                kind: action
+                label: Miniatures
+                to: catalog.browse
+                params:
+                  category: minis
+              - region: terrain
+                kind: action
+                label: Terrain
+                to: catalog.browse
+                params:
+                  category: terrain
+              - region: props
+                kind: action
+                label: Props and dice towers
+                to: catalog.browse
+                params:
+                  category: props
+              - region: printers
+                kind: action
+                label: Printer upgrades
+                to: catalog.browse
+                params:
+                  category: printers
           - {region: new-title, kind: header, label: New this week}
           - region: new
             kind: carousel
@@ -66,8 +86,8 @@ screens:
         - region: collection
           kind: menu
           items:
-            - {label: Tabletop, to: catalog.browse}
-            - {label: Print gear, to: catalog.browse}
+            - {label: Tabletop, to: catalog.browse, params: {collection: tabletop}}
+            - {label: Print gear, to: catalog.browse, params: {collection: print}}
         - region: page
           kind: scroll
           children:
@@ -95,10 +115,30 @@ screens:
               columns: 4
               gap: 16
               children:
-                - {region: minis, kind: action, label: Miniatures, to: catalog.browse}
-                - {region: terrain, kind: action, label: Terrain, to: catalog.browse}
-                - {region: props, kind: action, label: Props and dice towers, to: catalog.browse}
-                - {region: printers, kind: action, label: Printer upgrades, to: catalog.browse}
+                - region: minis
+                  kind: action
+                  label: Miniatures
+                  to: catalog.browse
+                  params:
+                    category: minis
+                - region: terrain
+                  kind: action
+                  label: Terrain
+                  to: catalog.browse
+                  params:
+                    category: terrain
+                - region: props
+                  kind: action
+                  label: Props and dice towers
+                  to: catalog.browse
+                  params:
+                    category: props
+                - region: printers
+                  kind: action
+                  label: Printer upgrades
+                  to: catalog.browse
+                  params:
+                    category: printers
             - {region: new-title, kind: header, label: New this week}
             - region: new
               kind: grid
@@ -216,6 +256,7 @@ screens:
     area: catalog
     purpose: On a phone, choose filters in a sheet over the results and see the count change before applying them.
     presentation: sheet
+    formFactors: [web-narrow]
     files:
       web: [web/views/filters.js]
     layout:

@@ -1,0 +1,62 @@
+# The model shop walkthrough: every picture is replayed from
+# examples/model-shop by scripts/tours/capture.mjs.
+project: examples/model-shop
+viewport: {width: 1600, height: 1000}
+scale: 1
+shots:
+  # The running shop
+  - id: shop-home-wide
+    app: example
+    route: "index.html?seed=empty&theme=light#/"
+    alt: The Hoardstone storefront on a desktop
+  - id: shop-home-phone
+    app: example
+    route: "index.html?seed=empty&theme=light#/"
+    viewport: {width: 390, height: 844}
+    scale: 2
+  - id: shop-print-dark
+    app: example
+    route: "index.html?seed=empty&theme=dark&collection=print#/"
+    alt: The storefront in dark appearance with the Print gear collection's verdigris accent
+  - id: shop-browse-wide
+    app: example
+    route: "index.html?seed=empty&theme=light#/browse?category=terrain&scale=32+mm"
+  - id: shop-filters-phone
+    app: example
+    route: "index.html?seed=empty&theme=light#/browse?scale=32+mm&sheet=filters"
+    viewport: {width: 390, height: 844}
+    scale: 2
+  - id: shop-viewer
+    app: example
+    route: "index.html?seed=empty&theme=dark#/model/drowned-knight?sheet=viewer&mode=supports"
+  - id: shop-bag-phone
+    app: example
+    route: "index.html?seed=empty,bag&theme=light#/model/drowned-knight?sheet=bag"
+    viewport: {width: 390, height: 844}
+    scale: 2
+  # Airframe
+  - {id: airframe-tokens, app: airframe, route: "#/tokens"}
+  - {id: airframe-accent-soft, app: airframe, route: "#/tokens/accent-soft"}
+  - {id: airframe-contrast, app: airframe, route: "#/contrast"}
+  - {id: airframe-component, app: airframe, route: "#/components/model-card"}
+  # Starboard
+  - {id: starboard-gallery, app: starboard, route: "#/gallery"}
+  - id: starboard-home-print-dark
+    app: starboard
+    route: "#/screens/store.home"
+    steps:
+      - select: {selector: "role=combobox[name='appearance'] >> nth=0", value: dark}
+      - select: {selector: "role=combobox[name='collection'] >> nth=0", value: print}
+      - wait: 500
+  - {id: starboard-filters, app: starboard, route: "#/screens/catalog.filters"}
+  - {id: starboard-walk, app: starboard, route: "#/flows/buy-a-miniature/walk"}
+  - id: starboard-walk-wide
+    app: starboard
+    route: "#/flows/buy-a-miniature/walk/4"
+    steps:
+      - select: {selector: "role=combobox[name='Form factor']", value: web-wide}
+      - wait: 800
+  - {id: starboard-map, app: starboard, route: "#/map/store.home"}
+  # Gantry
+  - {id: gantry-ledger, app: gantry, route: "#/ledger"}
+  - {id: gantry-ruling, app: gantry, route: "#/ruling/filter-placement"}

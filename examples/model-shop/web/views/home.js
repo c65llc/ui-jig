@@ -21,7 +21,7 @@ ${collectionSwitch(state)}
     </div>
   </section>
   <nav class="categories" aria-label="Categories">
-    ${cats.map((c) => `<a class="category" href="#/browse?cat=${c.id}">${c.label}</a>`).join("")}
+    ${cats.map((c) => `<a class="category" href="#/browse?category=${c.id}">${c.label}</a>`).join("")}
   </nav>
   <section class="shelf">
     <div class="shelf__head"><h2>New this week</h2><a href="#/browse?sort=new">See all</a></div>

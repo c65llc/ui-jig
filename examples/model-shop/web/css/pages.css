@@ -87,7 +87,7 @@
 .totals dd { margin: 0; font-weight: 600; }
 .totals__saving { color: var(--sale); }
 
-.checkout { display: grid; gap: var(--gap-lg); max-width: 960px; }
+.checkout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-lg); max-width: 960px; }
 .checkout__note { color: var(--ink-muted); }
 .checkout__summary { padding: var(--gap-md); border-radius: var(--radius-lg); background: var(--surface-raised); border: 1px solid var(--border); align-self: start; }
 .checkout__summary summary { font-weight: 600; cursor: pointer; }

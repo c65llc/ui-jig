@@ -55,7 +55,7 @@ a:hover { text-decoration: underline; }
 
 .field { display: grid; gap: 4px; margin-bottom: var(--gap-md); }
 .field span { font-size: var(--text-caption); color: var(--ink-muted); }
-.field input { min-height: 44px; padding: 0 var(--gap-md); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: inherit; }
+.field input { width: 100%; min-width: 0; min-height: 44px; padding: 0 var(--gap-md); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: inherit; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-md); }
 .field__error { color: var(--sale); }
 .option { display: flex; align-items: center; gap: var(--gap-sm); min-height: 36px; cursor: pointer; }

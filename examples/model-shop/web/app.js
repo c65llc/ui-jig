@@ -65,10 +65,13 @@ const layer = document.getElementById("layer");
 let lastPath = "";
 
 function draw() {
+  const route = parse();
+  const asked = route.query.get("collection");
+  if (asked && asked !== state.collection && ["tabletop", "print"].includes(asked)) { state.collection = asked; save(); }
+  const ctx = { state, ...route };
   const root = document.documentElement;
   root.dataset.theme = state.theme;
   root.dataset.collection = state.collection;
-  const ctx = { state, ...parse() };
   const path = location.hash.split("?")[0];
   page.innerHTML = ctx.view.render(ctx);
   page.dataset.screen = ctx.screen;

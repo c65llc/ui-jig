@@ -8,7 +8,7 @@ const radio = (name, value, label, q) => `<label class="option"><input type="rad
 export function filterGroups(q) {
   const open = (k) => (q.get(k) ? " open" : "");
   return `<details class="filter-group" open><summary>Category</summary>
-    ${radio("cat", "", "Everything", q)}${radio("cat", "minis", "Miniatures", q)}${radio("cat", "terrain", "Terrain", q)}${radio("cat", "props", "Props", q)}
+    ${radio("category", "", "Everything", q)}${radio("category", "minis", "Miniatures", q)}${radio("category", "terrain", "Terrain", q)}${radio("category", "props", "Props", q)}
   </details>
   <details class="filter-group"${open("scale") || " open"}><summary>Scale</summary>
     ${radio("scale", "", "Any", q)}${radio("scale", "28 mm", "28 mm", q)}${radio("scale", "32 mm", "32 mm", q)}${radio("scale", "75 mm", "75 mm", q)}
@@ -24,7 +24,7 @@ export function filterGroups(q) {
 
 export function render({ query }) {
   const n = models.filter((m) => matches(m, query)).length;
-  const reset = new URLSearchParams(query); for (const k of ["scale", "supports", "printer", "max", "cat"]) reset.delete(k);
+  const reset = new URLSearchParams(query); for (const k of ["scale", "supports", "printer", "max", "category"]) reset.delete(k);
   const apply = new URLSearchParams(query); apply.delete("sheet");
   return `<div class="sheet__bar"><a class="link" href="#/browse?${reset}">Reset</a><h2 class="sheet__title">Filters</h2><a class="link" href="#/browse?${apply}" aria-label="Close filters">Close</a></div>
   <div class="sheet__body">${filterGroups(query)}</div>

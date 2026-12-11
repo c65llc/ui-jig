@@ -90,7 +90,6 @@ Used in flows:
 - Platforms: web
 
 ![catalog.filters on web-narrow](wireframes/catalog.filters.web-narrow.svg)
-![catalog.filters on web-wide](wireframes/catalog.filters.web-wide.svg)
 
 Files:
 
@@ -491,4 +490,6 @@ Reached from:
 
 - `store.home`
 
-Used in flows: none.
+Used in flows:
+
+- [Follow a sculptor](../flows/follow-a-sculptor.md)

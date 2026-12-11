@@ -4,7 +4,7 @@ import { header, collectionSwitch, modelCard, esc } from "../ui.js";
 import { filterGroups } from "./filters.js";
 
 export function matches(m, q) {
-  if (q.get("cat") && m.cat !== q.get("cat")) return false;
+  if (q.get("category") && m.cat !== q.get("category")) return false;
   if (q.get("scale") && m.scale !== q.get("scale")) return false;
   if (q.get("supports") === "1" && !m.supports) return false;
   if (q.get("printer") && m.printer !== q.get("printer")) return false;
@@ -14,7 +14,7 @@ export function matches(m, q) {
   return true;
 }
 
-const chipLabels = { scale: (v) => v, supports: () => "Pre-supported", printer: (v) => v, max: (v) => `Under $${v}`, q: (v) => `“${v}”`, cat: (v) => categories.find((c) => c.id === v)?.label || v };
+const chipLabels = { scale: (v) => v, supports: () => "Pre-supported", printer: (v) => v, max: (v) => `Under $${v}`, q: (v) => `“${v}”`, category: (v) => categories.find((c) => c.id === v)?.label || v };
 
 export function render({ query }) {
   const state = arguments[0].state;
@@ -24,7 +24,7 @@ export function render({ query }) {
   if (sort === "price") list = [...list].sort((a, b) => a.price - b.price);
   if (sort === "new") list = [...list].sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
   const active = [...query.entries()].filter(([k]) => chipLabels[k]);
-  const nFilters = active.filter(([k]) => k !== "cat" && k !== "q").length;
+  const nFilters = active.filter(([k]) => k !== "category" && k !== "q").length;
   return `${header(state, { q: query.get("q") || "" })}
 ${collectionSwitch(state)}
 <main class="page browse">
