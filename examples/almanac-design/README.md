@@ -6,7 +6,7 @@ The design system that the two Almanac apps share: [Almanac Calendar](../calenda
 | --- | --- | --- |
 | Airframe | `airframe.yaml`, `design-system/`: OKLCH tokens (a slate ramp and an indigo accent derived from one seed each, six tag colours), three mode axes (appearance, contrast, density), invariants, and six components | `extends:` in the app's `airframe.yaml`, vendored into `.airframe/base/almanac/` |
 | Starboard | `starboard.yaml`, `screens.yaml`: five widgets (account header, search bar, colour picker, date and time field, list row), each declared as Airframe widget tokens in `design-system/widgets/` | `extends:` in the app's `starboard.yaml`, vendored into `.starboard/base/almanac/` |
-| Gantry | `gantry.yaml`, `docs/design/rulings/`: eight rulings with one answer each for macOS, iOS, Android and Windows | `extends:` in the app's `gantry.yaml`, vendored into `.gantry/base/almanac/` |
+| Gantry | `gantry.yaml`, `docs/design/rulings/`: ten rulings with one answer each for macOS, iOS, Android and Windows | `extends:` in the app's `gantry.yaml`, vendored into `.gantry/base/almanac/` |
 
 ## The modes
 

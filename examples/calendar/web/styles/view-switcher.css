@@ -1,0 +1,27 @@
+/* Almanac's view switcher (components/view-switcher.yaml): Day, Week,
+   Month, Year as one segmented control. */
+
+.view-switcher {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 2px;
+  border-radius: var(--view-switcher-radius);
+  background: var(--view-switcher-bg);
+}
+
+.view-switcher__segment {
+  min-height: var(--view-switcher-target);
+  padding: 0 var(--gap-md);
+  border: 0;
+  border-radius: var(--view-switcher-radius);
+  background: transparent;
+  color: var(--view-switcher-label);
+  font-size: var(--text-sm);
+}
+
+.view-switcher__segment[aria-selected="true"] {
+  background: var(--view-switcher-thumb);
+  font-weight: var(--weight-strong);
+  box-shadow: 0 1px 2px var(--scrim);
+}

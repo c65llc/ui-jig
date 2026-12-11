@@ -1,0 +1,12 @@
+id: date-badge
+noun: Date badge
+description: "A day number: filled for today, veiled for the selected day."
+ruling: "@ruling:today"
+tokens:
+  - date-badge-today-bg
+  - date-badge-today-ink
+  - date-badge-selected-bg
+  - date-badge-size
+# Calendar and Tasks read this component as a default; each names its own
+# owners and implementations in its components/<id>.yaml.
+shared: true

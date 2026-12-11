@@ -166,6 +166,8 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
 .prose .shot { margin: 1.5rem 0; }
 .prose .shot img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: .5rem; box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
 .prose .shot figcaption { margin-top: .55rem; color: var(--muted); font-size: .9rem; }
+.prose .shot.phone { display: grid; justify-items: center; text-align: center; }
+.prose .shot.phone img { max-width: 20rem; border: 0; box-shadow: none; }
 .prose .shot-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
 .prose .shot-pair img { max-width: 20rem; }
 .prose .steps-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; padding: 0; list-style: none; }

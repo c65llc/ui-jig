@@ -1,0 +1,21 @@
+<!-- Almanac Calendar — Windows. Starboard screen settings.window (Settings): The week's first day, the default alert and calendar, time zones, and the appearance. -->
+<Window x:Class="Almanac.Calendar.Views.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Almanac.Calendar.Controls">
+    <StackPanel Background="{ThemeResource DesignSurface}" Padding="{StaticResource DesignPageInset}" Spacing="{StaticResource DesignGapMd}">
+        <SelectorBar x:Name="Panes">
+            <SelectorBarItem Text="General" />
+            <SelectorBarItem Text="Accounts" />
+            <SelectorBarItem Text="Alerts" />
+            <SelectorBarItem Text="Advanced" />
+        </SelectorBar>
+        <StackPanel x:Name="General" Spacing="{StaticResource DesignGapSm}">
+            <controls:AccountHeader x:Name="Account" />
+            <TextBox x:Name="WeekStarts" Header="Start week on" />
+            <TextBox x:Name="DefaultCalendar" Header="Default calendar" />
+            <TextBox x:Name="TimeZones" Header="Time zone support" />
+            <TextBox x:Name="Density" Header="Row density" />
+        </StackPanel>
+    </StackPanel>
+</Window>

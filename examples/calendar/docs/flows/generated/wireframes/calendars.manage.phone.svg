@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="441" height="900" viewBox="0 0 441 900" role="img" aria-label="Calendars — phone">
+<title>Calendars — phone</title>
+<rect class="card" x="0" y="0" width="441" height="900" fill="#FFFFFF"/>
+<rect class="parent" x="38" y="38" width="365" height="48" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="94" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="174" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="254" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="334" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="414" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="494" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="574" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="654" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="parent" x="38" y="734" width="365" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="scrim" x="24" y="24" width="393" height="852" rx="28" fill="#808080" fill-opacity="0.4"/>
+<rect class="panel" x="24" y="152" width="393" height="724" rx="28" fill="#FFFFFF" stroke="#9A9A92" stroke-width="2"/>
+<rect class="region" x="38" y="166" width="365" height="48" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="179" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">app-bar</text>
+<text class="name" x="397" y="176" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">app-bar</text>
+<rect class="region" x="42" y="182" width="174.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="200" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Calendars</text>
+<text class="name" x="210.5" y="192" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">heading</text>
+<rect class="region" x="224.5" y="182" width="174.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="232.5" y="200" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Done</text>
+<text class="name" x="393" y="192" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">done</text>
+<defs><clipPath id="sb-clip"><rect x="38" y="222" width="365" height="640"/></clipPath></defs>
+<g clip-path="url(#sb-clip)">
+<rect class="region" x="38" y="222" width="365" height="288" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="235" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">account</text>
+<text class="name" x="397" y="232" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account</text>
+<rect class="region" x="42" y="292" width="32" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M42 292 L74 452 M74 292 L42 452" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="68" y="302" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/avatar</text>
+<rect class="region" x="82" y="326" width="154.5" height="92" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="90" y="339" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">account/w…</text>
+<text class="name" x="230.5" y="336" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/who</text>
+<rect class="region" x="86" y="342" width="146.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="94" y="366" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Account…</text>
+<text class="name" x="226.5" y="352" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/name</text>
+<rect class="region" x="86" y="390" width="146.5" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="94" y="406" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Synced …</text>
+<text class="name" x="226.5" y="400" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/sync</text>
+<rect class="region" x="244.5" y="352" width="154.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="252.5" y="376" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Setti…</text>
+<text class="name" x="393" y="362" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/settings</text>
+<rect class="region" x="38" y="518" width="365" height="288" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="531" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Calendars, each with a show check</text>
+<text class="name" x="397" y="528" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars</text>
+<rect class="region" x="42" y="534" width="357" height="180" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="region" x="46" y="550" width="12" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M46 550 L58 710 M58 550 L46 710" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="52" y="560" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/tag</text>
+<rect class="region" x="66" y="618" width="289" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="74" y="634" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">List name</text>
+<text class="name" x="349" y="628" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/name</text>
+<rect class="region" x="363" y="618" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="389" y="628" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/count</text>
+<rect class="region" x="42" y="722" width="357" height="180" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="region" x="46" y="738" width="12" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M46 738 L58 898 M58 738 L46 898" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="52" y="748" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/tag</text>
+<rect class="region" x="66" y="806" width="289" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="74" y="822" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">List name</text>
+<text class="name" x="349" y="816" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/name</text>
+<rect class="region" x="363" y="806" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="389" y="816" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/count</text>
+<rect class="region" x="38" y="814" width="365" height="48" rx="4" fill="#C9C9C1" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="842" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Add calendar</text>
+<text class="name" x="397" y="824" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">add</text>
+</g>
+<rect class="frame" x="24" y="24" width="393" height="852" rx="28" fill="none" stroke="#9A9A92" stroke-width="2"/>
+<rect class="overflow" x="206.5" y="869" width="28" height="14" rx="7" fill="#FFFFFF" stroke="#9A9A92" stroke-width="1"/>
+<text class="overflow" x="220.5" y="880" text-anchor="middle" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">…</text>
+</svg>

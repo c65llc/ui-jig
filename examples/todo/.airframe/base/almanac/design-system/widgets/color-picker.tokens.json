@@ -1,0 +1,87 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "widget": "color-picker"
+    }
+  },
+  "color-picker": {
+    "coral": {
+      "accent": {
+        "$type": "color",
+        "$value": "{tag-coral}",
+        "$description": "The accent of region coral in widget color-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "color-picker"
+          }
+        }
+      }
+    },
+    "amber": {
+      "accent": {
+        "$type": "color",
+        "$value": "{tag-amber}",
+        "$description": "The accent of region amber in widget color-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "color-picker"
+          }
+        }
+      }
+    },
+    "sage": {
+      "accent": {
+        "$type": "color",
+        "$value": "{tag-sage}",
+        "$description": "The accent of region sage in widget color-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "color-picker"
+          }
+        }
+      }
+    },
+    "teal": {
+      "accent": {
+        "$type": "color",
+        "$value": "{tag-teal}",
+        "$description": "The accent of region teal in widget color-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "color-picker"
+          }
+        }
+      }
+    },
+    "sky": {
+      "accent": {
+        "$type": "color",
+        "$value": "{tag-sky}",
+        "$description": "The accent of region sky in widget color-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "color-picker"
+          }
+        }
+      }
+    },
+    "violet": {
+      "accent": {
+        "$type": "color",
+        "$value": "{tag-violet}",
+        "$description": "The accent of region violet in widget color-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "color-picker"
+          }
+        }
+      }
+    }
+  }
+}

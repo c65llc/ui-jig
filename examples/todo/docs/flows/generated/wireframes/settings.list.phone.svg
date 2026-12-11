@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="441" height="900" viewBox="0 0 441 900" role="img" aria-label="Settings — phone">
+<title>Settings — phone</title>
+<rect class="card" x="0" y="0" width="441" height="900" fill="#FFFFFF"/>
+<rect class="region" x="38" y="38" width="365" height="48" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="51" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">app-bar</text>
+<text class="name" x="397" y="48" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">app-bar</text>
+<rect class="region" x="42" y="54" width="174.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="72" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Back</text>
+<text class="name" x="210.5" y="64" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">back</text>
+<rect class="region" x="224.5" y="54" width="174.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="232.5" y="72" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Settings</text>
+<text class="name" x="393" y="64" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">heading</text>
+<defs><clipPath id="sb-clip"><rect x="38" y="94" width="365" height="768"/></clipPath></defs>
+<g clip-path="url(#sb-clip)">
+<rect class="region" x="38" y="94" width="365" height="380" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="107" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">account</text>
+<text class="name" x="397" y="104" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account</text>
+<rect class="region" x="42" y="210" width="32" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M42 210 L74 370 M74 210 L42 370" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="68" y="220" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/avatar</text>
+<rect class="region" x="82" y="244" width="154.5" height="92" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="90" y="257" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">account/w…</text>
+<text class="name" x="230.5" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/who</text>
+<rect class="region" x="86" y="260" width="146.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="94" y="284" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Account…</text>
+<text class="name" x="226.5" y="270" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/name</text>
+<rect class="region" x="86" y="308" width="146.5" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="94" y="324" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Synced …</text>
+<text class="name" x="226.5" y="318" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/sync</text>
+<rect class="region" x="244.5" y="270" width="154.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="252.5" y="294" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Setti…</text>
+<text class="name" x="393" y="280" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/settings</text>
+<rect class="region" x="38" y="482" width="365" height="380" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="495" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Settings</text>
+<text class="name" x="397" y="492" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">options</text>
+<rect class="region" x="42" y="498" width="357" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="538" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Setting · value</text>
+<rect class="region" x="42" y="578" width="357" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="618" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Setting · value</text>
+<rect class="region" x="42" y="658" width="357" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="698" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Setting · value</text>
+</g>
+<rect class="frame" x="24" y="24" width="393" height="852" rx="28" fill="none" stroke="#9A9A92" stroke-width="2"/>
+</svg>

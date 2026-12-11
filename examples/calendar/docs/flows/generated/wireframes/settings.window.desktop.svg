@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1328" height="868" viewBox="0 0 1328 868" role="img" aria-label="Settings — desktop">
+<title>Settings — desktop</title>
+<rect class="card" x="0" y="0" width="1328" height="868" fill="#FFFFFF"/>
+<path class="titlebar" d="M24 32 A8 8 0 0 1 32 24 H1296 A8 8 0 0 1 1304 32 V52 H24 Z" fill="#ECECE6"/>
+<line x1="24" y1="52" x2="1304" y2="52" stroke="#9A9A92" stroke-width="1"/>
+<circle cx="38" cy="38" r="5" fill="#C9C9C1" stroke="#9A9A92" stroke-width="1"/>
+<circle cx="54" cy="38" r="5" fill="#C9C9C1" stroke="#9A9A92" stroke-width="1"/>
+<circle cx="70" cy="38" r="5" fill="#C9C9C1" stroke="#9A9A92" stroke-width="1"/>
+<defs><clipPath id="sb-clip"><rect x="32" y="60" width="1264" height="776"/></clipPath></defs>
+<g clip-path="url(#sb-clip)">
+<rect class="region" x="32" y="60" width="1264" height="56" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="40" y="73" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">panes</text>
+<text class="name" x="1290" y="70" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">panes</text>
+<rect class="item" x="36" y="76" width="308" height="36" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="44" y="98" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">General</text>
+<rect class="item" x="352" y="76" width="308" height="36" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="360" y="98" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Accounts</text>
+<rect class="item" x="668" y="76" width="308" height="36" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="676" y="98" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Alerts</text>
+<rect class="item" x="984" y="76" width="308" height="36" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="992" y="98" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Advanced</text>
+<rect class="region" x="32" y="124" width="1264" height="712" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="40" y="137" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">general</text>
+<text class="name" x="1290" y="134" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">general</text>
+<rect class="region" x="36" y="140" width="1256" height="484" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="44" y="153" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">account</text>
+<text class="name" x="1286" y="150" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account</text>
+<rect class="region" x="40" y="308" width="32" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M40 308 L72 468 M72 308 L40 468" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="66" y="318" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/avatar</text>
+<rect class="region" x="80" y="342" width="600" height="92" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="88" y="355" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">account/who</text>
+<text class="name" x="674" y="352" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/who</text>
+<rect class="region" x="84" y="358" width="592" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="92" y="382" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Account name</text>
+<text class="name" x="670" y="368" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/name</text>
+<rect class="region" x="84" y="406" width="592" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="92" y="422" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Synced just now</text>
+<text class="name" x="670" y="416" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/sync</text>
+<rect class="region" x="688" y="368" width="600" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="696" y="392" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Settings</text>
+<text class="name" x="1282" y="378" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/settings</text>
+<rect class="region" x="36" y="632" width="1256" height="44" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="44" y="658" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Start week on</text>
+<text class="name" x="1286" y="642" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">week-starts</text>
+<rect class="region" x="36" y="684" width="1256" height="44" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="44" y="710" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Default calendar</text>
+<text class="name" x="1286" y="694" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">default-calendar</text>
+<rect class="region" x="36" y="736" width="1256" height="44" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="44" y="762" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Time zone support</text>
+<text class="name" x="1286" y="746" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">time-zones</text>
+<rect class="region" x="36" y="788" width="1256" height="44" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="44" y="814" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Row density</text>
+<text class="name" x="1286" y="798" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">density</text>
+</g>
+<rect class="frame" x="24" y="24" width="1280" height="820" rx="8" fill="none" stroke="#9A9A92" stroke-width="2"/>
+</svg>

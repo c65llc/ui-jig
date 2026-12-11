@@ -1,0 +1,103 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "mode": "appearance:dark"
+    }
+  },
+  "surface": {
+    "$value": "{slate.950}"
+  },
+  "surface-raised": {
+    "$value": "{slate.900}"
+  },
+  "surface-sunken": {
+    "$value": "{slate.850}"
+  },
+  "sidebar": {
+    "$value": "{slate.900}"
+  },
+  "ink": {
+    "$value": "{slate.50}"
+  },
+  "ink-muted": {
+    "$value": "{slate.300}"
+  },
+  "ink-faint": {
+    "$value": "{slate.600}"
+  },
+  "border": {
+    "$value": "{slate.800}"
+  },
+  "border-strong": {
+    "$value": "{slate.700}"
+  },
+  "accent": {
+    "$value": "{indigo.300}"
+  },
+  "accent-ink": {
+    "$value": "{indigo.900}"
+  },
+  "danger": {
+    "$value": "{red.300}"
+  },
+  "danger-ink": {
+    "$value": "{slate.950}"
+  },
+  "now-line": {
+    "$value": "{red.300}"
+  },
+  "tag-coral": {
+    "$value": "{coral.300}"
+  },
+  "tag-coral-bg": {
+    "$value": "{coral.900}"
+  },
+  "tag-coral-ink": {
+    "$value": "{coral.100}"
+  },
+  "tag-amber": {
+    "$value": "{amber.300}"
+  },
+  "tag-amber-bg": {
+    "$value": "{amber.900}"
+  },
+  "tag-amber-ink": {
+    "$value": "{amber.100}"
+  },
+  "tag-sage": {
+    "$value": "{sage.300}"
+  },
+  "tag-sage-bg": {
+    "$value": "{sage.900}"
+  },
+  "tag-sage-ink": {
+    "$value": "{sage.100}"
+  },
+  "tag-teal": {
+    "$value": "{teal.300}"
+  },
+  "tag-teal-bg": {
+    "$value": "{teal.900}"
+  },
+  "tag-teal-ink": {
+    "$value": "{teal.100}"
+  },
+  "tag-sky": {
+    "$value": "{sky.300}"
+  },
+  "tag-sky-bg": {
+    "$value": "{sky.900}"
+  },
+  "tag-sky-ink": {
+    "$value": "{sky.100}"
+  },
+  "tag-violet": {
+    "$value": "{violet.300}"
+  },
+  "tag-violet-bg": {
+    "$value": "{violet.900}"
+  },
+  "tag-violet-ink": {
+    "$value": "{violet.100}"
+  }
+}

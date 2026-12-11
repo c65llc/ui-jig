@@ -24,10 +24,14 @@ for tool in starboard gantry airframe; do
     git clone --quiet --filter=blob:none "https://github.com/c65llc/$tool" "$src"
   fi
   git -C "$src" fetch --quiet --tags --force origin
-  git -C "$src" checkout --quiet --detach "$ref" 2>/dev/null || {
-    git -C "$src" fetch --quiet origin "$ref"
+  # Fetch the ref itself so a branch resolves to the remote's latest commit,
+  # not to a stale local branch of the same name. A short commit id can't be
+  # fetched by name, so it falls back to the objects already fetched.
+  if git -C "$src" fetch --quiet origin "$ref" 2>/dev/null; then
     git -C "$src" checkout --quiet --detach FETCH_HEAD
-  }
+  else
+    git -C "$src" checkout --quiet --detach "$ref"
+  fi
   (cd "$src" && make wasm web-install >/dev/null && cd web && pnpm --filter "{./app}..." build >/dev/null)
   rm -rf "$work/apps/$tool"
   cp -R "$src/web/app/dist" "$work/apps/$tool"

@@ -1,0 +1,337 @@
+screens:
+  list.new:
+    title: New list
+    area: lists
+    purpose: Name a list and pick its colour; the same dialog renames one.
+    presentation: dialog
+    files:
+      macos: [src/macos/Lists/NewListView.swift]
+      ios: [src/ios/Lists/NewListView.swift]
+      android: [src/android/app/lists/NewListScreen.kt]
+      windows: [src/windows/Lists/NewListPage.xaml]
+    layout:
+      - {region: heading, kind: header, label: New list}
+      - {region: name, kind: field, label: Name}
+      - {region: colour, widget: color-picker}
+      - region: buttons
+        kind: row
+        justify: end
+        children:
+          - {region: cancel, kind: action, label: Cancel}
+          - {region: create, kind: primary-action, label: Create list, to: list.tasks}
+  lists.home:
+    title: Lists
+    area: lists
+    purpose: Where the phone app opens, the smart lists above the person's own lists and groups.
+    presentation: root
+    platforms: [ios, android]
+    platformNote: On the desktop and tablets the lists are the sidebar of the list window, so there is no screen for them.
+    formFactors: [phone]
+    files:
+      ios: [src/ios/Lists/ListsView.swift]
+      android: [src/android/app/lists/ListsScreen.kt]
+    layout:
+      - {region: account, widget: account-header}
+      - {region: search, kind: action, label: Search, to: tasks.search}
+      - region: smart
+        kind: column
+        children:
+          - region: my-day
+            widget: list-row
+            set:
+              row: {to: list.tasks, params: {list: my-day}}
+              name: {label: My Day}
+          - region: important
+            widget: list-row
+            set:
+              row: {to: list.tasks, params: {list: important}}
+              name: {label: Important}
+          - region: planned
+            widget: list-row
+            set:
+              row: {to: list.tasks, params: {list: planned}}
+              name: {label: Planned}
+      - region: lists
+        kind: list
+        label: The person's own lists
+        item:
+          widget: list-row
+          set:
+            row: {to: list.tasks}
+        empty:
+          label: No lists yet
+      - region: footer
+        kind: footer
+        children:
+          - {region: new-list, kind: primary-action, label: New list, to: list.new}
+          - {region: settings, kind: action, label: Settings, to: settings.list}
+  list.tasks:
+    title: List
+    area: tasks
+    purpose: One list's tasks, open first, completed below, and the bar that adds a task.
+    presentation: push
+    states: [empty-list, all-done, overdue]
+    files:
+      macos: [src/macos/Tasks/ListView.swift]
+      ios: [src/ios/Tasks/ListView.swift]
+      android: [src/android/app/tasks/ListScreen.kt]
+      windows: [src/windows/Tasks/ListPage.xaml]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: back, kind: action, label: Lists, to: lists.home}
+          - {region: title, kind: header, label: Groceries}
+          - {region: rename, kind: action, label: Rename, to: list.new}
+      - region: open
+        kind: list
+        label: Open tasks
+        item: {widget: task-row}
+        empty:
+          label: Nothing to do
+      - region: completed
+        kind: list
+        label: Completed, collapsed until opened
+        item: {widget: task-row}
+      - {region: add, widget: add-task-bar}
+    layouts:
+      desktop:
+        - region: window
+          kind: split
+          children:
+            - {region: side, widget: lists-sidebar, width: 260}
+            - region: main
+              kind: column
+              children:
+                - region: header
+                  kind: bar
+                  children:
+                    - {region: title, kind: header, label: Groceries}
+                    - {region: search, kind: action, label: Search, to: tasks.search}
+                    - {region: rename, kind: action, label: Rename, to: list.new}
+                - {region: add, widget: add-task-bar}
+                - region: open
+                  kind: list
+                  label: Open tasks
+                  item: {widget: task-row}
+                  empty:
+                    label: Nothing to do
+                - region: completed
+                  kind: list
+                  label: Completed, collapsed until opened
+                  item: {widget: task-row}
+            - region: detail
+              kind: section
+              label: Task
+              width: 340
+              children:
+                - {region: task-title, kind: header, label: Oat milk}
+                - {region: open-detail, kind: action, label: Details, to: task.detail}
+      tablet:
+        - region: window
+          kind: split
+          children:
+            - {region: side, widget: lists-sidebar, width: 1/3}
+            - region: main
+              kind: column
+              children:
+                - region: header
+                  kind: bar
+                  children:
+                    - {region: title, kind: header, label: Groceries}
+                    - {region: search, kind: action, label: Search, to: tasks.search}
+                    - {region: rename, kind: action, label: Rename, to: list.new}
+                - region: open
+                  kind: list
+                  label: Open tasks
+                  item: {widget: task-row}
+                  empty:
+                    label: Nothing to do
+                - region: completed
+                  kind: list
+                  label: Completed, collapsed until opened
+                  item: {widget: task-row}
+                - {region: add, widget: add-task-bar}
+  task.delete:
+    title: Delete a task
+    area: tasks
+    purpose: Asks before deleting a task with steps or notes; a bare task is deleted with Undo instead.
+    presentation: dialog
+    files:
+      macos: [src/macos/Tasks/DeleteTaskView.swift]
+      ios: [src/ios/Tasks/DeleteTaskView.swift]
+      android: [src/android/app/tasks/DeleteTaskScreen.kt]
+      windows: [src/windows/Tasks/DeleteTaskPage.xaml]
+    layout:
+      - {region: question, kind: header, label: "Delete “Plan the garden”?"}
+      - {region: detail, kind: text, label: Its three steps and notes go too.}
+      - region: choices
+        kind: row
+        justify: end
+        children:
+          - {region: cancel, kind: action, label: Cancel}
+          - region: delete
+            kind: action
+            label: Delete task
+            to: list.tasks
+            style:
+              accent: danger
+  task.detail:
+    title: Task
+    area: tasks
+    purpose: Everything about one task, its steps, My Day, the reminder, due date and notes, and the way to delete it.
+    presentation: push
+    files:
+      macos: [src/macos/Tasks/TaskDetailView.swift]
+      ios: [src/ios/Tasks/TaskDetailView.swift]
+      android: [src/android/app/tasks/TaskDetailScreen.kt]
+      windows: [src/windows/Tasks/TaskDetailPage.xaml]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: back, kind: action, label: Back, to: list.tasks}
+      - region: summary
+        kind: row
+        children:
+          - {region: check, kind: action, label: Complete}
+          - {region: title, kind: field, label: Oat milk}
+          - {region: star, kind: action, label: Important}
+      - region: steps
+        kind: list
+        label: Steps
+        item: {kind: field, label: Step}
+        empty:
+          label: Add a step
+      - {region: my-day, kind: action, label: Add to My Day}
+      - {region: due, widget: date-time-field}
+      - {region: remind, kind: field, label: Remind me}
+      - {region: notes, kind: field, label: Notes}
+      - region: footer
+        kind: footer
+        children:
+          - {region: created, kind: text, label: Created today}
+          - {region: delete, kind: action, label: Delete task, to: task.delete}
+  tasks.search:
+    title: Search
+    area: tasks
+    purpose: Find tasks in every list by title, step or note.
+    presentation: push
+    states: [empty-query, no-results]
+    files:
+      macos: [src/macos/Tasks/SearchView.swift]
+      ios: [src/ios/Tasks/SearchView.swift]
+      android: [src/android/app/tasks/SearchScreen.kt]
+      windows: [src/windows/Tasks/SearchPage.xaml]
+    layout:
+      - {region: search, widget: search-bar}
+      - region: results
+        kind: list
+        label: Matching tasks, grouped by list
+        item: {widget: task-row}
+        empty:
+          label: No tasks match
+  settings.list:
+    title: Settings
+    area: settings
+    purpose: The same settings as a pushed list on phones and tablets.
+    presentation: push
+    platforms: [ios, android]
+    platformNote: On the desktop settings are a window, settings.window.
+    files:
+      ios: [src/ios/Settings/SettingsView.swift]
+      android: [src/android/app/settings/SettingsScreen.kt]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: back, kind: action, label: Back, to: lists.home}
+          - {region: heading, kind: header, label: Settings}
+      - {region: account, widget: account-header}
+      - region: options
+        kind: list
+        label: Settings
+        item: {kind: card, label: Setting · value}
+  settings.window:
+    title: Settings
+    area: settings
+    purpose: Where new tasks go, whether completed tasks are hidden, sounds, and the appearance.
+    presentation: window
+    platforms: [macos, windows]
+    platformNote: On phones settings are a pushed list, settings.list.
+    files:
+      macos: [src/macos/Settings/SettingsWindow.swift]
+      windows: [src/windows/Settings/SettingsWindow.xaml]
+    layout:
+      - region: panes
+        kind: tabs
+        items:
+          - {label: General}
+          - {label: Accounts}
+          - {label: Smart lists}
+      - region: general
+        kind: section
+        children:
+          - {region: account, widget: account-header}
+          - {region: add-to-top, kind: field, label: Add new tasks on top}
+          - {region: hide-completed, kind: field, label: Hide completed tasks}
+          - {region: sound, kind: field, label: Completion sound}
+          - {region: density, kind: field, label: Row density}
+widgets:
+  task-row:
+    title: Task row
+    purpose: One task, its round checkbox, title, what list or due date it has, and its star.
+    layout:
+      - region: row
+        kind: row
+        to: task.detail
+        align: center
+        gap: 8
+        children:
+          - {region: check, kind: action, label: Complete}
+          - {region: title, kind: text, label: Oat milk}
+          - {region: meta, kind: text, label: "Groceries · Today"}
+          - {region: star, kind: action, label: Important}
+  add-task-bar:
+    title: Add a task
+    purpose: The field that adds a task to the open list; at the top on the desktop, at the bottom on phones.
+    layout:
+      - region: bar
+        kind: row
+        align: center
+        gap: 8
+        style: {surface: surface-sunken, radius: radius-md}
+        children:
+          - {region: plus, kind: media, label: Add, width: 24}
+          - {region: field, kind: field, label: Add a task}
+  lists-sidebar:
+    title: Lists sidebar
+    purpose: The desktop source list, the smart lists above the person's own lists.
+    layout:
+      - region: side
+        kind: sidebar
+        style: {surface: sidebar}
+        children:
+          - {region: account, widget: account-header}
+          - region: my-day
+            widget: list-row
+            set:
+              row: {to: list.tasks, params: {list: my-day}}
+              name: {label: My Day}
+          - region: important
+            widget: list-row
+            set:
+              row: {to: list.tasks, params: {list: important}}
+              name: {label: Important}
+          - region: planned
+            widget: list-row
+            set:
+              row: {to: list.tasks, params: {list: planned}}
+              name: {label: Planned}
+          - region: groceries
+            widget: list-row
+            set:
+              row: {to: list.tasks, params: {list: groceries}}
+              name: {label: Groceries}
+          - {region: new-list, kind: action, label: New list, to: list.new}
+          - {region: settings, kind: action, label: Settings, to: settings.window}
