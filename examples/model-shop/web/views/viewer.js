@@ -2,11 +2,11 @@
 // modes, a slice line and a 32 mm reference.
 import { byId, models } from "../data/catalog.js";
 import { render as art } from "../art.js";
-import { esc, withoutOverlay } from "../ui.js";
+import { esc, oneOf, withoutOverlay } from "../ui.js";
 
 export function render({ params, query }) {
   const m = byId(params.id) || models[0];
-  const mode = query.get("mode") || "painted";
+  const mode = oneOf(query.get("mode"), ["painted", "grey", "supports"]);
   return `<div class="sheet__bar"><h2 class="sheet__title">${esc(m.name)}</h2><a class="link" href="${withoutOverlay()}">Done</a></div>
   <div class="viewer" data-viewer data-mode="${mode}">
     <div class="viewer__stage" data-stage>
@@ -33,7 +33,9 @@ export function wire(root) {
   if (!stage || !table) return;
   let angle = 0, zoom = 1, dragging = null;
   const apply = () => { table.style.transform = `scale(${zoom}) scaleX(${Math.cos((angle * Math.PI) / 180).toFixed(3)})`; };
-  stage.addEventListener("pointerdown", (e) => { dragging = e.clientX; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, a, input, summary")) return; // let the mode buttons take their own click
+    dragging = e.clientX; stage.setPointerCapture(e.pointerId); });
   stage.addEventListener("pointermove", (e) => { if (dragging == null) return; angle += (e.clientX - dragging) * 0.8; dragging = e.clientX; apply(); });
   stage.addEventListener("pointerup", () => { dragging = null; });
   root.addEventListener("viewer:rotate", () => { angle += 45; apply(); });

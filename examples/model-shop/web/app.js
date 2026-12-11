@@ -106,7 +106,9 @@ const actions = {
   collection: (el) => { state.collection = el.dataset.value; },
   add: (el) => {
     const { id, licence } = el.dataset;
-    if (!state.bag.some((l) => l.id === id)) state.bag.push({ id, licence });
+    const line = state.bag.find((l) => l.id === id);
+    if (line) line.licence = licence; // adding again with the other licence changes it
+    else state.bag.push({ id, licence });
     return () => go(`${location.hash.split("?")[0]}?sheet=bag`);
   },
   remove: (el) => { state.bag.splice(Number(el.dataset.index), 1); },

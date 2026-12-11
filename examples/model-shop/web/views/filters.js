@@ -7,6 +7,7 @@ const radio = (name, value, label, q) => `<label class="option"><input type="rad
 
 export function filterGroups(q) {
   const open = (k) => (q.get(k) ? " open" : "");
+  const max = Math.min(40, Math.max(4, Math.round(Number(q.get("max")) || 40)));
   return `<details class="filter-group" open><summary>Category</summary>
     ${radio("category", "", "Everything", q)}${radio("category", "minis", "Miniatures", q)}${radio("category", "terrain", "Terrain", q)}${radio("category", "props", "Props", q)}
   </details>
@@ -18,7 +19,7 @@ export function filterGroups(q) {
     <label class="option"><input type="checkbox" name="supports" value="1" data-act="filter"${q.get("supports") === "1" ? " checked" : ""}> Pre-supported only</label>
   </details>
   <details class="filter-group"${open("max")}><summary>Price</summary>
-    <label class="option option--range">Up to <output>$${q.get("max") || 40}</output><input type="range" name="max" min="4" max="40" step="1" value="${q.get("max") || 40}" data-act="filter"></label>
+    <label class="option option--range">Up to <output>$${max}</output><input type="range" name="max" min="4" max="40" step="1" value="${max}" data-act="filter"></label>
   </details>`;
 }
 

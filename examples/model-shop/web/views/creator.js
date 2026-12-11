@@ -1,6 +1,6 @@
 // creator.profile: a sculptor's shop front.
 import { creators, models } from "../data/catalog.js";
-import { header, modelCard, esc } from "../ui.js";
+import { header, modelCard, esc, oneOf } from "../ui.js";
 import { render as art } from "../art.js";
 
 export function render({ state, params, query }) {
@@ -8,7 +8,7 @@ export function render({ state, params, query }) {
   const c = creators[id];
   const theirs = models.filter((m) => m.creator === id);
   const following = state.following.includes(id);
-  const tab = query.get("tab") || "all";
+  const tab = oneOf(query.get("tab"), ["all", "upcoming"]);
   return `${header(state)}
 <main class="page creator">
   <section class="creator__banner">

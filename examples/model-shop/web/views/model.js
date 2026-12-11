@@ -1,11 +1,11 @@
 // model.detail: renders, the buy box and the details in tabs.
 import { byId, creators, files, printSettings, reviews, models, price } from "../data/catalog.js";
-import { header, modelCard, stars, priceTag, esc, withOverlay } from "../ui.js";
+import { header, modelCard, stars, priceTag, esc, oneOf, withOverlay } from "../ui.js";
 import { render as art } from "../art.js";
 
 export function render({ state, params, query }) {
   const m = byId(params.id) || models[0];
-  const licence = query.get("licence") || "personal";
+  const licence = oneOf(query.get("licence"), ["personal", "commercial"]);
   const tab = query.get("tab") || "about";
   const inBag = state.bag.some((l) => l.id === m.id);
   const owned = state.owned.includes(m.id);

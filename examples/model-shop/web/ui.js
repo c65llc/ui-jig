@@ -2,6 +2,9 @@
 import { render as art } from "./art.js";
 import { creators, price as priceOf } from "./data/catalog.js";
 
+/** oneOf is value when allowed has it, else the first allowed: query values never reach HTML unchecked. */
+export const oneOf = (value, allowed) => (allowed.includes(value) ? value : allowed[0]);
+
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 export const money = (n) => `$${n}`;
 
