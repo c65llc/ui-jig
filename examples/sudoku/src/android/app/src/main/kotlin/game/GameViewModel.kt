@@ -47,8 +47,15 @@ data class GameState(
  * everything in memory, which the unit tests use.
  */
 class GameViewModel(private val prefs: SharedPreferences? = null) : ViewModel() {
-    var state by mutableStateOf<GameState?>(null)
-        private set
+    private var current by mutableStateOf<GameState?>(null)
+
+    /** The game in play. Every change is saved, so a game survives the process being killed. */
+    var state: GameState?
+        get() = current
+        private set(value) {
+            current = value
+            saveGame(value)
+        }
     var settings by mutableStateOf(Settings())
         private set
     var flash by mutableStateOf(emptySet<Int>())
@@ -68,6 +75,7 @@ class GameViewModel(private val prefs: SharedPreferences? = null) : ViewModel() 
                 showTimer = p.getBoolean("showTimer", true),
                 haptics = p.getBoolean("haptics", true),
             )
+            current = p.getString(GAME_KEY, null)?.let(::decodeGame)
             best = Difficulty.entries.mapNotNull { d -> p.getInt("best.${d.name}", -1).takeIf { it >= 0 }?.let { d to it } }.toMap()
         }
     }
@@ -197,5 +205,48 @@ class GameViewModel(private val prefs: SharedPreferences? = null) : ViewModel() 
             prefs?.edit()?.putInt("best.${s.difficulty.name}", s.elapsed)?.apply()
         }
         return s.copy(solved = true, newBest = newBest)
+    }
+
+    private fun saveGame(s: GameState?) {
+        val p = prefs ?: return
+        p.edit().apply {
+            if (s == null || s.solved) remove(GAME_KEY) else putString(GAME_KEY, encodeGame(s))
+        }.apply()
+    }
+
+    private companion object {
+        const val GAME_KEY = "game"
+
+        fun ints(a: IntArray) = org.json.JSONArray(a.toList())
+        fun ints(a: org.json.JSONArray) = IntArray(a.length()) { a.getInt(it) }
+
+        fun encodeGame(s: GameState): String = org.json.JSONObject().apply {
+            put("seed", s.seed); put("difficulty", s.difficulty.name); put("daily", s.daily)
+            put("puzzle", ints(s.puzzle)); put("solution", ints(s.solution)); put("grid", ints(s.grid))
+            put("notes", ints(s.notes)); put("selected", s.selected); put("notesMode", s.notesMode)
+            put("mistakes", s.mistakes); put("hints", s.hints); put("elapsed", s.elapsed); put("paused", s.paused)
+            put("history", org.json.JSONArray(s.history.map { m ->
+                org.json.JSONObject().put("cell", m.cell).put("digit", m.digit).put("notes", ints(m.notes))
+            }))
+        }.toString()
+
+        /** The saved game, or null when it cannot be read (an older format): the player starts a new one. */
+        fun decodeGame(text: String): GameState? = runCatching {
+            val o = org.json.JSONObject(text)
+            val history = o.getJSONArray("history")
+            GameState(
+                seed = o.getInt("seed"), difficulty = Difficulty.valueOf(o.getString("difficulty")), daily = o.getBoolean("daily"),
+                puzzle = ints(o.getJSONArray("puzzle")), solution = ints(o.getJSONArray("solution")),
+                grid = ints(o.getJSONArray("grid")), notes = ints(o.getJSONArray("notes")),
+                selected = o.getInt("selected"), notesMode = o.getBoolean("notesMode"),
+                history = List(history.length()) { k ->
+                    val m = history.getJSONObject(k)
+                    GameState.Move(m.getInt("cell"), m.getInt("digit"), ints(m.getJSONArray("notes")))
+                },
+                mistakes = o.getInt("mistakes"), hints = o.getInt("hints"), elapsed = o.getInt("elapsed"),
+                // A restored game waits on the board, paused, for the player to come back to it.
+                paused = true,
+            )
+        }.getOrNull()
     }
 }

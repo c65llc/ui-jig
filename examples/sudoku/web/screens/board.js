@@ -2,8 +2,11 @@
 import { h, bar, iconButton, icon } from '../js/dom.js';
 import { DIFFICULTIES, PEERS } from '../js/sudoku.js';
 
-export function render({ go, game }) {
+export function render({ go, game, params }) {
   if (!game.current()) game.resume() ?? game.newGame({ difficulty: 'medium' });
+  // The pause sheet is what pauses the game. Leaving it any other way (the
+  // browser's Back button, say) resumes, so the board is never stuck blurred.
+  if (game.current().paused && params.get('sheet') !== 'pause') game.setPaused(false);
   const g = () => game.current();
 
   const timer = h('span.timer', { 'data-region': 'timer', role: 'timer', 'aria-live': 'off' });
