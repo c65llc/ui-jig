@@ -1,0 +1,22 @@
+- {id: ink-on-surface, kind: contrast, fg: ink, bg: surface, min: 4.5, forEach: [appearance]}
+- {id: muted-on-surface, kind: contrast, fg: ink-muted, bg: surface-raised, min: 4.5, forEach: [appearance]}
+- {id: given-digit, kind: contrast, fg: cell-given-ink, bg: cell-bg, min: 7, forEach: [appearance]}
+- {id: entry-digit, kind: contrast, fg: cell-entry-ink, bg: cell-bg, min: 4.5, forEach: [appearance]}
+- {id: entry-digit-in-peer, kind: contrast, fg: cell-entry-ink, bg: [cell-bg, cell-peer-veil], min: 4.5, forEach: [appearance]}
+- {id: given-digit-in-peer, kind: contrast, fg: cell-given-ink, bg: [cell-bg, cell-peer-veil], min: 7, forEach: [appearance]}
+- {id: entry-digit-selected, kind: contrast, fg: cell-entry-ink, bg: cell-selected-bg, min: 4.5, forEach: [appearance]}
+- {id: given-digit-selected, kind: contrast, fg: cell-given-ink, bg: cell-selected-bg, min: 7, forEach: [appearance]}
+- {id: pencil-mark, kind: contrast, fg: cell-note-ink, bg: [cell-bg, cell-peer-veil], min: 4.5, forEach: [appearance]}
+- {id: conflict-digit, kind: contrast, fg: cell-conflict-ink, bg: cell-conflict-bg, min: 4.5, forEach: [appearance]}
+- {id: hint-cell, kind: contrast, fg: cell-entry-ink, bg: cell-hint-bg, min: 4.5, forEach: [appearance]}
+- {id: solved-cell, kind: contrast, fg: cell-given-ink, bg: cell-solved-bg, min: 7, forEach: [appearance]}
+- {id: key-digit, kind: contrast, fg: key-ink, bg: key-bg, min: 4.5, forEach: [appearance]}
+- {id: key-count, kind: contrast, fg: key-count-ink, bg: key-bg, min: 4.5, forEach: [appearance]}
+- {id: button-label, kind: contrast, fg: button-ink, bg: button-bg, min: 4.5, forEach: [appearance]}
+- {id: tool-on-label, kind: contrast, fg: tool-on-ink, bg: tool-on-bg, min: 4.5, forEach: [appearance]}
+- {id: chip-on-label, kind: contrast, fg: chip-on-ink, bg: chip-on-bg, min: 4.5, forEach: [appearance]}
+- {id: board-lines, kind: contrast, fg: board-frame, bg: cell-bg, min: 3, forEach: [appearance]}
+- {id: accent-hue-stable, kind: same-hue-across-appearances, tokens: [accent, accent-strong]}
+- {id: red-means-wrong, kind: hue-reserved, hue: 27, tolerance: 14, only: [danger, danger-*, coral-*, cell-conflict-*]}
+- {id: paper-is-neutral, kind: max-chroma, match: "paper-*", max: 0.03}
+- {id: touch-floor, kind: min-dimension, match: "*-target", min: 44, densities: all}

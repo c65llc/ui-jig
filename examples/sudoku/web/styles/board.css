@@ -1,0 +1,50 @@
+/* The board and its 81 cells: the cell and board components. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: var(--board-frame-width);
+  width: min(100%, var(--board-max));
+  aspect-ratio: 1;
+  padding: var(--board-frame-width);
+  border-radius: var(--board-radius);
+  background: var(--board-frame);
+  box-shadow: var(--elevation);
+  overflow: hidden;
+  user-select: none;
+  transition: filter var(--motion-settle) var(--ease-standard);
+}
+.box { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); min-height: 0; gap: var(--board-line-width); background: var(--board-line); }
+.cell {
+  position: relative;
+  display: grid; place-items: center;
+  min-width: 0; min-height: 0; overflow: hidden; padding: 0; border: 0;
+  background: var(--cell-bg);
+  color: var(--cell-entry-ink);
+  font-family: var(--font-digit);
+  font-size: var(--cell-digit-size);
+  font-weight: var(--weight-entry);
+  font-variant-numeric: tabular-nums;
+  transition: background var(--motion-quick) var(--ease-standard);
+}
+.cell:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; z-index: 1; }
+.cell--peer { background-image: linear-gradient(var(--cell-peer-veil), var(--cell-peer-veil)); }
+.cell--match { background: var(--cell-match-bg); }
+.cell--selected { background: var(--cell-selected-bg); background-image: none; }
+.cell--hint { background: var(--cell-hint-bg); background-image: none; }
+.cell--given { color: var(--cell-given-ink); font-weight: var(--weight-given); }
+.cell--conflict { background: var(--cell-conflict-bg); color: var(--cell-conflict-ink); }
+.cell--conflict.cell--selected { box-shadow: inset 0 0 0 2px var(--cell-conflict-ink); }
+.cell--flash { animation: solved var(--motion-settle) var(--ease-standard); }
+.cell--pop .cell__digit { animation: land var(--motion-settle) var(--ease-pop); }
+.notes {
+  position: absolute; inset: 2px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  color: var(--cell-note-ink);
+  font-size: var(--cell-note-size);
+  font-weight: var(--weight-entry);
+  line-height: 1;
+}
+.notes span { display: grid; place-items: center; }
+@keyframes land { from { transform: scale(0.6); opacity: 0.2; } }
+@keyframes solved { 40% { background: var(--cell-solved-bg); } }

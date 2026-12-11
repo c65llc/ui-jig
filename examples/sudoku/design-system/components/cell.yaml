@@ -1,0 +1,26 @@
+id: cell
+noun: Cell
+description: "One of the 81 squares: a given, an entry, pencil marks or nothing, in one of its highlight states."
+ruling: "@ruling:given-and-entered"
+tokens: [cell-bg, cell-given-ink, cell-entry-ink, cell-note-ink, cell-selected-bg, cell-peer-veil, cell-match-bg, cell-conflict-ink, cell-conflict-bg, cell-hint-bg, cell-solved-bg, cell-digit-size, cell-note-size]
+owners: [web/styles/board.css, src/ios/Ninefold/Components/CellView.swift, src/android/app/src/main/kotlin/components/Cell.kt]
+implementations:
+  web: web/styles/board.css
+  apple: src/ios/Ninefold/Components/CellView.swift
+  android: src/android/app/src/main/kotlin/components/Cell.kt
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"
+variants:
+  - {id: given, description: "A digit the puzzle gave; bold and fixed.", tokens: [cell-given-ink]}
+  - {id: entry, description: "A digit the player entered.", tokens: [cell-entry-ink]}
+  - {id: notes, description: "Pencil marks in a 3×3 layout.", tokens: [cell-note-ink, cell-note-size]}
+  - {id: conflict, description: "A digit that repeats in its row, column or box.", tokens: [cell-conflict-ink, cell-conflict-bg]}
+contract:
+  properties:
+    digit: {type: integer, default: 0, minimum: 0}
+    given: {type: boolean, default: false}
+    highlight: {type: enum, default: none, values: [none, selected, peer, match, conflict, hint, solved]}
+  states:
+    selected: {highlight: selected}
+    conflict: {highlight: conflict}
+  events:
+    select: []

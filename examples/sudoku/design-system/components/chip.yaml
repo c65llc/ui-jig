@@ -1,0 +1,11 @@
+id: chip
+noun: Chip
+description: "One of a few mutually exclusive choices: a difficulty, an appearance, a board size."
+ruling: "@ruling:difficulty-picker"
+tokens: [chip-bg, chip-ink, chip-on-bg, chip-on-ink, chip-target, difficulty-picker-easy-surface, difficulty-picker-easy-text, difficulty-picker-medium-surface, difficulty-picker-medium-text, difficulty-picker-hard-surface, difficulty-picker-hard-text, difficulty-picker-expert-surface, difficulty-picker-expert-text]
+owners: [web/styles/chip.css, src/ios/Ninefold/Components/ChipPicker.swift, src/android/app/src/main/kotlin/components/ChipPicker.kt]
+implementations:
+  web: web/styles/chip.css
+  apple: src/ios/Ninefold/Components/ChipPicker.swift
+  android: src/android/app/src/main/kotlin/components/ChipPicker.kt
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"

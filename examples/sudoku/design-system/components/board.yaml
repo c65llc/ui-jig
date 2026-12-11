@@ -1,0 +1,11 @@
+id: board
+noun: Board
+description: "The 9×9 grid: nine boxes on the frame colour, with hairlines between cells."
+ruling: "@ruling:board-frame"
+tokens: [board-frame, board-line, board-frame-width, board-line-width, board-radius, board-max]
+owners: [web/styles/board.css, src/ios/Ninefold/Components/BoardGrid.swift, src/android/app/src/main/kotlin/components/BoardGrid.kt]
+implementations:
+  web: web/styles/board.css
+  apple: src/ios/Ninefold/Components/BoardGrid.swift
+  android: src/android/app/src/main/kotlin/components/BoardGrid.kt
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"
