@@ -14,7 +14,7 @@ export function render({ state }) {
   const picks = state.bundle.map(byId).filter(Boolean);
   const { full, cost } = bundleCost(state.bundle);
   const saving = picks.length === BUNDLE_SIZE ? full - cost : 0;
-  const pool = models.filter((m) => m.cat === "minis" || m.cat === "terrain" || m.cat === "props").filter((m) => !m.collection);
+  const pool = models.filter((m) => m.cat === "minis" || m.cat === "terrain" || m.cat === "props").filter((m) => !m.collection && !state.owned.includes(m.id));
   return `${header(state)}
 <main class="page bundle">
   <aside class="bundle__summary" aria-label="Your warband">

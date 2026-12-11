@@ -21,7 +21,7 @@ gantry lint --strict
 gantry sweep
 ```
 
-`starboard capture` screenshots every shipped screen at each form factor it is drawn at, through `checks/capture.mjs`, which needs Playwright (`npm i -g playwright`). Add `--pass 001` to record the frames as Gantry evidence.
+`starboard capture` screenshots every shipped screen at each form factor it is drawn at, through `checks/capture.mjs`, which needs Playwright: `npm i playwright` in this folder, or `npm i -g playwright`. Add `--pass 001` to record the frames as Gantry evidence.
 
 Open this folder in the [Airframe](https://airframe.uijig.com/app/), [Starboard](https://starboard.uijig.com/app/) and [Gantry](https://gantry.uijig.com/app/) web apps to see what the walkthrough's screenshots show.
 

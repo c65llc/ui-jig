@@ -125,9 +125,14 @@ const actions = {
   pick: (el) => {
     const id = el.dataset.id;
     if (state.bundle.includes(id)) state.bundle = state.bundle.filter((x) => x !== id);
-    else if (state.bundle.length < bundle.BUNDLE_SIZE) state.bundle.push(id);
+    else if (state.bundle.length < bundle.BUNDLE_SIZE && !state.owned.includes(id)) state.bundle.push(id);
   },
-  "add-bundle": () => { state.bag.push({ bundle: state.bundle }); state.bundle = []; return () => go("#/bundle?sheet=bag"); },
+  "add-bundle": () => {
+    // Models bought since they were picked drop out; a short bundle waits for more picks.
+    state.bundle = state.bundle.filter((id) => !state.owned.includes(id));
+    if (state.bundle.length < bundle.BUNDLE_SIZE) return;
+    state.bag.push({ bundle: state.bundle }); state.bundle = []; return () => go("#/bundle?sheet=bag");
+  },
   follow: (el) => {
     if (!state.signedIn) return () => go(`${location.hash.split("?")[0]}?dialog=signin&follow=${encodeURIComponent(el.dataset.id)}`);
     const id = el.dataset.id;

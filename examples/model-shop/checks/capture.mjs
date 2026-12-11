@@ -1,16 +1,28 @@
 // capture.command for the shop: screenshots each shot in the plan that
 // `starboard capture` writes, from the static app in web/, so the frames can
 // be recorded as Gantry evidence (`starboard capture --pass 001`).
-// Needs Playwright: `npm i -g playwright` or run from a folder that has it.
+// Needs Playwright, installed beside the example (`npm i playwright` here)
+// or globally (`npm i -g playwright`).
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const web = join(root, 'web');
-const { chromium } = createRequire(join(root, 'package.json'))('playwright');
+// Playwright from the example's own node_modules, else from npm's global
+// folder, which require does not search by itself.
+const playwright = () => {
+  try {
+    return createRequire(join(root, 'package.json'))('playwright');
+  } catch {
+    const global = execSync('npm root -g', { encoding: 'utf8' }).trim();
+    return createRequire(join(global, 'noop.js'))('playwright');
+  }
+};
+const { chromium } = playwright();
 
 const planFile = process.env.STARBOARD_CAPTURE_PLAN;
 if (!planFile) throw new Error('run me through starboard capture: STARBOARD_CAPTURE_PLAN is not set');
