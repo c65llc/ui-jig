@@ -1,0 +1,79 @@
+# Screenshots for "Build one calendar for four platforms".
+# Replay: node scripts/tours/capture.mjs --tour almanac-calendar
+project: examples/calendar
+viewport: {width: 1600, height: 1000}
+now: 2027-03-10T10:24:00-06:00
+shots:
+  - id: macos-month
+    app: example
+    route: "#/macos/month/2027-03-10"
+    viewport: {width: 1320, height: 900}
+    clip: ".device"
+    alt: The macOS calendar's month view, with the sidebar of calendars and a unified toolbar.
+  - id: ios-month
+    app: example
+    route: "#/ios/month/2027-03-10"
+    viewport: {width: 900, height: 960}
+    clip: ".device"
+    alt: The iPhone calendar's month view, with dots per day and the selected day's agenda.
+  - id: android-week-dark
+    app: example
+    scheme: dark
+    route: "#/android/week/2027-03-10"
+    viewport: {width: 900, height: 960}
+    clip: ".device"
+    alt: The Android calendar's week view in dark mode, with the now line on Wednesday.
+  - id: windows-day-high-contrast
+    app: example
+    route: "?contrast=high#/windows/day/2027-03-10?event=lunch-sam"
+    viewport: {width: 1320, height: 900}
+    clip: ".device"
+    alt: The Windows calendar's day view in high contrast, with an event open in the inspector.
+  - id: macos-year
+    app: example
+    route: "#/macos/year/2027-03-10"
+    viewport: {width: 1320, height: 900}
+    clip: ".device"
+    alt: The macOS year view, twelve small months shaded by how busy each day is.
+  - id: editor-per-platform
+    app: example
+    route: "#/macos/month/2027-03-10?event=design-review&sheet=edit"
+    viewport: {width: 1320, height: 900}
+    clip: ".device"
+    alt: The event editor as a macOS sheet dropping from the toolbar.
+  - id: ios-editor
+    app: example
+    route: "#/ios/month/2027-03-10?event=design-review&sheet=edit"
+    viewport: {width: 900, height: 960}
+    clip: ".device"
+    alt: The same editor as an iOS card sheet with Cancel and Done.
+  - id: ios-delete-repeating
+    app: example
+    route: "#/ios/day/2027-03-10?event=standup-10&sheet=delete"
+    viewport: {width: 900, height: 960}
+    clip: ".device"
+    alt: Deleting a repeating event on iOS, an action sheet asking whether to delete this one or all future ones.
+  - id: airframe-contrast
+    app: airframe
+    route: "#/contrast"
+    alt: Airframe's contrast matrix for the calendar, every pair checked in light and dark, standard and high contrast.
+  - id: airframe-tokens
+    app: airframe
+    route: "#/tokens"
+    alt: Airframe's token list, the base's tokens marked as coming from almanac.
+  - id: starboard-month
+    app: starboard
+    route: "#/screens/calendar.month"
+    alt: Starboard's screen editor showing the month screen's layout.
+  - id: starboard-map
+    app: starboard
+    route: "#/map"
+    alt: Starboard's map of the calendar's twelve screens and how they link.
+  - id: gantry-ledger
+    app: gantry
+    route: "#/ledger"
+    alt: Gantry's ledger, each ruling's answer on macOS, iOS, Android and Windows, base rulings marked.
+  - id: gantry-ruling
+    app: gantry
+    route: "#/ruling/event-editor"
+    alt: Gantry's page for the event-editor ruling, one cell and one UI test per platform.
