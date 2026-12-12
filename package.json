@@ -9,10 +9,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "check": "sagegrouse check",
-    "build": "sagegrouse check && astro build && sh scripts/package-example.sh",
+    "check": "pnpm test && sagegrouse check",
+    "build": "pnpm check && astro build && sh scripts/package-example.sh",
     "preview": "astro preview",
-    "test": "node --test scripts/feeds.test.mjs"
+    "test": "node --test"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.19",

@@ -1,20 +1,12 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import Site from '../layouts/Site.astro';
+import Workflow from '../components/Workflow.astro';
 
 const entry = await getEntry('home', 'intro');
 if (!entry) throw new Error('Missing UI Jig home content');
 const { Content } = await render(entry);
 const projects = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order);
-const references = [
-  { id: 'starboard', color: 'star', syntax: '@screen:', explanation: 'Gantry cites screens and regions.' },
-  { id: 'airframe', color: 'air', syntax: '@token: · @component:', explanation: 'Gantry cites tokens and components.' },
-  { id: 'gantry', color: 'gan', syntax: '@ruling:', explanation: 'Airframe components point back to the decision.' },
-].map((reference) => {
-  const project = projects.find(({ id }) => id === reference.id);
-  if (!project) throw new Error(`Missing tool content for ${reference.id}`);
-  return { ...reference, title: project.data.title, website: project.data.website };
-});
 const fidelity = [
   { id: 'starboard', title: 'Capture the screens', text: 'Starboard records each screen’s design comp and fidelity, and screenshots every shipped screen at each form factor.' },
   { id: 'gantry', title: 'Compare with the comps', text: 'Gantry scores each capture against its comp as a gate, fails a screen shipped unseen, and shows the evidence in the pull request.' },
@@ -66,38 +58,30 @@ const structuredData = {
 ---
 <Site title="UI Jig — Tools for cross-platform UI" {description} {structuredData}>
   <section class="hero wrap" aria-labelledby="intro">
-    <div>
-      <p class="eyebrow"><span class="square"></span> Tools for cross-platform UI</p>
-      <h1 id="intro">{title}</h1>
-      <p class="lede">{lead}</p>
-      <a class="button" href="/walkthroughs/end-to-end/">See the workflow</a>
+    <div class="hero-heading">
+      <div>
+        <p class="eyebrow"><span class="square"></span> Tools for cross-platform UI</p>
+        <h1 id="intro">{title.split(/(?<=\.) /).map(line => <span>{line}</span>)}</h1>
+      </div>
+      <div class="hero-summary">
+        <p class="lede">{lead}</p>
+        <a class="button" href="/walkthroughs/end-to-end/">Explore the workflow <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-    <section class="reference-map" aria-labelledby="reference-map-title">
-      <h2 id="reference-map-title">How the tools connect</h2>
-      <ul>
-        {references.map(({ id, color, title, website, syntax, explanation }) => (
-          <li>
-            <a class:list={['map-tool', color]} href={website}>
-              <img src={`/assets/${id}-mark.svg`} width="28" height="28" alt="">{title}
-            </a>
-            <span class="map-ref"><code>{syntax}</code><br>{explanation}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Workflow {projects} />
   </section>
   <section id="tools" class="tools-section" aria-labelledby="tools-title">
     <div class="wrap">
       <div class="section-heading"><h2 id="tools-title">The UI Jig toolkit</h2><p>Each tool owns one part of the design and checks the files it reads. <a href="/compare/">How it compares</a> with Style Dictionary, Tokens Studio, Figma Dev Mode and screenshot diffing.</p></div>
       <div class="tools-grid">
         {projects.map(({ id, data }) => (
-          <a class={`tool ${id}`} href={data.website} aria-labelledby={`tool-${id}-link`}>
+          <a class={`tool ${id}`} href={data.website}>
             <div class="tool-heading">
               <img src={`/assets/${id}-mark.svg`} width="50" height="50" alt="">
               <div><p class="category">{data.category}</p><h3>{data.title}</h3></div>
             </div>
             <p>{data.description}</p>
-            <span class="project-link" id={`tool-${id}-link`}>Visit {data.title}</span>
+            <span class="project-link">Visit {data.title}</span>
           </a>
         ))}
       </div>
