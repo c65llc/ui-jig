@@ -1,0 +1,190 @@
+/* Sheets, dialogs and the desktop settings window, each presented the way
+   its platform presents a short task (rulings: destructive-confirm,
+   system-settings). */
+
+.scrim { position: absolute; inset: 0; z-index: 10; background: var(--scrim); }
+.scrim--clear { background: transparent; }
+
+.sheet {
+  position: absolute;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+/* macOS: a sheet dropping from the toolbar. */
+.sheet--macos {
+  top: 52px;
+  left: 50%;
+  width: 460px;
+  max-height: calc(100% - 72px);
+  margin-left: -230px;
+  border: 1px solid var(--border-strong);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: 0 16px 40px var(--scrim);
+}
+
+/* Windows: a ContentDialog, centred. */
+.sheet--windows {
+  top: 50%;
+  left: 50%;
+  width: 560px;
+  max-height: 86%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 60px var(--scrim);
+}
+
+/* iOS: a card sheet from the bottom. */
+.sheet--ios {
+  inset: 56px 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--surface-sunken);
+}
+
+/* Android: a full-screen dialog. */
+.sheet--android { inset: 0; }
+
+.edit { display: flex; flex-direction: column; min-height: 100%; }
+
+.sheet__bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--gap-sm);
+}
+
+.sheet__bar--plain { padding: var(--gap-md) var(--gap-lg) 0; }
+.sheet__title { margin: 0; text-align: center; font-size: var(--text-md); font-weight: var(--weight-strong); }
+.sheet__bar--android .sheet__title { text-align: left; margin-left: var(--gap-sm); font-size: var(--text-lg); font-weight: var(--weight-regular); }
+.sheet__bar--plain .sheet__title, .sheet__title--mac { text-align: left; font-family: var(--font-display); font-size: var(--text-lg); }
+.sheet__title--mac { padding: var(--gap-md) var(--gap-lg) 0; }
+
+.edit__fields { display: grid; gap: var(--gap-sm); padding: var(--gap-md) var(--gap-lg); }
+.sheet--windows .edit__fields { grid-template-columns: 1fr 1fr; column-gap: var(--gap-lg); }
+.sheet--windows .field--title, .sheet--windows .field--notes { grid-column: 1 / -1; }
+.sheet--ios .edit__fields { gap: 1px; margin: var(--gap-md); padding: 0; border-radius: var(--radius-md); overflow: hidden; background: var(--border); }
+.sheet--ios .field, .sheet--ios .date-time-field { padding: var(--gap-sm) var(--gap-md); background: var(--surface-raised); }
+
+.sheet__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap-sm);
+  margin-top: auto;
+  padding: var(--gap-md) var(--gap-lg);
+  border-top: 1px solid var(--border);
+  background: var(--surface-sunken);
+}
+
+.field { display: grid; gap: var(--gap-xs); }
+.field__label { color: var(--ink-muted); font-size: var(--text-xs); }
+
+.field input:not([type="checkbox"]), .field select, .field textarea, .date-time-field input {
+  min-height: var(--button-target);
+  padding: 0 var(--gap-sm);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.field textarea { padding: var(--gap-xs) var(--gap-sm); resize: vertical; }
+.field--check { grid-template-columns: auto 1fr; align-items: center; }
+.field--check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.field--check .field__label { color: var(--ink); font-size: var(--text-sm); }
+
+.date-time-field {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.date-time-field input { border-radius: var(--date-time-field-when-radius); background: var(--date-time-field-when-surface); border-color: transparent; }
+
+/* Alerts and dialogs. */
+.dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 11;
+  display: grid;
+  gap: var(--gap-sm);
+  width: 320px;
+  padding: var(--gap-lg);
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: 0 24px 60px var(--scrim);
+}
+
+.dialog--form { width: 360px; }
+.dialog__title { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-strong); }
+.dialog__body { margin: 0; color: var(--ink-muted); }
+.dialog__choices { display: grid; gap: var(--gap-sm); padding-top: var(--gap-sm); }
+.dialog__choices--row { display: flex; justify-content: flex-end; }
+.dialog--macos { text-align: center; width: 280px; }
+.dialog--macos.dialog--form { text-align: left; width: 360px; }
+.dialog--windows { border-radius: var(--radius-md); width: 400px; }
+.dialog--windows .dialog__choices:not(.dialog__choices--row) { grid-template-columns: 1fr 1fr; }
+.dialog--windows .dialog__choices [data-region="this-only"] { grid-column: 1 / -1; }
+
+/* iOS: destructive choices as an action sheet at the bottom. */
+.dialog--ios[data-screen="event.delete"] {
+  top: auto;
+  bottom: 24px;
+  width: calc(100% - 16px);
+  transform: translateX(-50%);
+  text-align: center;
+  background: var(--surface-raised);
+}
+
+.dialog--android { border-radius: var(--radius-lg); width: 300px; }
+.dialog--android .dialog__choices { justify-items: end; }
+.dialog--android .dialog__choices .button { background: transparent; border: 0; color: var(--accent); }
+.dialog--android .dialog__choices .button--danger { color: var(--danger); }
+
+/* The desktop settings window (rulings: system-settings). */
+.prefs {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  z-index: 11;
+  display: grid;
+  gap: var(--gap-md);
+  width: 520px;
+  margin-left: -260px;
+  padding-bottom: var(--gap-lg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: 0 24px 60px var(--scrim);
+}
+
+.prefs--windows { border-radius: var(--radius-md); }
+.prefs__titlebar { display: flex; align-items: center; justify-content: space-between; min-height: 36px; padding: 0 0 0 var(--gap-md); }
+.prefs--macos .prefs__titlebar { justify-content: flex-start; }
+.prefs--macos .prefs__title { flex: 1; text-align: center; margin-right: 60px; font-weight: var(--weight-strong); font-size: var(--text-sm); }
+.prefs__panes { display: flex; justify-content: center; gap: var(--gap-xs); padding: 0 var(--gap-md); border-bottom: 1px solid var(--border); }
+
+.prefs__panes button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 72px;
+  padding: var(--gap-xs) var(--gap-sm);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.prefs__panes button[aria-current="true"] { background: var(--accent-veil); color: var(--accent); }
+.prefs--windows .prefs__panes { justify-content: flex-start; }
+.prefs .settings__body { padding: 0 var(--gap-lg); }

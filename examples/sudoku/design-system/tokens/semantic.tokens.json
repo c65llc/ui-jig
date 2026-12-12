@@ -1,0 +1,535 @@
+{
+  "surface": {
+    "$type": "color",
+    "$value": "{paper.50}",
+    "$description": "The page behind everything.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{paper.950}"
+        }
+      }
+    }
+  },
+  "surface-raised": {
+    "$type": "color",
+    "$value": "{paper.100}",
+    "$description": "Cards, sheets and the keypad tray.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{paper.900}"
+        }
+      }
+    }
+  },
+  "ink": {
+    "$type": "color",
+    "$value": "{paper.900}",
+    "$description": "Body text and headings.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{paper.50}"
+        }
+      }
+    }
+  },
+  "ink-muted": {
+    "$type": "color",
+    "$value": "{paper.700}",
+    "$description": "Secondary text: captions, counts, the timer.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{paper.300}"
+        }
+      }
+    }
+  },
+  "border": {
+    "$type": "color",
+    "$value": "{paper.200}",
+    "$description": "Hairlines between cells and around cards.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{paper.800}"
+        }
+      }
+    }
+  },
+  "border-strong": {
+    "$type": "color",
+    "$value": "{paper.800}",
+    "$description": "The lines between the nine boxes and around the board.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{paper.200}"
+        }
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": "{indigo.500}",
+    "$description": "Your own moves: entered digits, the selected cell, primary actions.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{indigo.300}"
+        }
+      }
+    }
+  },
+  "accent-strong": {
+    "$type": "color",
+    "$value": "{indigo.600}",
+    "$description": "Digits you entered and keypad digits: the accent, dark enough to read on every highlight.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{indigo.200}"
+        }
+      }
+    }
+  },
+  "accent-ink": {
+    "$type": "color",
+    "$value": "{indigo.50}",
+    "$description": "Text on the accent.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{indigo.950}"
+        }
+      }
+    }
+  },
+  "accent-soft": {
+    "$type": "color",
+    "$value": "{indigo.100}",
+    "$description": "The selected cell's fill.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{indigo.800}"
+        }
+      }
+    }
+  },
+  "accent-veil": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "from": "{indigo.500}",
+      "components": [
+        "l",
+        "c",
+        "h"
+      ],
+      "alpha": 0.1
+    },
+    "$description": "The row, column and box of the selected cell, laid over the cell.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": {
+            "colorSpace": "oklch",
+            "from": "{indigo.300}",
+            "components": [
+              "l",
+              "c",
+              "h"
+            ],
+            "alpha": 0.12
+          }
+        }
+      }
+    }
+  },
+  "danger": {
+    "$type": "color",
+    "$value": "{coral.600}",
+    "$description": "A digit that breaks the rules, and only that.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{coral.300}"
+        }
+      }
+    }
+  },
+  "danger-soft": {
+    "$type": "color",
+    "$value": "{coral.50}",
+    "$description": "Behind a conflicting cell.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{coral.900}"
+        }
+      }
+    }
+  },
+  "success": {
+    "$type": "color",
+    "$value": "{mint.700}",
+    "$description": "A solved row, box or puzzle.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{mint.300}"
+        }
+      }
+    }
+  },
+  "success-soft": {
+    "$type": "color",
+    "$value": "{mint.100}",
+    "$description": "The glow of a solved row, column or box.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{mint.900}"
+        }
+      }
+    }
+  },
+  "hint": {
+    "$type": "color",
+    "$value": "{amber.700}",
+    "$description": "A hint's cell and message.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{amber.300}"
+        }
+      }
+    }
+  },
+  "hint-soft": {
+    "$type": "color",
+    "$value": "{amber.100}",
+    "$description": "Behind the cell a hint points at.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{amber.900}"
+        }
+      }
+    }
+  },
+  "focus": {
+    "$type": "color",
+    "$value": "{indigo.600}",
+    "$description": "The keyboard focus ring.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "modes": {
+          "appearance:dark": "{indigo.200}"
+        }
+      }
+    }
+  },
+  "scrim": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "from": "{paper.950}",
+      "components": [
+        "l",
+        "c",
+        "h"
+      ],
+      "alpha": 0.4
+    },
+    "$description": "Dims the game behind a sheet or dialog.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "font-digit": {
+    "$type": "fontFamily",
+    "$value": "{font.rounded}",
+    "$description": "Digits on the board and keypad.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "font-ui": {
+    "$type": "fontFamily",
+    "$value": "{font.text}",
+    "$description": "Everything that is not a digit.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "weight-given": {
+    "$type": "fontWeight",
+    "$value": "{font.bold}",
+    "$description": "A given digit: printed, fixed.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "weight-entry": {
+    "$type": "fontWeight",
+    "$value": "{font.regular}",
+    "$description": "A digit you entered: yours to change.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "weight-strong": {
+    "$type": "fontWeight",
+    "$value": "{font.semibold}",
+    "$description": "Headings and buttons.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-note": {
+    "$type": "dimension",
+    "$value": "{size.12}",
+    "$description": "Pencil-mark digits.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-sm": {
+    "$type": "dimension",
+    "$value": "{size.14}",
+    "$description": "Captions and labels.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-md": {
+    "$type": "dimension",
+    "$value": "{size.16}",
+    "$description": "Body text.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-lg": {
+    "$type": "dimension",
+    "$value": "{size.20}",
+    "$description": "Section headings.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-xl": {
+    "$type": "dimension",
+    "$value": "{size.28}",
+    "$description": "Screen titles.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-hero": {
+    "$type": "dimension",
+    "$value": "{size.34}",
+    "$description": "The time on the solved dialog.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "digit-sm": {
+    "$type": "dimension",
+    "$value": "{size.20}",
+    "$description": "A board digit, compact.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "digit-md": {
+    "$type": "dimension",
+    "$value": "{size.24}",
+    "$description": "A board digit.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "digit-lg": {
+    "$type": "dimension",
+    "$value": "{size.28}",
+    "$description": "A board digit, relaxed.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap-xs": {
+    "$type": "dimension",
+    "$value": "{space.2}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap-sm": {
+    "$type": "dimension",
+    "$value": "{space.3}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap-md": {
+    "$type": "dimension",
+    "$value": "{space.5}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap-lg": {
+    "$type": "dimension",
+    "$value": "{space.6}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-sm": {
+    "$type": "dimension",
+    "$value": "{round.sm}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-md": {
+    "$type": "dimension",
+    "$value": "{round.md}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-lg": {
+    "$type": "dimension",
+    "$value": "{round.lg}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-pill": {
+    "$type": "dimension",
+    "$value": "{round.pill}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "motion-quick": {
+    "$type": "duration",
+    "$value": "{tempo.quick}",
+    "$description": "Selection and highlight changes.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "motion-settle": {
+    "$type": "duration",
+    "$value": "{tempo.settle}",
+    "$description": "A digit landing, a box completing.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "ease-pop": {
+    "$type": "cubicBezier",
+    "$value": "{tempo.spring}",
+    "$description": "A digit landing: overshoots a little.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "ease-standard": {
+    "$type": "cubicBezier",
+    "$value": "{tempo.ease}",
+    "$description": "Everything else.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "$value": "{lift}",
+    "$description": "The board and floating sheets.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  }
+}

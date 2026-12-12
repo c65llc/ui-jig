@@ -1,0 +1,58 @@
+# Screenshots for "Share one design base between two apps".
+# Replay: node scripts/tours/capture.mjs --tour almanac-tasks
+project: examples/todo
+viewport: {width: 1600, height: 1000}
+now: 2027-03-10T10:24:00-06:00
+shots:
+  - id: macos-my-day
+    app: example
+    route: "#/macos/list/my-day?task=launch-post"
+    viewport: {width: 1320, height: 900}
+    clip: ".device"
+    alt: Almanac Tasks on macOS, My Day open with a task's steps in the inspector.
+  - id: ios-lists
+    app: example
+    route: "#/ios/lists/my-day"
+    viewport: {width: 900, height: 960}
+    clip: ".device"
+    alt: The iPhone app's Lists screen, smart lists above the person's own lists.
+  - id: android-complete
+    app: example
+    scheme: dark
+    route: "#/android/list/launch"
+    viewport: {width: 900, height: 960}
+    clip: ".device"
+    steps:
+      - click: "[data-task-row='launch-post'] [data-region='check']"
+      - wait: ".toast"
+    alt: Completing a task on Android in dark mode, the snackbar offering Undo.
+  - id: windows-new-list
+    app: example
+    route: "#/windows/list/garden?sheet=new-list"
+    viewport: {width: 1320, height: 900}
+    clip: ".device"
+    alt: The New list dialog on Windows, with the six Almanac colours.
+  - id: ios-task
+    app: example
+    route: "#/ios/list/garden?task=plan-garden"
+    viewport: {width: 900, height: 960}
+    clip: ".device"
+    alt: A task's details pushed on iPhone, its steps, My Day, due date and notes.
+  - id: calendar-and-tasks
+    app: example
+    route: "?contrast=high#/macos/list/garden?task=plan-garden"
+    viewport: {width: 1320, height: 900}
+    clip: ".device"
+    alt: Almanac Tasks on macOS in high contrast, every colour from the shared base's high-contrast theme.
+  - id: airframe-components
+    app: airframe
+    route: "#/components"
+    alt: Airframe's components for the tasks app, the base's shared components with the app's owner files.
+  - id: starboard-list
+    app: starboard
+    route: "#/screens/list.tasks"
+    alt: Starboard's screen editor showing the list screen.
+  - id: gantry-ledger
+    app: gantry
+    route: "#/ledger"
+    alt: Gantry's ledger for the tasks app, the base's rulings and the app's own.

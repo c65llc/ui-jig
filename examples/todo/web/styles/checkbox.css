@@ -1,0 +1,43 @@
+/* Almanac's checkbox (components/checkbox.yaml): round, filled with the
+   accent and struck through when done (rulings: complete-a-task). */
+
+.checkbox {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  padding: 0;
+  border: 2px solid var(--checkbox-ring);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  outline-offset: 4px;
+}
+
+/* The target is checkbox-target wide, wider than the drawn ring. */
+.checkbox::before {
+  content: "";
+  position: absolute;
+  inset: calc((22px - var(--checkbox-target)) / 2);
+}
+
+.checkbox:hover { border-color: var(--checkbox-fill); }
+
+.checkbox[aria-checked="true"] {
+  border-color: var(--checkbox-fill);
+  background: var(--checkbox-fill);
+}
+
+.checkbox[aria-checked="true"]::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin-top: -3px;
+  border: solid var(--checkbox-mark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox--sm { width: 18px; height: 18px; }
+.checkbox--sm[aria-checked="true"]::after { width: 5px; height: 9px; }

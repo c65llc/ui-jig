@@ -1,0 +1,245 @@
+{
+  "button": {
+    "bg": {
+      "$type": "color",
+      "$value": "{accent}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{accent-ink}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-sm}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "button"
+        }
+      }
+    }
+  },
+  "model-card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{surface-raised}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "model-card"
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "model-card"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-lg}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "model-card"
+        }
+      }
+    },
+    "title": {
+      "$type": "fontFamily",
+      "$value": "{font-display}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "model-card"
+        }
+      }
+    }
+  },
+  "price-tag": {
+    "ink": {
+      "$type": "color",
+      "$value": "{price}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "price-tag"
+        }
+      }
+    },
+    "sale": {
+      "$type": "color",
+      "$value": "{sale}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "price-tag"
+        }
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{font-display}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "price-tag"
+        }
+      }
+    }
+  },
+  "badge": {
+    "bg": {
+      "$type": "color",
+      "$value": "{accent-soft}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "badge"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{ink}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "badge"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-pill}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "badge"
+        }
+      }
+    }
+  },
+  "rating": {
+    "fill": {
+      "$type": "color",
+      "$value": "{rating}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "rating"
+        }
+      }
+    },
+    "empty": {
+      "$type": "color",
+      "$value": "{border}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "rating"
+        }
+      }
+    }
+  },
+  "filter-rail": {
+    "bg": {
+      "$type": "color",
+      "$value": "{surface-sunken}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "filter-rail"
+        }
+      }
+    },
+    "chip": {
+      "$type": "color",
+      "$value": "{accent-soft}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "filter-rail"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 264,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "filter-rail"
+        }
+      }
+    }
+  },
+  "viewer": {
+    "stage": {
+      "$type": "color",
+      "$value": "{surface-sunken}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "viewer"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-lg}",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "viewer"
+        }
+      }
+    },
+    "control-target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "component",
+          "component": "viewer"
+        }
+      }
+    }
+  }
+}

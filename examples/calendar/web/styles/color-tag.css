@@ -1,0 +1,29 @@
+/* Almanac's colour tag (components/color-tag.yaml): a calendar's dot. */
+
+.color-tag {
+  display: inline-block;
+  width: var(--color-tag-size);
+  height: var(--color-tag-size);
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--tag);
+  box-shadow: 0 0 0 2px var(--color-tag-ring);
+}
+
+.color-picker {
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: var(--button-target);
+  height: var(--button-target);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+}
+
+.swatch .color-tag { width: 18px; height: 18px; }
+.swatch[aria-checked="true"] { border-color: var(--ink); }

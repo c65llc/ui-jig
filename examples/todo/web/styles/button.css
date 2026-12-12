@@ -1,0 +1,41 @@
+/* Almanac's button (components/button.yaml): primary, secondary, quiet,
+   text-strong and danger, at least button-target high. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-xs);
+  min-height: var(--button-target);
+  min-width: var(--button-target);
+  padding: 0 var(--gap-sm);
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  transition: background var(--motion-fast) var(--motion-ease);
+}
+
+.button__label:empty { display: none; }
+
+.button--primary { background: var(--button-bg); color: var(--button-label); }
+.button--primary:hover { background: var(--button-bg-hover); }
+.button--secondary { background: var(--surface-raised); border-color: var(--border-strong); }
+.button--secondary:hover { background: var(--surface-sunken); }
+.button--quiet { color: var(--button-quiet-label); }
+.button--quiet:hover, .icon-button:hover { background: var(--accent-veil); }
+.button--text-strong { color: var(--button-quiet-label); font-weight: var(--weight-strong); }
+.button--danger { background: var(--danger); color: var(--danger-ink); }
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--button-target);
+  height: var(--button-target);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+}

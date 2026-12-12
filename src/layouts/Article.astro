@@ -7,8 +7,9 @@ interface Props {
   section: { href: string; label: string };
   headings: { depth: number; slug: string; text: string }[];
   next?: { href: string; title: string };
+  date?: Date;
 }
-const { title, description, section, headings, next } = Astro.props;
+const { title, description, section, headings, next, date } = Astro.props;
 ---
 <Site {title} {description}>
   <div class="wrap article-shell">
@@ -16,6 +17,7 @@ const { title, description, section, headings, next } = Astro.props;
       <p class="eyebrow"><span class="square"></span><a href={section.href}>{section.label}</a></p>
       <h1>{title}</h1>
       <p class="lede">{description}</p>
+      {date && <p class="article-date"><time datetime={date.toISOString()}>{new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(date)}</time></p>}
     </div>
     <div class="article-layout">
       <aside class="contents">

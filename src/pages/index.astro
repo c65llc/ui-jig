@@ -19,8 +19,44 @@ const apps = [
 ];
 const guides = (await getCollection('walkthroughs')).sort((a, b) => a.data.order - b.data.order);
 const { title, description, lead } = entry.data;
+
+// schema.org: UI Jig as one SoftwareApplication whose parts are the three
+// tools, each with its own site, repository and downloads, so search
+// engines can treat the family as one entity.
+const site = 'https://uijig.com/';
+const license = 'https://www.gnu.org/licenses/agpl-3.0.html';
+const publisher = { '@type': 'Organization', name: 'C65 LLC', url: 'https://github.com/c65llc' };
+const common = {
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'macOS, Windows, Linux',
+  license,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher,
+};
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': `${site}#software`,
+  name: 'UI Jig',
+  url: site,
+  description: lead,
+  ...common,
+  hasPart: projects.map(({ data }) => ({
+    '@type': 'SoftwareApplication',
+    '@id': `${data.website}/#software`,
+    name: data.title,
+    url: `${data.website}/`,
+    description: data.description,
+    applicationSubCategory: data.category,
+    ...common,
+    sameAs: [data.repository],
+    downloadUrl: `${data.repository}/releases/latest`,
+    isPartOf: { '@id': `${site}#software` },
+  })),
+};
 ---
-<Site title="UI Jig — Tools for cross-platform UI" {description}>
+<Site title="UI Jig — Tools for cross-platform UI" {description} {structuredData}>
   <section class="hero wrap" aria-labelledby="intro">
     <div class="hero-heading">
       <div>
@@ -36,7 +72,7 @@ const { title, description, lead } = entry.data;
   </section>
   <section id="tools" class="tools-section" aria-labelledby="tools-title">
     <div class="wrap">
-      <div class="section-heading"><h2 id="tools-title">The UI Jig toolkit</h2><p>Each tool owns one part of the design and checks the files it reads.</p></div>
+      <div class="section-heading"><h2 id="tools-title">The UI Jig toolkit</h2><p>Each tool owns one part of the design and checks the files it reads. <a href="/compare/">How it compares</a> with Style Dictionary, Tokens Studio, Figma Dev Mode and screenshot diffing.</p></div>
       <div class="tools-grid">
         {projects.map(({ id, data }) => (
           <a class={`tool ${id}`} href={data.website}>

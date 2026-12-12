@@ -1,0 +1,19 @@
+# Almanac's shared rulings: the decisions both Almanac apps follow, one
+# answer per platform. Each app's gantry.yaml extends this folder (path:
+# examples/almanac-design), pinned at a commit. base: true, because the
+# assertions name the apps' own UI tests: Gantry checks their shape here,
+# and each app's lint resolves them against its tests.
+version: 1
+base: true
+content: docs/design
+platforms:
+  macos:
+    label: macOS
+  ios:
+    label: iOS and iPadOS
+  android:
+    label: Android
+  windows:
+    label: Windows
+appearances: [light, dark]
+airframe: [.]

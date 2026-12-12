@@ -1,0 +1,10 @@
+/* Primary and quiet buttons. */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--button-target); min-width: var(--button-target);
+  padding: 0 var(--gap-lg); border: 0;
+  border-radius: var(--button-radius);
+  background: var(--button-bg); color: var(--button-ink);
+  font-weight: var(--weight-strong);
+}
+.button--quiet { background: transparent; color: var(--button-quiet-ink); }

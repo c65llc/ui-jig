@@ -1,0 +1,9 @@
+id: button
+noun: Button
+description: "The shop's push button: filled for the one primary action, outlined or quiet otherwise."
+ruling: "@ruling:primary-action"
+tokens: [button-bg, button-ink, button-radius, button-target]
+owners: [web/css/button.css]
+implementations:
+  web: web/css/button.css
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"

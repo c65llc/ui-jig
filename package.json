@@ -9,16 +9,21 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "check": "node --test && sagegrouse check",
+    "check": "pnpm test && sagegrouse check",
     "build": "pnpm check && astro build && sh scripts/package-example.sh",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test"
   },
   "dependencies": {
+    "@astrojs/rss": "4.0.19",
     "@sagegrouse/core": "0.1.0",
     "astro": "7.4.13"
   },
   "devDependencies": {
     "@sagegrouse/cli": "0.1.0",
-    "wrangler": "4.167.0"
+    "playwright": "1.63.0",
+    "sharp": "0.35.6",
+    "wrangler": "4.167.0",
+    "yaml": "2.9.1"
   }
 }

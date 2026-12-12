@@ -1,0 +1,33 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "widget": "date-time-field"
+    }
+  },
+  "date-time-field": {
+    "when": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius-md}",
+        "$description": "The radius of region when in widget date-time-field.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "date-time-field"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{surface-sunken}",
+        "$description": "The surface of region when in widget date-time-field.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "semantic",
+            "widget": "date-time-field"
+          }
+        }
+      }
+    }
+  }
+}

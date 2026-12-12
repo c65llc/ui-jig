@@ -1,0 +1,31 @@
+# Ninefold, a sudoku game: native on iOS and Android, and a web page.
+version: 1
+platforms:
+  ios:
+    formFactors: [phone]
+    roots: [src/ios/Ninefold/Screens]
+    screenFiles: ["*View.swift"]
+  android:
+    formFactors: [phone]
+    roots: [src/android/app/src/main/kotlin/screens]
+    screenFiles: ["*Screen.kt"]
+  web:
+    formFactors: [web-narrow, web-wide]
+    roots: [web/screens]
+    screenFiles: ["*.js"]
+areas: [home, play, settings, help]
+design:
+  path: .
+  tokens:
+    surface: surface
+    text: ink
+    border: border
+    accent: accent
+    spacing: gap-sm
+    radius: radius-md
+    font: font-ui
+    text-size: text-sm
+capture:
+  command: node scripts/capture.mjs
+  dir: .starboard/captures
+  appearance: light

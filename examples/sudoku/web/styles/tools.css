@@ -1,0 +1,10 @@
+/* Undo, erase, notes and hint. */
+.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-xs); }
+.tool {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-height: var(--tool-target); padding: var(--gap-xs);
+  border: 0; border-radius: var(--radius-md);
+  background: transparent; color: var(--tool-ink);
+}
+.tool__label { font-size: var(--text-sm); }
+.tool--on { background: var(--tool-on-bg); color: var(--tool-on-ink); }

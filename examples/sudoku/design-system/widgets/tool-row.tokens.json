@@ -1,0 +1,77 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "widget": "tool-row"
+    }
+  },
+  "tool-row": {
+    "undo": {
+      "text": {
+        "$type": "color",
+        "$value": "{tool-ink}",
+        "$description": "The text of region undo in widget tool-row.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "tool-row",
+            "component": "tool"
+          }
+        }
+      }
+    },
+    "erase": {
+      "text": {
+        "$type": "color",
+        "$value": "{tool-ink}",
+        "$description": "The text of region erase in widget tool-row.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "tool-row",
+            "component": "tool"
+          }
+        }
+      }
+    },
+    "notes": {
+      "surface": {
+        "$type": "color",
+        "$value": "{tool-on-bg}",
+        "$description": "The surface of region notes in widget tool-row.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "tool-row",
+            "component": "tool"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{tool-on-ink}",
+        "$description": "The text of region notes in widget tool-row.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "tool-row",
+            "component": "tool"
+          }
+        }
+      }
+    },
+    "hint": {
+      "text": {
+        "$type": "color",
+        "$value": "{tool-ink}",
+        "$description": "The text of region hint in widget tool-row.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "tool-row",
+            "component": "tool"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# The rules every app built on Almanac must keep, in every appearance and contrast.
+- {id: ink-on-surface, kind: contrast, fg: ink, bg: surface, min: 7, forEach: [appearance, contrast]}
+- {id: ink-on-raised, kind: contrast, fg: ink, bg: surface-raised, min: 7, forEach: [appearance, contrast]}
+- {id: ink-on-sidebar, kind: contrast, fg: ink, bg: sidebar, min: 7, forEach: [appearance, contrast]}
+- {id: muted-on-surface, kind: contrast, fg: ink-muted, bg: surface, min: 4.5, forEach: [appearance, contrast]}
+- {id: muted-on-raised, kind: contrast, fg: ink-muted, bg: surface-raised, min: 4.5, forEach: [appearance, contrast]}
+- {id: muted-on-sunken, kind: contrast, fg: ink-muted, bg: surface-sunken, min: 4.5, forEach: [appearance, contrast]}
+- {id: accent-label, kind: contrast, fg: accent-ink, bg: accent, min: 4.5, forEach: [appearance, contrast]}
+- {id: accent-on-surface, kind: contrast, fg: accent, bg: surface, min: 4.5, forEach: [appearance, contrast]}
+- {id: danger-label, kind: contrast, fg: danger-ink, bg: danger, min: 4.5, forEach: [appearance, contrast]}
+- {id: selected-row-text, kind: contrast, fg: ink, bg: [surface, accent-veil], min: 7, forEach: [appearance, contrast]}
+- {id: coral-chip, kind: contrast, fg: tag-coral-ink, bg: tag-coral-bg, min: 4.5, forEach: [appearance]}
+- {id: amber-chip, kind: contrast, fg: tag-amber-ink, bg: tag-amber-bg, min: 4.5, forEach: [appearance]}
+- {id: sage-chip, kind: contrast, fg: tag-sage-ink, bg: tag-sage-bg, min: 4.5, forEach: [appearance]}
+- {id: teal-chip, kind: contrast, fg: tag-teal-ink, bg: tag-teal-bg, min: 4.5, forEach: [appearance]}
+- {id: sky-chip, kind: contrast, fg: tag-sky-ink, bg: tag-sky-bg, min: 4.5, forEach: [appearance]}
+- {id: violet-chip, kind: contrast, fg: tag-violet-ink, bg: tag-violet-bg, min: 4.5, forEach: [appearance]}
+- {id: coral-dot, kind: contrast, fg: tag-coral, bg: surface, min: 3, forEach: [appearance]}
+- {id: amber-dot, kind: contrast, fg: tag-amber, bg: surface, min: 3, forEach: [appearance]}
+- {id: sage-dot, kind: contrast, fg: tag-sage, bg: surface, min: 3, forEach: [appearance]}
+- {id: teal-dot, kind: contrast, fg: tag-teal, bg: surface, min: 3, forEach: [appearance]}
+- {id: sky-dot, kind: contrast, fg: tag-sky, bg: surface, min: 3, forEach: [appearance]}
+- {id: violet-dot, kind: contrast, fg: tag-violet, bg: surface, min: 3, forEach: [appearance]}
+- {id: accent-hue-stable, kind: same-hue-across-appearances, tokens: [accent, accent-hover]}
+- {id: danger-hue, kind: hue-reserved, hue: 27, tolerance: 8, only: [danger, now-line, red-*]}
+- {id: neutral-greys, kind: max-chroma, match: "slate-*", max: 0.03}
+- {id: touch-floor, kind: min-dimension, match: "*-target", min: 44, densities: [touch]}
+- {id: pointer-floor, kind: min-dimension, match: "*-target", min: 24, densities: all}

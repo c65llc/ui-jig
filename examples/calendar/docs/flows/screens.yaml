@@ -1,0 +1,673 @@
+screens:
+  calendar.day:
+    title: Day
+    area: calendar
+    purpose: One day hour by hour, with the selected event's details beside it on wide screens.
+    presentation: tab
+    files:
+      macos: [src/macos/Calendar/DayView.swift]
+      ios: [src/ios/Calendar/DayView.swift]
+      android: [src/android/app/calendar/DayScreen.kt]
+      windows: [src/windows/Calendar/DayPage.xaml]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: title, kind: header, label: Wednesday 10 March}
+          - {region: add, kind: primary-action, label: New event, to: event.edit}
+      - {region: views, widget: view-switcher}
+      - region: week-strip
+        kind: menu
+        items:
+          - {label: M 8}
+          - {label: T 9}
+          - {label: W 10}
+          - {label: T 11}
+          - {label: F 12}
+      - region: hours
+        kind: scroll
+        children:
+          - {region: now, kind: divider}
+          - region: events
+            kind: list
+            label: The day's events, hour by hour
+            item: {widget: event-chip}
+            empty:
+              label: Nothing planned
+      - {region: tabs, widget: phone-tabs}
+    layouts:
+      desktop:
+        - region: toolbar
+          kind: bar
+          children:
+            - {region: views, widget: view-switcher}
+            - {region: title, kind: header, label: Wednesday 10 March 2027}
+            - {region: search, kind: action, label: Search, to: calendar.search}
+            - {region: add, kind: primary-action, label: New event, to: event.edit}
+        - region: window
+          kind: split
+          children:
+            - {region: side, widget: calendar-sidebar, width: 240}
+            - region: hours
+              kind: scroll
+              children:
+                - {region: now, kind: divider}
+                - region: events
+                  kind: list
+                  label: The day's events, hour by hour
+                  item: {widget: event-chip}
+                  empty:
+                    label: Nothing planned
+            - region: inspector
+              kind: section
+              label: Event
+              width: 320
+              children:
+                - {region: event-title, kind: header, label: Standup}
+                - {region: event-when, kind: text, label: "9:00 – 9:15 AM"}
+                - {region: open, kind: action, label: Details, to: event.detail}
+  calendar.month:
+    title: Month
+    area: calendar
+    purpose: The month as a grid of days, each with its events, and the place the app opens.
+    presentation: root
+    states: [empty-day, busy-day, today, selected-day]
+    files:
+      macos: [src/macos/Calendar/MonthView.swift]
+      ios: [src/ios/Calendar/MonthView.swift]
+      android: [src/android/app/calendar/MonthScreen.kt]
+      windows: [src/windows/Calendar/MonthPage.xaml]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: title, kind: header, label: March 2027, to: calendar.year}
+          - {region: search, kind: action, label: Search, to: calendar.search}
+          - {region: add, kind: primary-action, label: New event, to: event.edit}
+      - {region: views, widget: view-switcher}
+      - region: grid
+        kind: grid
+        columns: 7
+        children:
+          - {region: monday, kind: text, label: "1"}
+          - {region: tuesday, kind: text, label: "2"}
+          - region: wednesday
+            kind: card
+            label: "3 · Standup"
+            to: event.detail
+            params:
+              event: standup
+          - {region: thursday, kind: text, label: "4"}
+          - region: friday
+            kind: card
+            label: "5 · Dentist"
+            to: event.detail
+            params:
+              event: dentist
+          - {region: saturday, kind: text, label: "6"}
+          - {region: sunday, kind: text, label: "7"}
+      - region: agenda
+        kind: list
+        label: The selected day's events
+        item: {widget: event-chip}
+        empty:
+          label: Nothing planned
+      - {region: tabs, widget: phone-tabs}
+    layouts:
+      desktop:
+        - region: toolbar
+          kind: bar
+          children:
+            - {region: views, widget: view-switcher}
+            - {region: title, kind: header, label: March 2027, to: calendar.year}
+            - {region: today, kind: action, label: Today, to: calendar.day}
+            - {region: search, kind: action, label: Search, to: calendar.search}
+            - {region: add, kind: primary-action, label: New event, to: event.edit}
+        - region: window
+          kind: row
+          children:
+            - {region: side, widget: calendar-sidebar, width: 240}
+            - region: grid
+              kind: grid
+              columns: 7
+              children:
+                - {region: monday, kind: text, label: "1"}
+                - {region: tuesday, kind: text, label: "2"}
+                - region: wednesday
+                  kind: card
+                  label: "3 · Standup"
+                  to: event.detail
+                  params:
+                    event: standup
+                - {region: thursday, kind: text, label: "4"}
+                - region: friday
+                  kind: card
+                  label: "5 · Dentist"
+                  to: event.detail
+                  params:
+                    event: dentist
+                - {region: saturday, kind: text, label: "6"}
+                - {region: sunday, kind: text, label: "7"}
+      tablet:
+        - region: toolbar
+          kind: bar
+          children:
+            - {region: title, kind: header, label: March 2027, to: calendar.year}
+            - {region: views, widget: view-switcher}
+            - {region: calendars, kind: action, label: Calendars, to: calendars.manage}
+            - {region: search, kind: action, label: Search, to: calendar.search}
+            - {region: settings, kind: action, label: Settings, to: settings.list}
+            - {region: add, kind: primary-action, label: New event, to: event.edit}
+        - region: window
+          kind: split
+          children:
+            - {region: side, widget: calendar-sidebar, width: 1/4}
+            - region: grid
+              kind: grid
+              columns: 7
+              children:
+                - {region: monday, kind: text, label: "1"}
+                - {region: tuesday, kind: text, label: "2"}
+                - region: wednesday
+                  kind: card
+                  label: "3 · Standup"
+                  to: event.detail
+                  params:
+                    event: standup
+                - {region: thursday, kind: text, label: "4"}
+                - region: friday
+                  kind: card
+                  label: "5 · Dentist"
+                  to: event.detail
+                  params:
+                    event: dentist
+                - {region: saturday, kind: text, label: "6"}
+                - {region: sunday, kind: text, label: "7"}
+  calendar.search:
+    title: Search
+    area: calendar
+    purpose: Find events by title, place or notes, newest first.
+    presentation: push
+    states: [empty-query, no-results]
+    files:
+      macos: [src/macos/Calendar/SearchView.swift]
+      ios: [src/ios/Calendar/SearchView.swift]
+      android: [src/android/app/calendar/SearchScreen.kt]
+      windows: [src/windows/Calendar/SearchPage.xaml]
+    layout:
+      - {region: search, widget: search-bar}
+      - region: results
+        kind: list
+        label: Matching events
+        item: {widget: event-chip}
+        empty:
+          label: No events match
+  calendar.week:
+    title: Week
+    area: calendar
+    purpose: Seven days side by side, hour by hour, to see when there is room.
+    presentation: tab
+    files:
+      macos: [src/macos/Calendar/WeekView.swift]
+      ios: [src/ios/Calendar/WeekView.swift]
+      android: [src/android/app/calendar/WeekScreen.kt]
+      windows: [src/windows/Calendar/WeekPage.xaml]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: title, kind: header, label: Week 10}
+          - {region: today, kind: action, label: Today, to: calendar.day}
+          - {region: add, kind: primary-action, label: New event, to: event.edit}
+      - {region: views, widget: view-switcher}
+      - region: all-day
+        kind: row
+        children:
+          - {region: holiday, kind: card, label: All-day · Spring break, to: event.detail}
+      - region: hours
+        kind: scroll
+        children:
+          - region: days
+            kind: row
+            children:
+              - region: hour-labels
+                kind: column
+                width: 48
+                children:
+                  - {region: nine, kind: text, label: 9 AM}
+                  - {region: ten, kind: text, label: 10 AM}
+              - region: monday
+                kind: column
+                children:
+                  - {region: standup, widget: event-chip}
+              - region: tuesday
+                kind: column
+                children:
+                  - region: design-review
+                    widget: event-chip
+                    set:
+                      title: {label: Design review}
+              - region: wednesday
+                kind: column
+                children:
+                  - {region: now, kind: divider}
+      - {region: tabs, widget: phone-tabs}
+    layouts:
+      desktop:
+        - region: toolbar
+          kind: bar
+          children:
+            - {region: views, widget: view-switcher}
+            - {region: title, kind: header, label: "March 8 – 14, 2027"}
+            - {region: today, kind: action, label: Today, to: calendar.day}
+            - {region: search, kind: action, label: Search, to: calendar.search}
+            - {region: add, kind: primary-action, label: New event, to: event.edit}
+        - region: window
+          kind: row
+          children:
+            - {region: side, widget: calendar-sidebar, width: 240}
+            - region: week
+              kind: column
+              children:
+                - region: all-day
+                  kind: row
+                  children:
+                    - {region: holiday, kind: card, label: All-day · Spring break, to: event.detail}
+                - region: hours
+                  kind: grid
+                  columns: 6
+                  children:
+                    - region: hour-labels
+                      kind: column
+                      width: 56
+                      children:
+                        - {region: nine, kind: text, label: 9 AM}
+                        - {region: ten, kind: text, label: 10 AM}
+                    - {region: monday, widget: event-chip}
+                    - region: tuesday
+                      kind: card
+                      label: "Design review · 2 PM"
+                      to: event.detail
+                      params:
+                        event: design-review
+                    - {region: wednesday, kind: divider, label: Now}
+                    - {region: thursday, kind: text, label: Free}
+                    - {region: friday, kind: text, label: Free}
+  calendar.year:
+    title: Year
+    area: calendar
+    purpose: Twelve small months at once, to see busy weeks and jump to any day.
+    presentation: tab
+    files:
+      macos: [src/macos/Calendar/YearView.swift]
+      ios: [src/ios/Calendar/YearView.swift]
+      android: [src/android/app/calendar/YearScreen.kt]
+      windows: [src/windows/Calendar/YearPage.xaml]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: title, kind: header, label: "2027"}
+          - {region: today, kind: action, label: Today, to: calendar.day}
+          - {region: add, kind: primary-action, label: New event, to: event.edit}
+      - {region: views, widget: view-switcher}
+      - region: months
+        kind: grid
+        columns: 3
+        children:
+          - region: january
+            kind: card
+            label: January
+            to: calendar.month
+            params:
+              month: january
+          - region: february
+            kind: card
+            label: February
+            to: calendar.month
+            params:
+              month: february
+          - {region: march, kind: card, label: March, to: calendar.month, params: {month: march}}
+          - {region: april, kind: card, label: April, to: calendar.month, params: {month: april}}
+          - {region: may, kind: card, label: May, to: calendar.month, params: {month: may}}
+          - {region: june, kind: card, label: June, to: calendar.month, params: {month: june}}
+      - {region: tabs, widget: phone-tabs}
+    layouts:
+      desktop:
+        - region: toolbar
+          kind: bar
+          children:
+            - {region: views, widget: view-switcher}
+            - {region: title, kind: header, label: "2027"}
+            - {region: today, kind: action, label: Today, to: calendar.day}
+            - {region: search, kind: action, label: Search, to: calendar.search}
+            - {region: add, kind: primary-action, label: New event, to: event.edit}
+        - region: window
+          kind: row
+          children:
+            - {region: side, widget: calendar-sidebar, width: 240}
+            - region: months
+              kind: grid
+              columns: 4
+              children:
+                - region: january
+                  kind: card
+                  label: January
+                  to: calendar.month
+                  params:
+                    month: january
+                - region: february
+                  kind: card
+                  label: February
+                  to: calendar.month
+                  params:
+                    month: february
+                - region: march
+                  kind: card
+                  label: March
+                  to: calendar.month
+                  params:
+                    month: march
+                - region: april
+                  kind: card
+                  label: April
+                  to: calendar.month
+                  params:
+                    month: april
+                - {region: may, kind: card, label: May, to: calendar.month, params: {month: may}}
+                - {region: june, kind: card, label: June, to: calendar.month, params: {month: june}}
+                - {region: july, kind: card, label: July, to: calendar.month, params: {month: july}}
+                - region: august
+                  kind: card
+                  label: August
+                  to: calendar.month
+                  params:
+                    month: august
+                - region: september
+                  kind: card
+                  label: September
+                  to: calendar.month
+                  params:
+                    month: september
+                - region: october
+                  kind: card
+                  label: October
+                  to: calendar.month
+                  params:
+                    month: october
+                - region: november
+                  kind: card
+                  label: November
+                  to: calendar.month
+                  params:
+                    month: november
+                - region: december
+                  kind: card
+                  label: December
+                  to: calendar.month
+                  params:
+                    month: december
+  event.delete:
+    title: Delete a repeating event
+    area: events
+    purpose: Asks whether deleting a repeating event removes this one or every one after it.
+    presentation: dialog
+    files:
+      macos: [src/macos/Events/DeleteEventView.swift]
+      ios: [src/ios/Events/DeleteEventView.swift]
+      android: [src/android/app/events/DeleteEventScreen.kt]
+      windows: [src/windows/Events/DeleteEventPage.xaml]
+    layout:
+      - {region: question, kind: header, label: "Delete “Standup”?"}
+      - {region: detail, kind: text, label: This is a repeating event.}
+      - region: choices
+        kind: column
+        gap: 8
+        children:
+          - {region: this-only, kind: action, label: Delete this event only, to: calendar.day}
+          - region: all-future
+            kind: action
+            label: Delete all future events
+            to: calendar.month
+            style:
+              accent: danger
+          - {region: cancel, kind: action, label: Cancel, to: event.detail}
+  event.detail:
+    title: Event
+    area: events
+    purpose: Everything about one event, and the way to change or delete it.
+    presentation: push
+    states: [repeating, with-invitees, read-only]
+    files:
+      macos: [src/macos/Events/EventDetailView.swift]
+      ios: [src/ios/Events/EventDetailView.swift]
+      android: [src/android/app/events/EventDetailScreen.kt]
+      windows: [src/windows/Events/EventDetailPage.xaml]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: back, kind: action, label: Back, to: calendar.month}
+          - {region: edit, kind: action, label: Edit, to: event.edit}
+      - region: summary
+        kind: section
+        children:
+          - {region: title, kind: header, label: Design review}
+          - {region: when, kind: text, label: "Tue 9 March · 2:00 – 3:00 PM"}
+          - region: calendar
+            widget: list-row
+            set:
+              name: {label: Work}
+      - {region: place, kind: map, label: Studio B}
+      - region: invitees
+        kind: list
+        label: Invitees
+        item: {kind: card, label: Name · going}
+      - {region: alert, kind: text, label: Alert 10 minutes before}
+      - {region: notes, kind: text, label: Notes}
+      - {region: delete, kind: action, label: Delete event, to: event.delete}
+    layouts:
+      desktop:
+        - region: summary
+          kind: section
+          children:
+            - {region: title, kind: header, label: Design review}
+            - {region: when, kind: text, label: "Tue 9 March · 2:00 – 3:00 PM"}
+            - region: calendar
+              widget: list-row
+              set:
+                name: {label: Work}
+        - {region: place, kind: map, label: Studio B}
+        - region: invitees
+          kind: list
+          label: Invitees
+          item: {kind: card, label: Name · going}
+        - {region: alert, kind: text, label: Alert 10 minutes before}
+        - {region: notes, kind: text, label: Notes}
+        - region: footer
+          kind: footer
+          justify: space-between
+          children:
+            - {region: delete, kind: action, label: Delete event, to: event.delete}
+            - {region: edit, kind: action, label: Edit, to: event.edit}
+            - {region: back, kind: action, label: Done, to: calendar.month}
+  event.edit:
+    title: New event
+    area: events
+    purpose: Make an event or change one; the same form for both.
+    presentation: sheet
+    states: [new, editing, all-day, invalid-times]
+    files:
+      macos: [src/macos/Events/EventEditView.swift]
+      ios: [src/ios/Events/EventEditView.swift]
+      android: [src/android/app/events/EventEditScreen.kt]
+      windows: [src/windows/Events/EventEditPage.xaml]
+    layout:
+      - region: app-bar
+        kind: bar
+        justify: space-between
+        children:
+          - {region: cancel, kind: action, label: Cancel, to: calendar.month}
+          - {region: heading, kind: header, label: New event}
+          - {region: save, kind: primary-action, label: Add, to: event.detail}
+      - region: form
+        kind: section
+        children:
+          - {region: title, kind: field, label: Title}
+          - {region: place, kind: field, label: Location or video call}
+          - {region: all-day, kind: field, label: All day}
+          - {region: starts, widget: date-time-field}
+          - {region: ends, widget: date-time-field}
+          - {region: calendar, kind: field, label: Calendar}
+          - {region: alert, kind: field, label: Alert}
+          - {region: invitees, kind: field, label: Invitees}
+          - {region: notes, kind: field, label: Notes}
+  calendars.manage:
+    title: Calendars
+    area: calendars
+    purpose: Show or hide each calendar, change its colour, and add one.
+    presentation: sheet
+    platforms: [ios, android]
+    platformNote: On the desktop the calendars are the sidebar of every calendar view, so there is no screen for them.
+    files:
+      ios: [src/ios/Calendars/CalendarsView.swift]
+      android: [src/android/app/calendars/CalendarsScreen.kt]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: heading, kind: header, label: Calendars}
+          - {region: done, kind: action, label: Done, to: calendar.month}
+      - {region: account, widget: account-header}
+      - region: calendars
+        kind: list
+        label: Calendars, each with a show check
+        item: {widget: list-row}
+      - {region: add, kind: primary-action, label: Add calendar, to: calendars.new}
+  calendars.new:
+    title: New calendar
+    area: calendars
+    purpose: Name a calendar and pick its colour.
+    presentation: dialog
+    files:
+      macos: [src/macos/Calendars/NewCalendarView.swift]
+      ios: [src/ios/Calendars/NewCalendarView.swift]
+      android: [src/android/app/calendars/NewCalendarScreen.kt]
+      windows: [src/windows/Calendars/NewCalendarPage.xaml]
+    layout:
+      - {region: heading, kind: header, label: New calendar}
+      - {region: name, kind: field, label: Name}
+      - {region: colour, widget: color-picker}
+      - region: buttons
+        kind: row
+        justify: end
+        children:
+          - {region: cancel, kind: action, label: Cancel}
+          - {region: create, kind: primary-action, label: Create, to: calendar.month}
+  settings.list:
+    title: Settings
+    area: settings
+    purpose: The same settings as a pushed list on phones and tablets.
+    presentation: push
+    platforms: [ios, android]
+    platformNote: On the desktop settings are a window, settings.window.
+    files:
+      ios: [src/ios/Settings/SettingsView.swift]
+      android: [src/android/app/settings/SettingsScreen.kt]
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: back, kind: action, label: Back, to: calendar.month}
+          - {region: heading, kind: header, label: Settings}
+      - {region: account, widget: account-header}
+      - region: options
+        kind: list
+        label: Settings
+        item: {kind: card, label: Setting · value}
+  settings.window:
+    title: Settings
+    area: settings
+    purpose: The week's first day, the default alert and calendar, time zones, and the appearance.
+    presentation: window
+    platforms: [macos, windows]
+    platformNote: On phones settings are a pushed list, settings.list.
+    files:
+      macos: [src/macos/Settings/SettingsWindow.swift]
+      windows: [src/windows/Settings/SettingsWindow.xaml]
+    layout:
+      - region: panes
+        kind: tabs
+        items:
+          - {label: General}
+          - {label: Accounts}
+          - {label: Alerts}
+          - {label: Advanced}
+      - region: general
+        kind: section
+        children:
+          - {region: account, widget: account-header}
+          - {region: week-starts, kind: field, label: Start week on}
+          - {region: default-calendar, kind: field, label: Default calendar}
+          - {region: time-zones, kind: field, label: Time zone support}
+          - {region: density, kind: field, label: Row density}
+widgets:
+  view-switcher:
+    title: View switcher
+    purpose: Year, Month, Week and Day, as a segmented control.
+    layout:
+      - region: segments
+        kind: menu
+        style: {surface: surface-sunken, radius: radius-pill}
+        items:
+          - {label: Year, to: calendar.year}
+          - {label: Month, to: calendar.month}
+          - {label: Week, to: calendar.week}
+          - {label: Day, to: calendar.day}
+  event-chip:
+    title: Event chip
+    purpose: One event in a grid or a list, tinted with its calendar's colour.
+    layout:
+      - region: chip
+        kind: card
+        to: event.detail
+        style: {surface: tag-sky-bg, text: tag-sky-ink, radius: radius-sm}
+        children:
+          - {region: title, kind: text, label: Standup}
+          - {region: time, kind: text, label: "9:00 AM"}
+  calendar-sidebar:
+    title: Calendar sidebar
+    purpose: The desktop source list, a mini month above the calendars, each a list row.
+    layout:
+      - region: side
+        kind: sidebar
+        style: {surface: sidebar}
+        children:
+          - region: mini-month
+            kind: grid
+            columns: 7
+            children:
+              - {region: d1, kind: text, label: "1"}
+              - {region: d2, kind: text, label: "2"}
+              - {region: d3, kind: text, label: "3"}
+          - region: work
+            widget: list-row
+            set:
+              name: {label: Work}
+          - region: home
+            widget: list-row
+            set:
+              name: {label: Home}
+          - {region: new-calendar, kind: action, label: Add calendar, to: calendars.new}
+          - {region: settings, kind: action, label: Settings, to: settings.window}
+  phone-tabs:
+    title: Phone tab bar
+    purpose: The bottom bar on phones, Today, Calendars and Settings, per the navigation ruling.
+    layout:
+      - region: bar
+        kind: tabs
+        items:
+          - {label: Today, to: calendar.day}
+          - {label: Calendars, to: calendars.manage}
+          - {label: Search, to: calendar.search}
+          - {label: Settings, to: settings.list}

@@ -1,0 +1,10 @@
+<!-- Almanac Tasks — Windows. Starboard screen tasks.search (Search): Find tasks in every list by title, step or note. -->
+<Page x:Class="Almanac.Tasks.Views.SearchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Almanac.Tasks.Controls">
+    <StackPanel Background="{ThemeResource DesignSurface}" Padding="{StaticResource DesignPageInset}" Spacing="{StaticResource DesignGapMd}">
+        <controls:SearchBar x:Name="Search" />
+        <ListView x:Name="Results" />
+    </StackPanel>
+</Page>

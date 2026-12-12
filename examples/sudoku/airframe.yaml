@@ -1,0 +1,23 @@
+version: 1
+content: design-system
+modes:
+  appearance: {values: [light, dark], binding: runtime, web: {light: ":root", dark: ["@media (prefers-color-scheme: dark) :root:not([data-theme='light'])", ":root[data-theme='dark']"]}}
+  density: {values: [compact, standard, relaxed], base: standard, binding: runtime, web: {attr: data-density}}
+platforms:
+  apple:
+    emit: [swift, colorsets]
+    out: {swift: src/ios/Ninefold/DesignTokens.swift, colorsets: src/ios/Ninefold/Assets.xcassets/Tokens/}
+    consumers: ["src/ios/**/*.swift"]
+    options: {accentColor: accent}
+  android:
+    emit: [kotlin]
+    out: {kotlin: src/android/app/src/main/kotlin/design/DesignTokens.kt}
+    consumers: ["src/android/**/*.kt"]
+    options:
+      package: com.example.ninefold.design
+      material3Scheme: {primary: accent, onPrimary: accent-ink, surface: surface, onSurface: ink, error: danger}
+  web:
+    emit: [css]
+    out: {css: web/tokens.css}
+    consumers: ["web/**/*.css"]
+  json: {emit: [json]}

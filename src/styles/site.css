@@ -64,6 +64,7 @@ h3 { font-size: clamp(1.55rem, 2.6vw, 2.25rem); letter-spacing: -.06em; line-hei
 .project-link { align-self: flex-start; margin-top: auto; font-weight: 700; text-underline-offset: .28em; text-decoration: underline var(--accent) 2px; }
 .tool:is(:hover, :focus-visible) .project-link { text-decoration-color: currentColor; }
 .site-footer { padding-block: 1.2rem; }
+.footer-inner { flex-wrap: wrap; row-gap: .75rem; }
 .site-footer .brand { font-size: 1.125rem; }
 nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }
 .walkthrough-section { padding-block: clamp(3rem, 6vw, 6rem); border-bottom: 1px solid var(--border); }
@@ -125,13 +126,54 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
   nav a { font-size: .875rem; }
 }
 
+/* News and release history */
+.feed-list { display: grid; gap: 0; max-width: 52rem; margin: 0; padding: 0; list-style: none; }
+.feed-item { --accent: var(--orange); padding-block: 1.35rem; padding-inline-start: 1rem; border-top: 1px solid var(--border); border-left: 3px solid var(--accent); }
+.feed-item.airframe { --accent: #d37649; }
+.feed-item.starboard { --accent: #328f80; }
+.feed-item.gantry { --accent: #648bd2; }
+.feed-item h2 { font-size: clamp(1.3rem, 2.2vw, 1.65rem); line-height: 1.2; letter-spacing: -.03em; }
+.feed-item h2 a { text-decoration: none; }
+.feed-item h2 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.feed-item > p:last-child:not(.feed-meta) { margin-top: .4rem; color: var(--muted); }
+.feed-list.releases .feed-item { padding-block: .9rem; }
+.feed-list.releases h2 { font-size: 1.2rem; }
+.feed-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; margin-bottom: .3rem; color: var(--muted); font: .875rem/1.5 var(--mono); }
+.feed-source { color: var(--ink); }
+.feed-badge { padding: 0 .5rem; border: 1px solid var(--border); border-radius: 999px; }
+.index-shell .lede a { color: var(--ink); text-underline-offset: .2em; }
+.article-date { margin-top: 1rem; color: var(--muted); font: .875rem/1.5 var(--mono); }
+.footer-feeds { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .9rem; }
+
 /* Screenshots in walkthroughs */
 .prose .shot { margin: 1.5rem 0; }
 .prose .shot img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: .5rem; box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
 .prose .shot figcaption { margin-top: .55rem; color: var(--muted); font-size: .9rem; }
+.prose .shot.phone { display: grid; justify-items: center; text-align: center; }
+.prose .shot.phone img { max-width: 20rem; border: 0; box-shadow: none; }
 .prose .shot-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
 .prose .shot-pair img { max-width: 20rem; }
 .prose .steps-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; padding: 0; list-style: none; }
 .prose .steps-strip li { padding: .8rem 1rem; border: 1px solid var(--border); border-radius: .5rem; }
 .prose .steps-strip strong { display: block; }
 @media (max-width: 40rem) { .prose .steps-strip { grid-template-columns: 1fr; } }
+
+/* Live demos in walkthroughs: an example's running app, or a tool's web app opened on it (?demo=<name>) */
+.prose .demo { margin: 1.5rem 0; }
+.prose .demo-frame { display: block; width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--border); border-radius: .5rem; background: #fff; box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
+.prose .demo-frame.phone { max-width: 24rem; aspect-ratio: 390 / 844; margin: 0 auto; }
+.prose .demo figcaption { margin-top: .55rem; color: var(--muted); font-size: .9rem; }
+
+/* Four header links wrap under the brand on a phone instead of overflowing. */
+@media (max-width: 40rem) {
+  .header-inner { flex-wrap: wrap; padding-block: .75rem; }
+  .header-inner nav { flex-wrap: wrap; row-gap: .35rem; }
+  .footer-inner { flex-wrap: wrap; padding-block: .5rem; }
+}
+
+/* Comparison table (/compare/) */
+.table-scroll { margin-block: 1.25rem; overflow-x: auto; }
+.table-scroll table { min-width: 44rem; border-collapse: collapse; font-size: .9375rem; line-height: 1.45; }
+.table-scroll th, .table-scroll td { padding: .6rem .7rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.table-scroll thead th { font-weight: 750; border-bottom-width: 2px; }
+.table-scroll tbody th { font-weight: 650; color: var(--muted); }

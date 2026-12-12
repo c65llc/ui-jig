@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "extends": {
+    "name": "almanac",
+    "repo": ".",
+    "commit": "df66591d3ebade2712c194748750d67b02a1ffa3",
+    "path": "examples/almanac-design",
+    "digest": "sha256:71f5d981acc7b956bcfcf392d9fa1981b8abaf4cca6cfcb50e4e7a8b40085acb"
+  }
+}
