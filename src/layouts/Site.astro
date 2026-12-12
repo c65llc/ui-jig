@@ -5,9 +5,11 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description: string;
+  /** schema.org JSON-LD for the page, written into <head> as application/ld+json. */
+  structuredData?: Record<string, unknown>;
 }
 
-const { title, description } = Astro.props;
+const { title, description, structuredData } = Astro.props;
 const pageTitle = Astro.url.pathname === '/' ? title : `${title} · UI Jig`;
 const brandIcon = '/assets/ui-jig-icon.svg';
 const links = [
@@ -32,6 +34,7 @@ const feeds = [
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
   <link rel="icon" type="image/svg+xml" href="/assets/ui-jig-favicon.svg">
   {feeds.map(({ href, title }) => <link rel="alternate" type="application/rss+xml" {title} href={new URL(href, Astro.site)}>)}
+  {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>

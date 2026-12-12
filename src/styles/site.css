@@ -207,3 +207,10 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
   .header-inner nav { flex-wrap: wrap; row-gap: .35rem; }
   .footer-inner { flex-wrap: wrap; padding-block: .5rem; }
 }
+
+/* Comparison table (/compare/) */
+.table-scroll { margin-block: 1.25rem; overflow-x: auto; }
+.table-scroll table { min-width: 44rem; border-collapse: collapse; font-size: .9375rem; line-height: 1.45; }
+.table-scroll th, .table-scroll td { padding: .6rem .7rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.table-scroll thead th { font-weight: 750; border-bottom-width: 2px; }
+.table-scroll tbody th { font-weight: 650; color: var(--muted); }
