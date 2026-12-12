@@ -23,7 +23,7 @@ List the project's HTML design comps under `comps:` in `airframe.yaml`, and lint
 
 The web and desktop apps edit the same token files the CLI checks: tokens by tier and mode, the contrast matrix, components, a diff between git refs and a specimen, with a colour picker that writes OKLCH. Colours can be relative, derived from another token with OKLCH arithmetic as CSS's `oklch(from …)` does, or entered as hex. A contrast invariant can check text over a stack of translucent layers.
 
-An app's project can extend a base design system pinned at a commit, from another repository or a folder in one, so several apps share one set of tokens, components and invariants. The agent panel adds and fixes tokens with Airframe's own tools, through an API key or, in the desktop app, a coding agent already on your computer. See [Colours](https://github.com/c65llc/airframe/blob/main/docs/guides/colors.md) and [Extending a base project](https://airframe.uijig.com/guides/extends/).
+An app's project can extend a base design system pinned at a commit, from another repository or a folder in one, so several apps share one set of tokens, components and invariants. The agent panel adds and fixes tokens with Airframe's own tools, through an API key or, in the desktop app, a coding agent already on your computer. See [Colours](https://airframe.uijig.com/guides/colors/) and [Extending a base project](https://airframe.uijig.com/guides/extends/).
 
 ## Try it
 
