@@ -1,0 +1,16 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "mode": "contrast:high"
+    }
+  },
+  "ink-muted": {
+    "$value": "{ink}"
+  },
+  "border": {
+    "$value": "{border-strong}"
+  },
+  "ink-faint": {
+    "$value": "{ink-muted}"
+  }
+}

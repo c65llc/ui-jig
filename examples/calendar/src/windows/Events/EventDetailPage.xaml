@@ -1,0 +1,22 @@
+<!-- Almanac Calendar — Windows. Starboard screen event.detail (Event): Everything about one event, and the way to change or delete it. -->
+<Page x:Class="Almanac.Calendar.Views.EventDetailPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Almanac.Calendar.Controls">
+    <StackPanel Background="{ThemeResource DesignSurface}" Padding="{StaticResource DesignPageInset}" Spacing="{StaticResource DesignGapMd}">
+        <StackPanel x:Name="Summary" Spacing="{StaticResource DesignGapSm}">
+            <TextBlock x:Name="Title" Text="Design review" Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource DesignInk}" />
+            <TextBlock x:Name="When" Text="Tue 9 March · 2:00 – 3:00 PM" Foreground="{ThemeResource DesignInkMuted}" />
+            <controls:ListRow x:Name="Calendar" />
+        </StackPanel>
+        <Border x:Name="Place" Height="160" Background="{ThemeResource DesignSurfaceSunken}" />
+        <ListView x:Name="Invitees" />
+        <TextBlock x:Name="Alert" Text="Alert 10 minutes before" Foreground="{ThemeResource DesignInkMuted}" />
+        <TextBlock x:Name="Notes" Text="Notes" Foreground="{ThemeResource DesignInkMuted}" />
+        <StackPanel x:Name="Footer" Orientation="Horizontal" Spacing="{StaticResource DesignGapSm}">
+            <Button x:Name="Delete" Content="Delete event" />
+            <Button x:Name="Edit" Content="Edit" />
+            <Button x:Name="Back" Content="Done" />
+        </StackPanel>
+    </StackPanel>
+</Page>

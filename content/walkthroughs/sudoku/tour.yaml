@@ -1,0 +1,89 @@
+# Replayed by scripts/tours/capture.mjs: node scripts/tours/capture.mjs --tour sudoku
+project: examples/sudoku
+viewport: {width: 1600, height: 1000}
+shots:
+  # The game itself, from the example's web app
+  - id: game-midgame
+    app: example
+    route: "index.html?view=game&scenario=midgame"
+    viewport: {width: 390, height: 844}
+    scale: 2
+    alt: Ninefold mid-game on a phone, with the selected cell's row, column and box shaded and every matching digit highlighted
+  - id: game-notes
+    app: example
+    route: "index.html?view=game&scenario=notes"
+    viewport: {width: 390, height: 844}
+    scale: 2
+    alt: Ninefold with pencil marks in several cells and the Notes tool turned on
+  - id: game-conflict
+    app: example
+    route: "index.html?view=game&scenario=conflict"
+    viewport: {width: 390, height: 844}
+    scale: 2
+    alt: Ninefold showing a wrong digit in red, the only red on the board
+  - id: game-wide-dark
+    app: example
+    scheme: dark
+    route: "index.html?view=game&scenario=hint&theme=dark"
+    viewport: {width: 1440, height: 900}
+    alt: Ninefold on a wide browser window in the dark appearance, with the board beside the keypad and a hint shown
+  - id: game-home
+    app: example
+    route: "index.html?view=home&scenario=midgame"
+    viewport: {width: 390, height: 844}
+    scale: 2
+    alt: Ninefold's start screen with a Continue card for the game in progress and a difficulty picker
+
+  # Airframe
+  - id: airframe-tokens
+    app: airframe
+    route: "#/tokens"
+    alt: Airframe's Tokens view of Ninefold, with paper, indigo, coral, mint and amber ramps built from five OKLCH seeds
+  - id: airframe-cell
+    app: airframe
+    route: "#/components/cell"
+    alt: Airframe's page for the cell component, with its variants, states, contract and the tokens it owns
+  - id: airframe-contrast
+    app: airframe
+    route: "#/contrast"
+    alt: Airframe's Contrast view, every pair passing, including digits on stacked cell backgrounds
+  - id: airframe-specimen
+    app: airframe
+    route: "#/specimen"
+    alt: Airframe's specimen sheet for Ninefold in light and dark
+
+  # Starboard
+  - id: starboard-gallery
+    app: starboard
+    route: "#/gallery"
+    alt: Starboard's gallery of Ninefold's seven screens, drawn in its tokens
+  - id: starboard-board
+    app: starboard
+    route: "#/screens/play.board"
+    alt: Starboard's screen editor with the board screen open, its keypad and tool-row widgets in the layout
+  - id: starboard-flow
+    app: starboard
+    route: "#/flows/solve-a-puzzle/walk/2"
+    alt: Starboard walking through the solve-a-puzzle flow, step two
+  - id: starboard-map
+    app: starboard
+    route: "#/map/play.board"
+    alt: Starboard's app map of Ninefold, from the start screen to the board, pause sheet, settings and statistics
+
+  # Gantry
+  - id: gantry-ledger
+    app: gantry
+    route: "#/ledger"
+    alt: Gantry's ledger of Ninefold's twelve rulings, each with a cell for iOS, Android and the web
+  - id: gantry-ruling
+    app: gantry
+    route: "#/ruling/conflict-is-red"
+    alt: Gantry's page for the conflict-is-red ruling, with its cells, assertions and the open defect that cites it
+  - id: gantry-pass
+    app: gantry
+    route: "#/pass/001"
+    alt: Gantry's page for design pass 001, with its evidence frames
+  - id: gantry-defects
+    app: gantry
+    route: "#/defects"
+    alt: Gantry's defects board with one open defect, the hint cell that reads as a mistake in dark mode

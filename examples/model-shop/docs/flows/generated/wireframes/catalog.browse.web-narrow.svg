@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="892" viewBox="0 0 438 892" role="img" aria-label="Browse models — web-narrow">
+<title>Browse models — web-narrow</title>
+<rect class="card" x="0" y="0" width="438" height="892" fill="#FFFFFF"/>
+<rect class="region" x="32" y="32" width="374" height="48" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="40" y="45" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">header</text>
+<text class="name" x="400" y="42" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">header</text>
+<rect class="region" x="36" y="48" width="91" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="121" y="58" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">header/logo</text>
+<rect class="region" x="135" y="48" width="183.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="143" y="66" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Search mode…</text>
+<text class="name" x="312.5" y="58" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">header/search</text>
+<rect class="region" x="326.5" y="48" width="75.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="396" y="58" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">header/bag</text>
+<defs><clipPath id="sb-clip"><rect x="32" y="88" width="374" height="772"/></clipPath></defs>
+<g clip-path="url(#sb-clip)">
+<rect class="region" x="32" y="88" width="374" height="48" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="40" y="101" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">toolbar</text>
+<text class="name" x="400" y="98" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">toolbar</text>
+<rect class="region" x="36" y="104" width="127" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="44" y="122" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">248 models</text>
+<text class="name" x="157" y="114" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">count</text>
+<rect class="region" x="171" y="104" width="139.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="179" y="122" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Filters · 2</text>
+<text class="name" x="304.5" y="114" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">filter</text>
+<rect class="region" x="318.5" y="104" width="83.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="326.5" y="122" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">sort…</text>
+<text class="name" x="396" y="114" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">sort</text>
+<rect class="region" x="32" y="144" width="374" height="60" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="40" y="157" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">active</text>
+<text class="name" x="400" y="154" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">active</text>
+<rect class="region" x="36" y="160" width="132.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="44" y="184" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">32 mm ×</text>
+<text class="name" x="162.5" y="170" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">chip-scale</text>
+<rect class="region" x="176.5" y="160" width="206" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="184.5" y="184" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Pre-supported ×</text>
+<text class="name" x="376.5" y="170" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">chip-supports</text>
+<rect class="region" x="32" y="212" width="374" height="648" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="40" y="225" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">results</text>
+<text class="name" x="400" y="222" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">results</text>
+<rect class="region" x="36" y="228" width="366" height="292" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="region" x="40" y="244" width="358" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M40 244 L398 404 M398 244 L40 404" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="328" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model render</text>
+<text class="name" x="392" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">results/thumb</text>
+<rect class="region" x="40" y="412" width="358" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="436" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model name</text>
+<text class="name" x="392" y="422" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">results/model-name</text>
+<rect class="region" x="40" y="460" width="358" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="476" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Sculptor</text>
+<text class="name" x="392" y="470" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">results/creator</text>
+<rect class="region" x="40" y="492" width="358" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="508" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">★ 4.8 · $14</text>
+<text class="name" x="392" y="502" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">results/meta</text>
+<rect class="region" x="36" y="528" width="366" height="292" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="region" x="40" y="544" width="358" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M40 544 L398 704 M398 544 L40 704" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="628" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model render</text>
+<text class="name" x="392" y="554" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">results/thumb</text>
+<rect class="region" x="40" y="712" width="358" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="736" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model name</text>
+<text class="name" x="392" y="722" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">results/model-name</text>
+<rect class="region" x="40" y="760" width="358" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="776" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Sculptor</text>
+<text class="name" x="392" y="770" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">results/creator</text>
+<rect class="region" x="40" y="792" width="358" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="808" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">★ 4.8 · $14</text>
+<text class="name" x="392" y="802" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">results/meta</text>
+<rect class="region" x="36" y="828" width="366" height="292" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<rect class="region" x="40" y="844" width="358" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M40 844 L398 1004 M398 844 L40 1004" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="48" y="928" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model render</text>
+<text class="name" x="392" y="854" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">results/thumb</text>
+</g>
+<rect class="frame" x="24" y="24" width="390" height="844" rx="8" fill="none" stroke="#9A9A92" stroke-width="2"/>
+<rect class="overflow" x="205" y="861" width="28" height="14" rx="7" fill="#FFFFFF" stroke="#9A9A92" stroke-width="1"/>
+<text class="overflow" x="219" y="872" text-anchor="middle" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">…</text>
+</svg>

@@ -1,0 +1,11 @@
+id: timer
+noun: Timer
+description: "The game clock in the app bar."
+ruling: "@ruling:timer"
+tokens: [timer-ink, timer-paused-ink]
+owners: [web/styles/timer.css, src/ios/Ninefold/Components/TimerLabel.swift, src/android/app/src/main/kotlin/components/TimerLabel.kt]
+implementations:
+  web: web/styles/timer.css
+  apple: src/ios/Ninefold/Components/TimerLabel.swift
+  android: src/android/app/src/main/kotlin/components/TimerLabel.kt
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"

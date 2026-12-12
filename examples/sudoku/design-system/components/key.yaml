@@ -1,0 +1,22 @@
+id: key
+noun: Keypad key
+description: "A digit key with the count of that digit still to place."
+ruling: "@ruling:keypad"
+tokens: [key-bg, key-ink, key-count-ink, key-done-ink, key-target, key-radius]
+owners: [web/styles/keypad.css, src/ios/Ninefold/Components/KeypadView.swift, src/android/app/src/main/kotlin/components/Keypad.kt]
+implementations:
+  web: web/styles/keypad.css
+  apple: src/ios/Ninefold/Components/KeypadView.swift
+  android: src/android/app/src/main/kotlin/components/Keypad.kt
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"
+variants:
+  - {id: open, description: "Digits still to place; the count shows under the digit.", tokens: [key-bg, key-ink, key-count-ink]}
+  - {id: done, description: "All nine placed; the digit greys out and the count goes.", tokens: [key-bg, key-done-ink]}
+contract:
+  properties:
+    digit: {type: integer, default: 1, minimum: 1}
+    remaining: {type: integer, default: 9, minimum: 0}
+  states:
+    done: {remaining: 0}
+  events:
+    press: [digit]

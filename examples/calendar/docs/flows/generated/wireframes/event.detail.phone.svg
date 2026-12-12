@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="441" height="900" viewBox="0 0 441 900" role="img" aria-label="Event — phone">
+<title>Event — phone</title>
+<rect class="card" x="0" y="0" width="441" height="900" fill="#FFFFFF"/>
+<rect class="region" x="38" y="38" width="365" height="48" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="51" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">app-bar</text>
+<text class="name" x="397" y="48" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">app-bar</text>
+<rect class="region" x="42" y="54" width="174.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="72" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Back</text>
+<text class="name" x="210.5" y="64" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">back</text>
+<rect class="region" x="224.5" y="54" width="174.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="232.5" y="72" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Edit</text>
+<text class="name" x="393" y="64" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">edit</text>
+<defs><clipPath id="sb-clip"><rect x="38" y="94" width="365" height="768"/></clipPath></defs>
+<g clip-path="url(#sb-clip)">
+<rect class="region" x="38" y="94" width="365" height="220" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="107" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">summary</text>
+<text class="name" x="397" y="104" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">summary</text>
+<rect class="region" x="42" y="110" width="357" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="134" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Design review</text>
+<text class="name" x="393" y="120" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">title</text>
+<rect class="region" x="42" y="158" width="357" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="174" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Tue 9 March · 2:00 – 3:00 PM</text>
+<text class="name" x="393" y="168" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">when</text>
+<rect class="region" x="42" y="190" width="357" height="120" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="203" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">calendar</text>
+<text class="name" x="393" y="200" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendar</text>
+<rect class="region" x="46" y="206" width="12" height="100" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M46 206 L58 306 M58 206 L46 306" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="52" y="216" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendar/tag</text>
+<rect class="region" x="66" y="244" width="289" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="74" y="260" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Work</text>
+<text class="name" x="349" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendar/name</text>
+<rect class="region" x="363" y="244" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="name" x="389" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendar/count</text>
+<rect class="region" x="38" y="322" width="365" height="200" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<path class="placeholder" d="M38 322 L403 522 M403 322 L38 522" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="426" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Studio B</text>
+<text class="name" x="397" y="332" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">place</text>
+<rect class="region" x="38" y="530" width="365" height="220" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="543" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Invitees</text>
+<text class="name" x="397" y="540" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">invitees</text>
+<rect class="region" x="42" y="546" width="357" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="586" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Name · going</text>
+<rect class="region" x="42" y="626" width="357" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="666" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Name · going</text>
+<rect class="region" x="42" y="706" width="357" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="50" y="746" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Name · going</text>
+<rect class="region" x="38" y="758" width="365" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="774" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Alert 10 minutes before</text>
+<text class="name" x="397" y="768" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">alert</text>
+<rect class="region" x="38" y="790" width="365" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="806" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Notes</text>
+<text class="name" x="397" y="800" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">notes</text>
+<rect class="region" x="38" y="822" width="365" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
+<text class="label" x="46" y="846" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Delete event</text>
+<text class="name" x="397" y="832" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">delete</text>
+</g>
+<rect class="frame" x="24" y="24" width="393" height="852" rx="28" fill="none" stroke="#9A9A92" stroke-width="2"/>
+</svg>

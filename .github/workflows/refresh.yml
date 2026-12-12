@@ -1,0 +1,36 @@
+# Rebuilds uijig.com every six hours, so /news/ and /releases/ pick up the
+# tools' new blog posts and releases (scripts/feeds.mjs reads them at build
+# time) without waiting for a merge here.
+#
+# It POSTs to a Cloudflare Workers Builds deploy hook for `main` (Workers &
+# Pages > ui-jig > Settings > Builds > Deploy Hooks), stored as the
+# repository secret CLOUDFLARE_DEPLOY_HOOK. The hook's URL is its only
+# credential. Until the secret exists the run only prints a notice.
+name: Refresh feeds
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: refresh-feeds
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the Cloudflare build of main
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::CLOUDFLARE_DEPLOY_HOOK is not set; nothing to trigger (see the comment at the top of refresh.yml)"
+            exit 0
+          fi
+          curl -fsS --retry 3 --retry-all-errors -X POST "$HOOK" -o /dev/null
+          echo "Triggered a build of main"

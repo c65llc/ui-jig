@@ -1,0 +1,13 @@
+id: view-switcher
+noun: View switcher
+description: "The segmented Year · Month · Week · Day control in the calendar, and Planned's Today · Week · Later in tasks."
+ruling: "@ruling:view-switcher"
+tokens:
+  - view-switcher-bg
+  - view-switcher-thumb
+  - view-switcher-label
+  - view-switcher-radius
+  - view-switcher-target
+# Calendar and Tasks read this component as a default; each names its own
+# owners and implementations in its components/<id>.yaml.
+shared: true

@@ -1,0 +1,37 @@
+version: 1
+content: docs/design
+platforms:
+  web:
+    label: Web
+appearances: [light, dark]
+ids:
+  defect:
+    prefix: "D-"
+    width: 3
+  pass:
+    width: 3
+rulings:
+  owners: [os, system, split]
+  required: [noun, owner, cells, assertion]
+defects:
+  severities: [blocking, polish, future]
+  classes:
+    unruled:
+      owes:
+        anyOf: [amendment]
+    unseen:
+      owes:
+        anyOf: [gate]
+gates:
+  hoardstone:
+    run: node checks/hoardstone.mjs
+    checks:
+      - button-target
+      - card-opens-model
+      - sale-price
+      - filter-placement
+      - add-opens-bag
+      - viewer-modes
+evidence:
+  store:
+    backend: lfs

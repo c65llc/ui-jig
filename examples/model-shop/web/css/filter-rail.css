@@ -1,0 +1,10 @@
+/* The filter rail component: owns the filter-rail-* tokens. On a phone the
+   rail is hidden and the same groups open in the filters sheet. */
+.filter-rail { display: none; }
+.filter-group { border-bottom: 1px solid var(--border); padding: var(--gap-sm) 0; }
+.filter-group summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--gap-sm); margin-bottom: var(--gap-md); }
+.chip { min-height: 32px; padding: 0 12px; border: 1px solid var(--accent); border-radius: var(--radius-pill); background: var(--filter-rail-chip); color: var(--ink); font: inherit; font-size: var(--text-caption); cursor: pointer; }
+@media (min-width: 900px) {
+  .filter-rail { display: block; align-self: start; position: sticky; top: 96px; width: var(--filter-rail-width); padding: var(--gap-sm) var(--gap-md); border-radius: var(--radius-lg); background: var(--filter-rail-bg); }
+}

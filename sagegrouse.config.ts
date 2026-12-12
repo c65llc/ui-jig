@@ -12,6 +12,11 @@ export const walkthroughs = {
   schema: z.object({ title: text, description: text, order: z.number().int().positive() }),
 };
 
+export const news = {
+  location: 'content/news',
+  schema: z.object({ title: text, description: text, date: z.coerce.date() }),
+};
+
 export const tools = {
   location: 'content/tools',
   schema: z.object({
@@ -29,6 +34,7 @@ export default defineConfig({
   contentTypes: {
     home: { ...home, stages: [] },
     walkthroughs: { ...walkthroughs, stages: [] },
+    news: { ...news, stages: [] },
     tools: { ...tools, stages: [] },
   },
   adapters: [],

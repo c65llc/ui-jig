@@ -1,0 +1,9 @@
+id: viewer
+noun: 3D viewer
+description: "The turntable stage with its view modes, slice and scale reference."
+ruling: "@ruling:model-viewer"
+tokens: [viewer-stage, viewer-radius, viewer-control-target]
+owners: [web/css/viewer.css]
+implementations:
+  web: web/css/viewer.css
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"

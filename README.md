@@ -18,6 +18,18 @@ Sagegrouse validates `content/home`, `content/tools`, and `content/walkthroughs`
 
 The [checkout example](examples/checkout/) includes all three tool configs, generated files, and a runnable regression gate. The [Greenhouse example](examples/greenhouse/) is the larger project behind the screenshot walkthrough: a design system with components, three themed screens and two flows, and rulings enforced by a gate.
 
+## Examples, live demos and walkthrough screenshots
+
+Each example lives in `examples/<name>/`: the tools' configs and records, and, in `web/`, its own runnable app. `pnpm build` serves that app at `/example/<name>/`, offers the folder as `/<name>-example.tar.gz`, and writes the project as one JSON document at `/demos/<name>.json`, which the Starboard, Gantry and Airframe web apps open with `?demo=<name>`.
+
+A walkthrough's screenshots are replayed from `content/walkthroughs/<article>/tour.yaml` by `scripts/tours/capture.mjs`, so they can be taken again whenever a tool's UI or an example changes. See [scripts/tours/README.md](scripts/tours/README.md).
+
+## News and release history
+
+`/news/` lists UI Jig's own posts (`content/news/<slug>/index.md`: title, description, date) together with every article from the tools' blogs, which it reads from each tool site's `/blog/rss.xml` at build time; a tool's article links to its own site. `/releases/` lists every tool's published GitHub releases in one timeline, each linking to the release on GitHub. They come from the GitHub API (with `GITHUB_TOKEN` when the build has one) or, failing that, the tool site's `/releases/rss.xml`. Both pages have feeds, `/news/rss.xml` and `/releases/rss.xml`. A feed that cannot be read is left out with a warning, so the build never fails on another site; `scripts/feeds.mjs` does the reading and `pnpm test` tests it.
+
+Because the lists are read at build time, [`refresh.yml`](.github/workflows/refresh.yml) rebuilds the site every six hours through a Cloudflare deploy hook (the `CLOUDFLARE_DEPLOY_HOOK` repository secret).
+
 ## Suite icons
 
 [UI Jig's icon](public/assets/ui-jig-icon.svg) uses a right-angle fixture and a square workpiece. UI Jig uses mist for the suite mark. Each tool has its own accent and a glyph that is recognizable by silhouette.

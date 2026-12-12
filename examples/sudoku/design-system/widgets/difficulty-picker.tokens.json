@@ -1,0 +1,113 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "widget": "difficulty-picker"
+    }
+  },
+  "difficulty-picker": {
+    "easy": {
+      "surface": {
+        "$type": "color",
+        "$value": "{chip-bg}",
+        "$description": "The surface of region easy in widget difficulty-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "difficulty-picker",
+            "component": "chip"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{chip-ink}",
+        "$description": "The text of region easy in widget difficulty-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "difficulty-picker",
+            "component": "chip"
+          }
+        }
+      }
+    },
+    "medium": {
+      "surface": {
+        "$type": "color",
+        "$value": "{chip-on-bg}",
+        "$description": "The surface of region medium in widget difficulty-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "difficulty-picker",
+            "component": "chip"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{chip-on-ink}",
+        "$description": "The text of region medium in widget difficulty-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "difficulty-picker",
+            "component": "chip"
+          }
+        }
+      }
+    },
+    "hard": {
+      "surface": {
+        "$type": "color",
+        "$value": "{chip-bg}",
+        "$description": "The surface of region hard in widget difficulty-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "difficulty-picker",
+            "component": "chip"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{chip-ink}",
+        "$description": "The text of region hard in widget difficulty-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "difficulty-picker",
+            "component": "chip"
+          }
+        }
+      }
+    },
+    "expert": {
+      "surface": {
+        "$type": "color",
+        "$value": "{chip-bg}",
+        "$description": "The surface of region expert in widget difficulty-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "difficulty-picker",
+            "component": "chip"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{chip-ink}",
+        "$description": "The text of region expert in widget difficulty-picker.",
+        "$extensions": {
+          "com.c65llc.airframe": {
+            "tier": "component",
+            "widget": "difficulty-picker",
+            "component": "chip"
+          }
+        }
+      }
+    }
+  }
+}

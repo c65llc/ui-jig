@@ -1,0 +1,44 @@
+version: 1
+content: docs/design
+platforms:
+  ios:
+    label: iOS
+    tests: ["src/ios/NinefoldTests/**/*.swift"]
+  android:
+    label: Android
+    tests: ["src/android/app/src/test/**/*.kt"]
+  web:
+    label: Web
+    tests: ["web/tests/**/*.js"]
+appearances: [light, dark]
+ids:
+  defect:
+    prefix: "D-"
+    width: 3
+  pass:
+    width: 3
+rulings:
+  owners: [os, system, split]
+  required: [noun, owner, cells, assertion]
+defects:
+  severities: [blocking, polish, future]
+  classes:
+    unruled:
+      owes:
+        anyOf: [amendment]
+    unseen:
+      owes:
+        anyOf: [gate]
+    residue:
+      owes:
+        anyOf: [gate, assertion]
+gates:
+  ninefold:
+    run: node checks/ninefold.mjs
+    checks: [key-target, paused-hides-board, no-literal-colour]
+  fidelity:
+    run: gantry fidelity
+    checks: [perceptual, structural]
+evidence:
+  store:
+    backend: git

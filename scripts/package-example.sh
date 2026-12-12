@@ -1,11 +1,19 @@
 #!/bin/sh
+# Packages every example in examples/ for the site, after astro build:
+#   dist/example/<name>/       the example's runnable app (its web/ folder)
+#   dist/<name>-example.tar.gz the whole example, to download
+#   dist/demos/<name>.json     the project, as the tools' apps open it with ?demo=<name>
 set -eu
 
-mkdir -p dist/example/checkout
-cp -R examples/checkout/web/. dist/example/checkout/
-cp examples/checkout/docs/flows/generated/wireframes/checkout.cart.web-narrow.svg dist/example/checkout/cart-wireframe.svg
-COPYFILE_DISABLE=1 tar -czf dist/checkout-example.tar.gz -C examples checkout
+mkdir -p dist/example dist/demos
+for dir in examples/*/; do
+  name=$(basename "$dir")
+  if [ -d "$dir/web" ]; then
+    mkdir -p "dist/example/$name"
+    cp -R "$dir/web/." "dist/example/$name/"
+  fi
+  COPYFILE_DISABLE=1 tar -czf "dist/$name-example.tar.gz" -C examples "$name"
+  node scripts/bundle-demo.mjs "$dir" > "dist/demos/$name.json"
+done
 
-mkdir -p dist/example/greenhouse
-cp -R examples/greenhouse/web/. dist/example/greenhouse/
-COPYFILE_DISABLE=1 tar -czf dist/greenhouse-example.tar.gz -C examples greenhouse
+cp examples/checkout/docs/flows/generated/wireframes/checkout.cart.web-narrow.svg dist/example/checkout/cart-wireframe.svg

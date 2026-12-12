@@ -1,0 +1,549 @@
+screens:
+  home.start:
+    title: Start
+    area: home
+    purpose: Pick up the game in progress, or choose a difficulty and start a new one.
+    presentation: root
+    states: [first-run, game-in-progress]
+    files:
+      ios: [src/ios/Ninefold/Screens/HomeView.swift]
+      android: [src/android/app/src/main/kotlin/screens/HomeScreen.kt]
+      web: [web/screens/home.js]
+    comp:
+      web-narrow: docs/flows/comps/home.start.web-narrow.png
+      web-wide: docs/flows/comps/home.start.web-wide.png
+    layout:
+      - region: app-bar
+        kind: bar
+        justify: end
+        children:
+          - {region: stats, kind: action, label: Statistics, to: home.stats}
+          - {region: settings, kind: action, label: Settings, to: settings.main}
+      - region: hero
+        kind: column
+        align: center
+        gap: 8
+        children:
+          - {region: logo, kind: media, label: Ninefold mark}
+          - {region: name, kind: header, label: Ninefold}
+          - {region: tagline, kind: text, label: "Nine rows, nine columns, nine boxes. One answer."}
+      - {region: continue, kind: card, label: 'Continue · Medium · 4:12', to: play.board}
+      - region: new
+        kind: section
+        gap: 12
+        children:
+          - {region: difficulty, widget: difficulty-picker}
+          - {region: start, kind: primary-action, label: Start, to: play.board}
+      - {region: daily, kind: card, label: Daily puzzle · today, to: play.board}
+      - region: how-to
+        kind: action
+        label: How to play
+        to: help.how-to
+        platformNote: iOS and Android teach the rules in a first-run tour over the board instead of a page.
+  home.stats:
+    title: Statistics
+    area: home
+    purpose: Games played, solved, best time and streak for each difficulty.
+    presentation: push
+    status:
+      ios: shipped
+      android: proposed
+      web: shipped
+    states: [empty]
+    files:
+      ios: [src/ios/Ninefold/Screens/StatsView.swift]
+      android: [src/android/app/src/main/kotlin/screens/StatsScreen.kt]
+      web: [web/screens/stats.js]
+    comp:
+      web-narrow: docs/flows/comps/home.stats.web-narrow.png
+      web-wide: docs/flows/comps/home.stats.web-wide.png
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: back, kind: action, label: Back, to: home.start}
+          - {region: title, kind: header, label: Statistics}
+      - region: levels
+        kind: grid
+        columns: 1
+        gap: 12
+        children:
+          - {region: easy, widget: level-stats}
+          - region: medium
+            widget: level-stats
+            set:
+              level: {label: Medium}
+          - region: hard
+            widget: level-stats
+            set:
+              level: {label: Hard}
+          - region: expert
+            widget: level-stats
+            set:
+              level: {label: Expert}
+    layouts:
+      web-wide:
+        - region: app-bar
+          kind: bar
+          children:
+            - {region: back, kind: action, label: Back, to: home.start}
+            - {region: title, kind: header, label: Statistics}
+        - region: levels
+          kind: grid
+          columns: 2
+          padding: 24
+          gap: 16
+          children:
+            - {region: easy, widget: level-stats}
+            - region: medium
+              widget: level-stats
+              set:
+                level: {label: Medium}
+            - region: hard
+              widget: level-stats
+              set:
+                level: {label: Hard}
+            - region: expert
+              widget: level-stats
+              set:
+                level: {label: Expert}
+  play.board:
+    title: Board
+    area: play
+    purpose: Solve the puzzle by choosing a cell and then a digit, with notes, undo and hints to hand.
+    presentation: push
+    states: [notes-on, conflict, hint, paused]
+    files:
+      ios: [src/ios/Ninefold/Screens/BoardView.swift]
+      android: [src/android/app/src/main/kotlin/screens/BoardScreen.kt]
+      web: [web/screens/board.js]
+    comp:
+      web-narrow: docs/flows/comps/play.board.web-narrow.png
+      web-wide: docs/flows/comps/play.board.web-wide.png
+    layout:
+      - region: app-bar
+        kind: bar
+        align: center
+        children:
+          - {region: back, kind: action, label: Home, to: home.start}
+          - {region: title, kind: header, label: Medium}
+          - {region: timer, kind: text, label: "4:12"}
+          - {region: pause, kind: action, label: Pause, to: play.pause}
+      - {region: board, widget: board}
+      - region: status
+        kind: row
+        justify: space-between
+        children:
+          - {region: mistakes, kind: text, label: Mistakes 0}
+          - {region: hints, kind: text, label: Hints 0}
+      - {region: message, kind: banner, label: Only 8 fits row 3 column 2, status: shipped}
+      - {region: tools, widget: tool-row}
+      - {region: keypad, widget: keypad}
+    layouts:
+      web-wide:
+        - region: app-bar
+          kind: bar
+          align: center
+          children:
+            - {region: back, kind: action, label: Home, to: home.start}
+            - {region: title, kind: header, label: Medium}
+            - {region: timer, kind: text, label: "4:12"}
+            - {region: pause, kind: action, label: Pause, to: play.pause}
+        - region: play
+          kind: split
+          padding: 24
+          gap: 32
+          children:
+            - {region: board, widget: board, width: 3/5}
+            - region: controls
+              kind: column
+              gap: 16
+              children:
+                - region: status
+                  kind: row
+                  justify: space-between
+                  children:
+                    - {region: mistakes, kind: text, label: Mistakes 0}
+                    - {region: hints, kind: text, label: Hints 0}
+                - {region: message, kind: banner, label: Only 8 fits row 3 column 2}
+                - {region: tools, widget: tool-row}
+                - {region: keypad, widget: keypad-block}
+  play.pause:
+    title: Paused
+    area: play
+    purpose: Stop the clock and hide the board; resume, restart or leave.
+    presentation: sheet
+    files:
+      ios: [src/ios/Ninefold/Screens/PauseView.swift]
+      android: [src/android/app/src/main/kotlin/screens/PauseScreen.kt]
+      web: [web/screens/pause.js]
+    comp:
+      web-narrow: docs/flows/comps/play.pause.web-narrow.png
+      web-wide: docs/flows/comps/play.pause.web-wide.png
+    layout:
+      - {region: title, kind: header, label: Paused}
+      - {region: summary, kind: text, label: 'Medium · 4:12 · 0 mistakes'}
+      - {region: resume, kind: primary-action, label: Resume, to: play.board}
+      - {region: restart, kind: action, label: Restart this puzzle, to: play.board}
+      - {region: new-game, kind: action, label: New game, to: home.start}
+      - {region: settings, kind: action, label: Settings, to: settings.main}
+  play.solved:
+    title: Solved
+    area: play
+    purpose: Celebrate the last digit, show the time against the best, and offer the next puzzle.
+    presentation: dialog
+    files:
+      ios: [src/ios/Ninefold/Screens/SolvedView.swift]
+      android: [src/android/app/src/main/kotlin/screens/SolvedScreen.kt]
+      web: [web/screens/solved.js]
+    comp:
+      web-narrow: docs/flows/comps/play.solved.web-narrow.png
+      web-wide: docs/flows/comps/play.solved.web-wide.png
+    layout:
+      - {region: title, kind: header, label: Solved}
+      - {region: time, kind: header, label: "6:24"}
+      - {region: best-badge, kind: banner, label: New best time}
+      - region: stats
+        kind: grid
+        columns: 3
+        gap: 8
+        children:
+          - {region: mistakes, widget: stat-tile}
+          - region: hints
+            widget: stat-tile
+            set:
+              value: {label: "0"}
+              caption: {label: Hints}
+          - region: best
+            widget: stat-tile
+            set:
+              value: {label: "6:24"}
+              caption: {label: Best}
+      - {region: new-game, kind: primary-action, label: Next puzzle, to: play.board}
+      - {region: share, kind: action, label: Share}
+      - {region: home, kind: action, label: Home, to: home.start}
+  settings.main:
+    title: Settings
+    area: settings
+    purpose: Appearance, board size and the assists a player can turn off.
+    presentation: push
+    files:
+      ios: [src/ios/Ninefold/Screens/SettingsView.swift]
+      android: [src/android/app/src/main/kotlin/screens/SettingsScreen.kt]
+      web: [web/screens/settings.js]
+    comp:
+      web-narrow: docs/flows/comps/settings.main.web-narrow.png
+      web-wide: docs/flows/comps/settings.main.web-wide.png
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: back, kind: action, label: Back, to: home.start}
+          - {region: title, kind: header, label: Settings}
+      - region: look
+        kind: section
+        children:
+          - {region: appearance, kind: field, label: Appearance · Auto / Light / Dark}
+          - {region: density, kind: field, label: Board size · Compact / Standard / Large}
+      - region: assists
+        kind: section
+        children:
+          - {region: highlight-peers, kind: field, label: "Highlight row, column and box"}
+          - {region: show-conflicts, kind: field, label: Show conflicts}
+          - {region: auto-clear-notes, kind: field, label: Clear notes automatically}
+          - {region: show-timer, kind: field, label: Show the timer}
+          - {region: haptics, kind: field, label: Haptics, status: proposed}
+  help.how-to:
+    title: How to play
+    area: help
+    purpose: The three rules and the keyboard controls, for a first-time player on the web.
+    presentation: route
+    platforms: [web]
+    platformNote: The phone apps teach the rules in a first-run tour over the board.
+    files:
+      web: [web/screens/how-to.js]
+    comp:
+      web-narrow: docs/flows/comps/help.how-to.web-narrow.png
+      web-wide: docs/flows/comps/help.how-to.web-wide.png
+    layout:
+      - region: app-bar
+        kind: bar
+        children:
+          - {region: back, kind: action, label: Home, to: home.start}
+          - {region: title, kind: header, label: How to play}
+      - region: rules
+        kind: scroll
+        gap: 12
+        children:
+          - {region: rows, kind: card, label: Fill every row}
+          - {region: columns, kind: card, label: Every column too}
+          - {region: boxes, kind: card, label: And every box}
+          - {region: notes, kind: card, label: Pencil in what might fit}
+      - {region: keys, kind: list, label: Keyboard shortcuts}
+      - {region: play, kind: primary-action, label: Play, to: home.start}
+widgets:
+  board:
+    title: Board
+    purpose: The nine 3×3 boxes, drawn on the board's frame colour so the box lines read heavier than the cell lines.
+    layout:
+      - region: grid
+        kind: grid
+        columns: 3
+        padding: 2
+        gap: 2
+        style: {surface: board-frame, radius: board-radius}
+        children:
+          - {region: box-1, kind: card, label: 3×3 box, style: {surface: cell-bg}}
+          - {region: box-2, kind: card, label: 3×3 box, style: {surface: cell-bg}}
+          - {region: box-3, kind: card, label: 3×3 box, style: {surface: cell-bg}}
+          - {region: box-4, kind: card, label: 3×3 box, style: {surface: cell-bg}}
+          - region: box-5
+            kind: card
+            label: Selected cell
+            style:
+              surface: cell-selected-bg
+              text: cell-entry-ink
+          - {region: box-6, kind: card, label: 3×3 box, style: {surface: cell-bg}}
+          - {region: box-7, kind: card, label: 3×3 box, style: {surface: cell-bg}}
+          - {region: box-8, kind: card, label: 3×3 box, style: {surface: cell-bg}}
+          - {region: box-9, kind: card, label: 3×3 box, style: {surface: cell-bg}}
+  difficulty-picker:
+    title: Difficulty picker
+    purpose: Four mutually exclusive choices; the chosen one is filled.
+    tokens: difficulty-picker
+    layout:
+      - region: choices
+        kind: row
+        gap: 6
+        children:
+          - region: easy
+            kind: action
+            label: Easy
+            style:
+              surface: difficulty-picker-easy-surface
+              text: difficulty-picker-easy-text
+          - region: medium
+            kind: action
+            label: Medium
+            style:
+              surface: difficulty-picker-medium-surface
+              text: difficulty-picker-medium-text
+          - region: hard
+            kind: action
+            label: Hard
+            style:
+              surface: difficulty-picker-hard-surface
+              text: difficulty-picker-hard-text
+          - region: expert
+            kind: action
+            label: Expert
+            style:
+              surface: difficulty-picker-expert-surface
+              text: difficulty-picker-expert-text
+  keypad:
+    title: Keypad
+    purpose: The digits 1 to 9 in one row under the board, each with how many are left to place.
+    layout:
+      - region: keys
+        kind: grid
+        columns: 9
+        gap: 4
+        children:
+          - region: key-1
+            kind: action
+            label: "1"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-2
+            kind: action
+            label: "2"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-3
+            kind: action
+            label: "3"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-4
+            kind: action
+            label: "4"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-5
+            kind: action
+            label: "5"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-6
+            kind: action
+            label: "6"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-7
+            kind: action
+            label: "7"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-8
+            kind: action
+            label: "8"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-9
+            kind: action
+            label: "9"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+  keypad-block:
+    title: Keypad block
+    purpose: The same nine keys as a 3×3 block, beside the board on a wide screen.
+    layout:
+      - region: keys
+        kind: grid
+        columns: 3
+        gap: 8
+        children:
+          - region: key-1
+            kind: action
+            label: "1"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-2
+            kind: action
+            label: "2"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-3
+            kind: action
+            label: "3"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-4
+            kind: action
+            label: "4"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-5
+            kind: action
+            label: "5"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-6
+            kind: action
+            label: "6"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-7
+            kind: action
+            label: "7"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-8
+            kind: action
+            label: "8"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+          - region: key-9
+            kind: action
+            label: "9"
+            style:
+              surface: key-bg
+              text: key-ink
+              radius: key-radius
+  tool-row:
+    title: Tool row
+    purpose: Undo, erase, notes and hint; notes stays filled while it is on.
+    tokens: tool-row
+    layout:
+      - region: tools
+        kind: row
+        gap: 4
+        children:
+          - {region: undo, kind: action, label: Undo, style: {text: tool-row-undo-text}}
+          - {region: erase, kind: action, label: Erase, style: {text: tool-row-erase-text}}
+          - region: notes
+            kind: action
+            label: Notes
+            style:
+              surface: tool-row-notes-surface
+              text: tool-row-notes-text
+          - {region: hint, kind: action, label: Hint, style: {text: tool-row-hint-text}}
+  stat-tile:
+    title: Stat tile
+    purpose: One number and what it counts.
+    layout:
+      - region: tile
+        kind: column
+        padding: 8
+        style: {surface: surface-raised}
+        children:
+          - {region: value, kind: header, label: "0"}
+          - {region: caption, kind: text, label: Mistakes, style: {text: ink-muted}}
+  level-stats:
+    title: Level statistics
+    purpose: One difficulty's played, solved, best and streak.
+    layout:
+      - region: card
+        kind: section
+        padding: 12
+        style: {surface: surface-raised}
+        children:
+          - {region: level, kind: header, label: Easy}
+          - region: figures
+            kind: grid
+            columns: 4
+            children:
+              - region: played
+                widget: stat-tile
+                set:
+                  value: {label: "31"}
+                  caption: {label: Played}
+              - region: solved
+                widget: stat-tile
+                set:
+                  value: {label: 97%}
+                  caption: {label: Solved}
+              - region: best
+                widget: stat-tile
+                set:
+                  value: {label: "3:32"}
+                  caption: {label: Best}
+              - region: streak
+                widget: stat-tile
+                set:
+                  value: {label: "9"}
+                  caption: {label: Streak}

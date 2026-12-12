@@ -1,0 +1,18 @@
+/* Almanac's date badge (components/date-badge.yaml): today is filled with
+   the accent, the selected day is veiled (rulings: today). */
+
+.date-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--date-badge-size);
+  height: var(--date-badge-size);
+  padding: 0 2px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.date-badge--sm { min-width: 20px; height: 20px; font-size: var(--text-xs); }
+.date-badge[data-selected="true"] { background: var(--date-badge-selected-bg); color: var(--accent); font-weight: var(--weight-strong); }
+.date-badge[data-today="true"] { background: var(--date-badge-today-bg); color: var(--date-badge-today-ink); font-weight: var(--weight-strong); }
+.date-badge[data-muted="true"] { color: var(--ink-faint); }

@@ -1,0 +1,10 @@
+id: color-tag
+noun: Colour tag
+description: "The dot that says which calendar an event, or which list a task, belongs to."
+ruling: "@ruling:colour-tags"
+tokens:
+  - color-tag-size
+  - color-tag-ring
+# Calendar and Tasks read this component as a default; each names its own
+# owners and implementations in its components/<id>.yaml.
+shared: true

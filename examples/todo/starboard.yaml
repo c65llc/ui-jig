@@ -1,0 +1,42 @@
+# Almanac Tasks: one to-do app on macOS, iOS and iPadOS, Android and
+# Windows. Each platform's screen files are under src/<platform>/; the
+# runnable demo in web/ draws the app as each of them would.
+version: 1
+platforms:
+  macos:
+    formFactors: [desktop]
+    roots: [src/macos]
+    screenFiles: ["**/*View.swift", "**/*Window.swift"]
+  ios:
+    formFactors: [phone, tablet]
+    roots: [src/ios]
+    screenFiles: ["**/*View.swift"]
+  android:
+    formFactors: [phone, tablet]
+    roots: [src/android/app]
+    screenFiles: ["**/*Screen.kt"]
+  windows:
+    formFactors: [desktop]
+    roots: [src/windows]
+    screenFiles: ["**/*Page.xaml", "**/*Window.xaml"]
+formFactors:
+  phone:
+    width: 393
+    height: 852
+  desktop:
+    width: 1280
+    height: 820
+areas: [lists, tasks, settings]
+design:
+  path: .
+  tokens:
+    surface: surface-raised
+    spacing: gap-sm
+    radius: radius-sm
+    font: font-sans
+    text-size: text-sm
+extends:
+  name: almanac
+  repo: .
+  commit: df66591d3ebade2712c194748750d67b02a1ffa3
+  path: examples/almanac-design

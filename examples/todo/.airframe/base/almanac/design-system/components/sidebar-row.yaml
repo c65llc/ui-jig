@@ -1,0 +1,13 @@
+id: sidebar-row
+noun: Sidebar row
+description: "A calendar or a task list in the desktop source list, with its colour tag and count."
+ruling: "@ruling:navigation"
+tokens:
+  - sidebar-row-bg-selected
+  - sidebar-row-label
+  - sidebar-row-count
+  - sidebar-row-radius
+  - sidebar-row-target
+# Calendar and Tasks read this component as a default; each names its own
+# owners and implementations in its components/<id>.yaml.
+shared: true

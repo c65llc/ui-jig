@@ -1,0 +1,9 @@
+id: model-card
+noun: Model card
+description: "One model in a grid or shelf: render, name, sculptor, rating and price."
+ruling: "@ruling:model-card"
+tokens: [model-card-bg, model-card-border, model-card-radius, model-card-title]
+owners: [web/css/model-card.css]
+implementations:
+  web: web/css/model-card.css
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"

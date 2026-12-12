@@ -1,0 +1,14 @@
+id: tool
+noun: Tool
+description: "Undo, erase, notes or hint: an icon over a label; notes can be on."
+ruling: "@ruling:tool-row"
+tokens: [tool-ink, tool-on-bg, tool-on-ink, tool-target, tool-row-undo-text, tool-row-erase-text, tool-row-notes-surface, tool-row-notes-text, tool-row-hint-text]
+owners: [web/styles/tools.css, src/ios/Ninefold/Components/ToolRow.swift, src/android/app/src/main/kotlin/components/ToolRow.kt]
+implementations:
+  web: web/styles/tools.css
+  apple: src/ios/Ninefold/Components/ToolRow.swift
+  android: src/android/app/src/main/kotlin/components/ToolRow.kt
+  json: "n/a: the JSON contract carries tokens for Starboard; it draws no components"
+variants:
+  - {id: plain, description: "Undo, erase and hint.", tokens: [tool-ink, tool-target]}
+  - {id: toggle, description: "Notes; filled while on.", tokens: [tool-on-bg, tool-on-ink, tool-target]}

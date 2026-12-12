@@ -1,0 +1,25 @@
+# Hoardstone: an invented web shop selling 3D models to print at home and
+# play at the table. One platform, the web, drawn at two form factors: the
+# phone-sized web-narrow (the default layouts) and the desktop web-wide
+# (overrides under each screen's layouts).
+version: 1
+platforms:
+  web:
+    formFactors: [web-narrow, web-wide]
+    roots: [web/views]
+    screenFiles: ["*.js"]
+vocabularies:
+  requires:
+    file: web/data/capabilities.json
+    select: .capabilities[].name
+areas: [store, catalog, model, creator, bundle, cart, account]
+# The shop's own design system: the wireframes in the apps and from
+# `starboard render --theme` are drawn in its tokens.
+design:
+  path: .
+  tokens:
+    radius: radius-sm
+capture:
+  command: node checks/capture.mjs
+  dir: .starboard/captures
+  appearance: light

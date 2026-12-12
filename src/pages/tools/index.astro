@@ -7,7 +7,7 @@ const description = 'See what each UI Jig tool owns, what it checks, and how it 
 <Site title="Tools" {description}>
   <div class="wrap index-shell">
     <h1>Tools</h1>
-    <p class="lede">{description}</p>
+    <p class="lede">{description} <a href="/compare/">Compare UI Jig with other tools</a>.</p>
     <div class="guide-grid">
       {projects.map(({ id, data }) => (
         <a class="guide-card" href={`/tools/${id}/`}><h2>{data.title}</h2><p>{data.description}</p></a>
