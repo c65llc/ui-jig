@@ -1,0 +1,648 @@
+{
+  "midnight": {
+    "900": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#101e30"
+      },
+      "$description": "Midnight: the suite ground.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#17283c"
+      },
+      "$description": "Raised midnight panel.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "700": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#2c4258"
+      },
+      "$description": "Dark panels, borders and inline code ground.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "600": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#4b5a6e"
+      },
+      "$description": "Muted text on paper.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#d4dbe4"
+      },
+      "$description": "Borders on paper.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#f3f5f8"
+      },
+      "$description": "Paper: the light marketing ground.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "slate": {
+    "600": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#426479"
+      },
+      "$description": "Muted text on white.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "500": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#5d7a8e"
+      },
+      "$description": "Dark-scheme quiet chrome.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "400": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#7d93a3"
+      },
+      "$description": "Light-scheme quiet chrome.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "250": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#c5d1da"
+      },
+      "$description": "Light rules and borders.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#e6ecf0"
+      },
+      "$description": "Light raised panel.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "75": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#e9eef2"
+      },
+      "$description": "Near-white text on midnight.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#f5f7f8"
+      },
+      "$description": "Lightest panel: the light docs sidebar.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "mist": {
+    "300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#93a5b5"
+      },
+      "$description": "Muted text on midnight.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#c9d3dc"
+      },
+      "$description": "Secondary text on midnight; the suite mark.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "ember": {
+    "dark-low": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#3b2419"
+      },
+      "$description": "Airframe accent tint on midnight.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "dark-base": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#dd8554"
+      },
+      "$description": "Airframe accent on midnight.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "dark-high": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#f6d0b9"
+      },
+      "$description": "Airframe strong accent text on its tint, dark.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "dark-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#efa477"
+      },
+      "$description": "Airframe accent link text on midnight.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "light-low": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#fbe4d6"
+      },
+      "$description": "Airframe accent tint on white.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "card": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#d37649"
+      },
+      "$description": "Airframe tool rule on paper (uijig.com).",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "rust": {
+    "light-base": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#a34c28"
+      },
+      "$description": "Airframe accent and link text on white.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "light-high": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#6e3016"
+      },
+      "$description": "Airframe strong accent text on its tint, light.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "lagoon": {
+    "dark-low": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#0f3a3b"
+      },
+      "$description": "Starboard accent tint on midnight.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "sea": {
+    "dark-base": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#68dbc6"
+      },
+      "$description": "Starboard accent and link text on midnight.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "dark-high": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#c1f5e8"
+      },
+      "$description": "Starboard strong accent text on its tint, dark.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "light-low": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#d7f7ee"
+      },
+      "$description": "Starboard accent tint on white.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "light-base": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#087f70"
+      },
+      "$description": "Starboard accent and link text on white.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "light-high": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#065f54"
+      },
+      "$description": "Starboard strong accent text on its tint, light.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "card": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#328f80"
+      },
+      "$description": "Starboard tool rule on paper (uijig.com).",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "signal": {
+    "dark-low": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#1c3556"
+      },
+      "$description": "Gantry accent tint on midnight.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "dark-base": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#a9cbff"
+      },
+      "$description": "Gantry accent and link text on midnight.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "dark-high": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#dbe9ff"
+      },
+      "$description": "Gantry strong accent text on its tint, dark.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "light-low": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#dce9fb"
+      },
+      "$description": "Gantry accent tint on white.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "light-base": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#285e9c"
+      },
+      "$description": "Gantry accent and link text on white.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "light-high": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#1d4777"
+      },
+      "$description": "Gantry strong accent text on its tint, light.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "card": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#648bd2"
+      },
+      "$description": "Gantry tool rule on paper (uijig.com).",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "jig": {
+    "dark-low": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#3d2219"
+      },
+      "$description": "UI Jig accent tint on midnight.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "dark-base": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#f77b53"
+      },
+      "$description": "UI Jig accent on midnight and paper: buttons, the eyebrow square.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "dark-high": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#fdd3c4"
+      },
+      "$description": "UI Jig strong accent text on its tint, dark.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "dark-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#f9a083"
+      },
+      "$description": "UI Jig accent link text on midnight.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#ff966e"
+      },
+      "$description": "UI Jig button under the pointer.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "light-low": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#fde4da"
+      },
+      "$description": "UI Jig accent tint on white.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "light-base": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#a8401f"
+      },
+      "$description": "UI Jig accent and link text on white; focus rings on paper.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "light-high": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "hex": "#7d2f19"
+      },
+      "$description": "UI Jig strong accent text on its tint, light.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  },
+  "white": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "hex": "#ffffff"
+    },
+    "$description": "White.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "primitive"
+      }
+    }
+  },
+  "face": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Inter Variable",
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "JetBrains Mono Variable",
+        "JetBrains Mono",
+        "ui-monospace",
+        "monospace"
+      ],
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    }
+  }
+}

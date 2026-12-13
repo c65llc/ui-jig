@@ -1,0 +1,20 @@
+# site-design: the shared design system of the uijig marketing and docs
+# sites (uijig.com and the Starboard, Gantry and Airframe sites). Each
+# site's website/airframe.yaml extends this folder (path: site-design),
+# pinned at one commit, and overrides the four accent tokens with its own.
+# Separate from the apps' chrome (app-design in the Airframe repository):
+# the sites are branded, the apps are neutral.
+version: 1
+content: design-system
+modes:
+  # Dark is the base: the tool sites' docs and landing pages open on
+  # midnight, as Starlight does. uijig.com sets data-theme="light".
+  appearance: {values: [dark, light], base: dark, binding: runtime, web: {dark: ":root", light: [":root[data-theme='light']"]}}
+platforms:
+  web:
+    emit: [css, json]
+    out: {css: dist/site.tokens.css, json: dist/site.tokens.json}
+    options:
+      declarations:
+        base: {color-scheme: dark}
+        "appearance:light": {color-scheme: light}

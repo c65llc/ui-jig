@@ -1,7 +1,8 @@
 /dist/
-/node_modules/
+node_modules/
 /.astro/
 .DS_Store
 
 /.wrangler/
 /.tours/
+/.tools/

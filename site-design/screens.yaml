@@ -1,0 +1,149 @@
+# Shared widgets of the uijig sites (uijig.com and the Starboard, Gantry
+# and Airframe sites). A site's screens place them by id; what differs per
+# site (labels, which tool is current, the accent) is the site's own.
+widgets:
+  site-header:
+    title: Site header
+    purpose: The brand, the site navigation and the compact call to action, on every landing page.
+    layout:
+      - region: bar
+        kind: bar
+        style: {surface: site-ground, text: site-gray-1, border: site-gray-5}
+        children:
+          - {region: brand, kind: media, label: Tool mark and name}
+          - region: links
+            kind: nav
+            items:
+              - {label: Docs}
+              - {label: Blog}
+              - {label: Releases}
+              - {label: GitHub}
+          - region: start
+            kind: primary-action
+            label: Get started
+            style:
+              surface: site-accent
+              text: site-text-invert
+  site-hero:
+    title: Site hero
+    purpose: The opening of a landing page; one claim, one lede and the two ways in.
+    layout:
+      - region: hero
+        kind: section
+        style: {surface: site-ground, text: site-ink}
+        children:
+          - {region: eyebrow, kind: text, label: Tool category, style: {text: site-text-accent}}
+          - {region: claim, kind: header, label: The one-line claim}
+          - {region: lede, kind: text, label: What it does for you, style: {text: site-gray-2}}
+          - region: ways-in
+            kind: row
+            children:
+              - region: start
+                kind: primary-action
+                label: Get started
+                style:
+                  surface: site-accent
+                  text: site-text-invert
+              - {region: try, kind: action, label: Open the web app}
+          - {region: visual, kind: media, label: The product at work}
+  feature-grid:
+    title: Feature grid
+    purpose: What the tool does, as a grid of short cards.
+    layout:
+      - region: features
+        kind: grid
+        children:
+          - region: feature
+            kind: card
+            label: One capability
+            style:
+              surface: site-gray-6
+              text: site-gray-2
+              border: site-gray-5
+          - region: feature-2
+            kind: card
+            label: Another capability
+            style:
+              surface: site-gray-6
+              text: site-gray-2
+              border: site-gray-5
+          - region: feature-3
+            kind: card
+            label: A third capability
+            style:
+              surface: site-gray-6
+              text: site-gray-2
+              border: site-gray-5
+  related-tools:
+    title: Related tools
+    purpose: How this tool connects to the other two; the current tool is marked, the others link to their sites.
+    layout:
+      - region: relations
+        kind: section
+        style: {surface: site-ground, text: site-gray-1}
+        children:
+          - {region: heading, kind: header, label: How the toolkit connects}
+          - region: tools
+            kind: row
+            children:
+              - {region: airframe, kind: card, label: Airframe, style: {border: site-gray-5}}
+              - {region: starboard, kind: card, label: Starboard, style: {border: site-gray-5}}
+              - {region: gantry, kind: card, label: Gantry, style: {border: site-gray-5}}
+  desktop-download:
+    title: Desktop download
+    purpose: The desktop app for each platform and the command line install, from the latest release.
+    layout:
+      - region: download
+        kind: section
+        style: {surface: site-gray-6, text: site-gray-1, border: site-gray-5}
+        children:
+          - {region: heading, kind: header, label: Get the desktop app}
+          - region: platforms
+            kind: row
+            children:
+              - region: mac
+                kind: primary-action
+                label: macOS
+                style:
+                  surface: site-accent
+                  text: site-text-invert
+              - {region: windows, kind: action, label: Windows}
+              - {region: linux, kind: action, label: Linux}
+          - region: cli
+            kind: text
+            label: Install the command line tool
+            style:
+              text: site-gray-2
+  site-footer:
+    title: Site footer
+    purpose: The sibling tools' sites and the C65 credit, at the foot of every page (landing and docs).
+    layout:
+      - region: foot
+        kind: footer
+        style: {surface: site-ground, text: site-gray-3, border: site-gray-5}
+        children:
+          - {region: siblings, kind: list, label: The other two tools}
+          - {region: credit, kind: action, label: A C65 LLC project}
+  news-list:
+    title: News list
+    purpose: Blog posts and releases, newest first, each with its date and tool.
+    layout:
+      - region: items
+        kind: list
+        label: Title, date and summary
+        style:
+          surface: site-ground
+          text: site-gray-1
+          border: site-gray-5
+  social-card:
+    title: Social card
+    purpose: The 1200 by 630 preview image a link to the site shows (Open Graph); marketing material.
+    layout:
+      - region: card
+        kind: overlay
+        style: {surface: site-ground, text: site-ink}
+        children:
+          - {region: mark, kind: media, label: Tool mark}
+          - {region: name, kind: header, label: Tool name}
+          - {region: tagline, kind: text, label: Tagline, style: {text: site-gray-2}}
+          - {region: url, kind: text, label: Site address, style: {text: site-text-accent}}

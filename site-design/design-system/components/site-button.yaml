@@ -1,0 +1,11 @@
+id: site-button
+noun: Site button
+description: The landing pages' call-to-action button, in the site accent with text-invert on it; the compact variant sits in the header.
+ruling: "@ruling:site-button"
+tokens: [site-button-height, site-button-compact-height]
+variants:
+  - {id: standard, description: "The hero and section buttons.", tokens: [site-button-height]}
+  - {id: compact, description: "The header button.", tokens: [site-button-compact-height]}
+# Sites that extend this base read this component as a default and add
+# their own owners and implementations in their components/site-button.yaml.
+shared: true

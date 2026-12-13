@@ -1,0 +1,20 @@
+# Text contrast on the ground, in both appearances. These hold for every
+# site that extends this base, with its own accent: an accent that fails
+# fails that site's lint.
+- {id: ink-on-ground, kind: contrast, fg: site-ink, bg: site-ground, min: 4.5, forEach: [appearance]}
+- {id: gray-1-on-ground, kind: contrast, fg: site-gray-1, bg: site-ground, min: 4.5, forEach: [appearance]}
+- {id: gray-2-on-ground, kind: contrast, fg: site-gray-2, bg: site-ground, min: 4.5, forEach: [appearance]}
+- {id: gray-3-on-ground, kind: contrast, fg: site-gray-3, bg: site-ground, min: 4.5, forEach: [appearance]}
+- {id: gray-2-on-panel, kind: contrast, fg: site-gray-2, bg: site-gray-6, min: 4.5, forEach: [appearance]}
+- {id: gray-1-on-code, kind: contrast, fg: site-gray-1, bg: site-gray-5, min: 4.5, forEach: [appearance]}
+# The accent: link text, buttons (text-invert on the accent fill) and
+# badges (accent-high on accent-low).
+- {id: text-accent-on-ground, kind: contrast, fg: site-text-accent, bg: site-ground, min: 4.5, forEach: [appearance]}
+- {id: text-accent-on-panel, kind: contrast, fg: site-text-accent, bg: site-gray-6, min: 4.5, forEach: [appearance]}
+- {id: invert-on-accent, kind: contrast, fg: site-text-invert, bg: site-accent, min: 4.5, forEach: [appearance]}
+- {id: accent-high-on-low, kind: contrast, fg: site-accent-high, bg: site-accent-low, min: 4.5, forEach: [appearance]}
+# Paper (uijig.com, light only).
+- {id: muted-on-paper, kind: contrast, fg: site-paper-muted, bg: site-paper, min: 4.5}
+# A light section inside a dark landing page.
+- {id: section-ink-on-section, kind: contrast, fg: site-section-ink, bg: site-section, min: 4.5}
+- {id: section-accent-on-section, kind: contrast, fg: site-section-accent-text, bg: site-section, min: 4.5}

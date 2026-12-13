@@ -1,0 +1,58 @@
+{
+  "airframe": {
+    "dark": [
+      "ember.dark-low",
+      "ember.dark-base",
+      "ember.dark-high",
+      "ember.dark-text"
+    ],
+    "light": [
+      "ember.light-low",
+      "rust.light-base",
+      "rust.light-high",
+      "rust.light-base"
+    ]
+  },
+  "starboard": {
+    "dark": [
+      "lagoon.dark-low",
+      "sea.dark-base",
+      "sea.dark-high",
+      "sea.dark-base"
+    ],
+    "light": [
+      "sea.light-low",
+      "sea.light-base",
+      "sea.light-high",
+      "sea.light-high"
+    ]
+  },
+  "gantry": {
+    "dark": [
+      "signal.dark-low",
+      "signal.dark-base",
+      "signal.dark-high",
+      "signal.dark-base"
+    ],
+    "light": [
+      "signal.light-low",
+      "signal.light-base",
+      "signal.light-high",
+      "signal.light-base"
+    ]
+  },
+  "uijig": {
+    "dark": [
+      "jig.dark-low",
+      "jig.dark-base",
+      "jig.dark-high",
+      "jig.dark-text"
+    ],
+    "light": [
+      "jig.light-low",
+      "jig.light-base",
+      "jig.light-high",
+      "jig.light-base"
+    ]
+  }
+}

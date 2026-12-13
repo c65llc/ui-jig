@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright 2026 C65 LLC */
+
+/*
+ * The docs theme of every uijig tool site: the docs (Sagegrouse docs,
+ * Starlight's --sl-* variables) read the site-design tokens, which each
+ * site's own `airframe build` emits with its accent (website/airframe.yaml
+ * extends ui-jig's site-design). Dark is the default scheme, light is
+ * :root[data-theme="light"], as the tokens' appearance modes are, so the
+ * same mapping serves both. Every pair here is held to WCAG AA by site-design's
+ * invariants.
+ */
+
+/* Repeated for light: the docs theme sets its own light values on this
+ * selector, so the mapping has to match it to win. */
+:root,
+:root[data-theme='light'] {
+  --sl-font: var(--site-font-sans);
+  --sl-font-mono: var(--site-font-mono);
+
+  --sl-color-accent-low: var(--site-accent-low);
+  --sl-color-accent: var(--site-accent);
+  --sl-color-accent-high: var(--site-accent-high);
+  --sl-color-white: var(--site-ink);
+  --sl-color-gray-1: var(--site-gray-1);
+  --sl-color-gray-2: var(--site-gray-2);
+  --sl-color-gray-3: var(--site-gray-3);
+  --sl-color-gray-4: var(--site-gray-4);
+  --sl-color-gray-5: var(--site-gray-5);
+  --sl-color-gray-6: var(--site-gray-6);
+  --sl-color-gray-7: var(--site-gray-7);
+  --sl-color-black: var(--site-ground);
+  --sl-color-text-accent: var(--site-text-accent);
+  --sl-color-text-invert: var(--site-text-invert);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
