@@ -48,11 +48,19 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27'
-      - name: Install the tools
+      # Built from checkouts, not `go install`: the module proxy refuses to
+      # zip a repository with non-ASCII test fixture names (Airframe's).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {repository: c65llc/airframe, ref: "${{ env.AIRFRAME_REF }}", path: .tools/airframe, persist-credentials: false}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {repository: c65llc/starboard, ref: "${{ env.STARBOARD_REF }}", path: .tools/starboard, persist-credentials: false}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {repository: c65llc/gantry, ref: "${{ env.GANTRY_REF }}", path: .tools/gantry, persist-credentials: false}
+      - name: Build the tools
         run: |
-          go install github.com/c65llc/airframe/cmd/airframe@$AIRFRAME_REF
-          go install github.com/c65llc/starboard/cmd/starboard@$STARBOARD_REF
-          go install github.com/c65llc/gantry/cmd/gantry@$GANTRY_REF
+          mkdir -p "$RUNNER_TEMP/bin"
+          for t in airframe starboard gantry; do go build -C ".tools/$t" -o "$RUNNER_TEMP/bin/$t" "./cmd/$t"; done
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Lint site-design
         working-directory: site-design
         run: |
