@@ -15,6 +15,7 @@
     "./components/*": "./src/components/*",
     "./marks/*": "./src/marks/*",
     "./styles/*": "./src/styles/*",
+    "./social/*": "./src/social/*",
     "./head": "./src/head.ts"
   },
   "files": [
