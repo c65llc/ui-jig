@@ -34,12 +34,12 @@ The components that draw these widgets are in
 | `face` | Inter and JetBrains Mono |
 
 The roles a page reads are under `site-*`: `site-ground`, `site-ink`,
-`site-gray-1` to `site-gray-7`, `site-text-invert`, `site-paper*` and the
-four accent roles `site-accent-low`, `site-accent`, `site-accent-high`,
-`site-text-accent`. Dark is the base appearance (`:root`); light is
+`site-gray-1` to `site-gray-7`, `site-text-invert`, `site-paper*`, `site-section*` (a light band inside a dark landing page) and the
+accent roles `site-accent-low`, `site-accent`, `site-accent-high`,
+`site-text-accent` and `site-section-accent-text`. Dark is the base appearance (`:root`); light is
 `:root[data-theme='light']`.
 
-Only the four accent roles are `overridable`. A site overrides them with
+Only the five accent roles are `overridable`. A site overrides them with
 its own family, as [`site-accents.json`](site-accents.json) lists, in both
 appearances:
 
@@ -54,6 +54,7 @@ extends:
     - {token: site-accent, reason: Airframe's ember.}
     - {token: site-accent-high, reason: Airframe's ember.}
     - {token: site-text-accent, reason: Airframe's ember.}
+    - {token: site-section-accent-text, reason: Airframe's rust.}
 ```
 
 The invariants run in each site's own lint, with its accent, so an accent

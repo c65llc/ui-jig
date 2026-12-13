@@ -15,3 +15,6 @@
 - {id: accent-high-on-low, kind: contrast, fg: site-accent-high, bg: site-accent-low, min: 4.5, forEach: [appearance]}
 # Paper (uijig.com, light only).
 - {id: muted-on-paper, kind: contrast, fg: site-paper-muted, bg: site-paper, min: 4.5}
+# A light section inside a dark landing page.
+- {id: section-ink-on-section, kind: contrast, fg: site-section-ink, bg: site-section, min: 4.5}
+- {id: section-accent-on-section, kind: contrast, fg: site-section-accent-text, bg: site-section, min: 4.5}

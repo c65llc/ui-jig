@@ -130,6 +130,26 @@
         }
       }
     },
+    "section": {
+      "$type": "color",
+      "$value": "{slate.50}",
+      "$description": "A light section inside a dark landing page (both schemes).",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "section-ink": {
+      "$type": "color",
+      "$value": "{midnight.900}",
+      "$description": "Text on a light section.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
     "accent-low": {
       "$type": "color",
       "$value": "{jig.dark-low}",
@@ -167,6 +187,17 @@
       "$type": "color",
       "$value": "{jig.dark-text}",
       "$description": "Accent link text on the ground. Each site sets its own.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic",
+          "overridable": true
+        }
+      }
+    },
+    "section-accent-text": {
+      "$type": "color",
+      "$value": "{jig.light-base}",
+      "$description": "Accent text on a light section. Each site sets its own (its light-scheme accent text).",
       "$extensions": {
         "com.c65llc.airframe": {
           "tier": "semantic",

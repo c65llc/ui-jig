@@ -61,6 +61,9 @@
   --site-paper: var(--midnight-50);
   --site-paper-border: var(--midnight-200);
   --site-paper-muted: var(--midnight-600);
+  --site-section: var(--slate-50);
+  --site-section-accent-text: var(--jig-light-base);
+  --site-section-ink: var(--midnight-900);
   --site-text-accent: var(--jig-dark-text);
   --site-text-invert: var(--midnight-900);
   --slate-100: oklch(93.9683% 0.0084 236.5639);

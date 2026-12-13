@@ -825,6 +825,42 @@
         ]
       }
     },
+    "site-section": {
+      "type": "color",
+      "tier": "semantic",
+      "value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.974902,
+          0.002522,
+          228.78435
+        ]
+      }
+    },
+    "site-section-accent-text": {
+      "type": "color",
+      "tier": "semantic",
+      "value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.510067,
+          0.144517,
+          37.448921
+        ]
+      }
+    },
+    "site-section-ink": {
+      "type": "color",
+      "tier": "semantic",
+      "value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.232236,
+          0.040148,
+          255.247429
+        ]
+      }
+    },
     "site-text-accent": {
       "type": "color",
       "tier": "semantic",
