@@ -1,0 +1,91 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright 2026 C65 LLC
+//
+// The landing page's "Part of UI Jig" block: the three tools in the suite's
+// order (tokens, screens, rulings) with the hand-off between each, the
+// current tool marked (is-current, aria-current="page"), and a link to
+// uijig.com. Heading and intro are the current tool's (tools.ts). Each
+// tool's own colour appears only on its own card (ruling
+// site-related-tools).
+import { TOOLS, UIJIG, tool, type ToolId } from '../tools.ts';
+import airframe from '../marks/airframe-mark.svg';
+import starboard from '../marks/starboard-mark.svg';
+import gantry from '../marks/gantry-mark.svg';
+
+interface Props {
+  current: ToolId;
+}
+const { current } = Astro.props;
+const here = tool(current);
+const marks = { airframe, starboard, gantry };
+---
+<section class="suite-relations" aria-labelledby="relations-title">
+<div class="relation-heading">
+<div>
+<p class="kicker">Part of UI Jig</p>
+<h2 id="relations-title">{here.relations.heading}</h2>
+</div>
+<p>{here.relations.intro}</p>
+</div>
+<div class="relation-track">
+{TOOLS.map((t) => (
+  <>
+    <a class:list={['relation-card', t.id, { 'is-current': t.id === current }]} href={t.url} aria-current={t.id === current ? 'page' : undefined}>
+      <img src={marks[t.id].src} alt="" width="61" height="61">
+      <div>
+        <h3>{t.name} <span>↗</span></h3>
+        <strong>{t.card.strong}</strong>
+        <p>{t.card.line}</p>
+      </div>
+    </a>
+    {t.handoff && <div class="relation-arrow"><Fragment set:html={t.handoff} /><span>→</span></div>}
+  </>
+))}
+</div>
+<div class="relation-return">
+<span>← Gantry’s rulings guide the design system</span>
+</div>
+<a class="suite-link" href={UIJIG.url}>Explore the connected workflow on UI Jig <span>↗</span>
+</a>
+</section>
+<style>
+.suite-relations{padding:48px 64px 35px;background:var(--slate-50);color:var(--midnight-900)}
+.relation-heading{display:flex;justify-content:space-between;align-items:end;gap:50px;margin-bottom:27px}
+.relation-heading .kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#4a6571;margin:0 0 12px;font-weight:700}
+.relation-heading h2{margin:0;font-size:33px;letter-spacing:-1.1px;line-height:1.12;max-width:540px}
+.relation-heading>p{max-width:485px;font-size:13px;line-height:1.7;color:#526777;margin:0}
+.relation-track{display:grid;grid-template-columns:1fr 80px 1fr 80px 1fr;align-items:center}
+.relation-card{display:flex;align-items:center;gap:16px;text-decoration:none;border:1px solid #d1dce3;background:#fff;padding:23px 18px;border-radius:11px;min-height:134px}
+.relation-card img{width:61px;height:61px;flex-shrink:0}
+.relation-card h3{font-size:21px;letter-spacing:.2px;margin:0 0 6px;display:flex;justify-content:space-between;gap:25px}
+.relation-card h3 span{font-size:15px;color:#627988}
+.relation-card strong{font-size:11px;font-weight:650;display:block}
+.relation-card p{font-size:11px;color:#5b7180;margin:6px 0 0}
+.relation-card.is-current{border-color:#4c8e87;box-shadow:0 9px 18px -13px #243f4b70;background:#ecf5f1}
+.relation-card.airframe.is-current{border-color:#c9794c;background:#fff2e8}
+.relation-card.gantry.is-current{border-color:#7c9ed4;background:#edf2ff}
+.relation-arrow{font-size:9px;color:#526e7f;text-align:center;line-height:1.4}
+.relation-arrow span{display:block;font-size:27px;line-height:1.2;color:#527788}
+.relation-return{margin:10px 140px 0;border:1px solid #b1c2cb;border-top:0;border-radius:0 0 8px 8px;text-align:center;height:31px}
+.relation-return span{position:relative;top:22px;font-size:10px;padding:0 13px;background:#f5f7f8;color:#536d7d}
+.suite-link{display:flex;gap:14px;align-items:center;justify-content:center;font-size:11px;font-weight:650;margin:26px 0 0;color:#324d5d;text-underline-offset:4px}
+@media(max-width:1000px){.suite-relations{padding:35px 25px}
+.relation-card{display:block;padding:18px}
+.relation-card img{margin-bottom:12px}
+.relation-heading{gap:25px}
+.relation-heading h2{font-size:29px}}
+@media(max-width:700px){.relation-heading{display:block}
+.relation-heading>p{margin-top:18px}
+.relation-track{grid-template-columns:1fr}
+.relation-card{display:flex}
+.relation-card img{margin:0}
+.relation-arrow{padding:10px}
+.relation-arrow span{transform:rotate(90deg)}
+.relation-return{margin:8px 20px 0;height:auto;border:0}
+.relation-return span{top:0;padding:0;font-size:11px}
+.suite-link{margin-top:18px}}
+.relation-card.is-current{border-color:#4c8e87;background:#ecf5f1;box-shadow:0 9px 18px -13px #243f4b70}.relation-card.airframe.is-current{border-color:#c9794c;background:#fff2e8}.relation-card.gantry.is-current{border-color:#7c9ed4;background:#edf2ff}
+.suite-relations{color-scheme:light}.relation-card img{display:block}.suite-link{min-height:24px}.relation-card:focus-visible,.suite-link:focus-visible{outline:3px solid #286e65;outline-offset:4px}
+
+.relation-card h3,.relation-card strong{color:#101e30}</style>

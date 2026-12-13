@@ -1,0 +1,51 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "mode": "appearance:light"
+    }
+  },
+  "site": {
+    "ground": {
+      "$value": "{white}"
+    },
+    "ink": {
+      "$value": "{midnight.900}"
+    },
+    "gray-1": {
+      "$value": "{midnight.800}"
+    },
+    "gray-2": {
+      "$value": "{midnight.700}"
+    },
+    "gray-3": {
+      "$value": "{slate.600}"
+    },
+    "gray-4": {
+      "$value": "{slate.400}"
+    },
+    "gray-5": {
+      "$value": "{slate.250}"
+    },
+    "gray-6": {
+      "$value": "{slate.100}"
+    },
+    "gray-7": {
+      "$value": "{slate.50}"
+    },
+    "text-invert": {
+      "$value": "{white}"
+    },
+    "accent-low": {
+      "$value": "{jig.light-low}"
+    },
+    "accent": {
+      "$value": "{jig.light-base}"
+    },
+    "accent-high": {
+      "$value": "{jig.light-high}"
+    },
+    "text-accent": {
+      "$value": "{jig.light-base}"
+    }
+  }
+}

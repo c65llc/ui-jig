@@ -31,10 +31,45 @@ jobs:
       - name: Test, check and build
         run: pnpm build
 
+  site-design:
+    # The sites' shared design system (site-design/) is linted by the tools
+    # it is written for, at the commits it was last checked against, and
+    # the social cards must match their sources.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AIRFRAME_REF: 0bf7ab4c7c265913e660e4cac1659122b4df3180
+      STARBOARD_REF: fe76307667d4d47d2c331c6d728e413763196b42
+      GANTRY_REF: e11de46a667e7e509866f009b49c21a0da6c37ea
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27'
+      - name: Install the tools
+        run: |
+          go install github.com/c65llc/airframe/cmd/airframe@$AIRFRAME_REF
+          go install github.com/c65llc/starboard/cmd/starboard@$STARBOARD_REF
+          go install github.com/c65llc/gantry/cmd/gantry@$GANTRY_REF
+      - name: Lint site-design
+        working-directory: site-design
+        run: |
+          airframe build --check
+          airframe lint --strict
+          starboard lint
+          gantry lint
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Social cards are current
+        run: node scripts/social-cards.mjs --check
+
   ci-gate:
     name: CI Gate
     if: always()
-    needs: ["validate"]
+    needs: ["validate", "site-design"]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

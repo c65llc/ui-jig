@@ -1,0 +1,15 @@
+# The shared site widgets. Each site's website/starboard.yaml extends this
+# folder (path: site-design), pinned at one commit, and places these
+# widgets in its own screens as read-only base widgets. Their style picks
+# name the site tokens in design-system/, which each site inherits.
+version: 1
+content: .
+design:
+  path: .
+  contract: dist/site.tokens.json
+  tokens:
+    surface: site-ground
+    text: site-gray-1
+    border: site-gray-5
+    accent: site-accent
+    font: site-font-sans

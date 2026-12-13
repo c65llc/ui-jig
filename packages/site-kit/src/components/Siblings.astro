@@ -1,0 +1,63 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright 2026 C65 LLC
+//
+// The current tool's two siblings, linked by their sites, always in the
+// suite's order (Starboard, Airframe, Gantry), then one link to uijig.com's
+// end-to-end walkthrough of the three tools on one project. On uijig.com
+// itself (current="uijig") all three tools are listed.
+import { TOOLS, UIJIG, siblings, type SiteId } from '../tools.ts';
+
+interface Props {
+  current: SiteId;
+}
+const { current } = Astro.props;
+const list = current === 'uijig' ? [...TOOLS] : siblings(current);
+---
+
+<nav class="uijig-siblings" aria-label={current === 'uijig' ? 'The tools' : 'Sibling tools'}>
+  <ul>
+    {list.map((t) => <li><a href={t.url}>{t.name}</a> <span>{t.short}</span></li>)}
+  </ul>
+</nav>
+{
+  current !== 'uijig' && (
+    <p class="uijig-suite">
+      <a href={UIJIG.walkthrough}>See all three tools on one project</a>
+    </p>
+  )
+}
+
+<style>
+  .uijig-siblings ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .uijig-siblings li {
+    margin: 0;
+  }
+  .uijig-siblings a,
+  .uijig-suite a {
+    display: inline-flex;
+    align-items: center;
+    /* A target at least 24px tall (WCAG 2.5.8). */
+    min-height: 24px;
+    color: inherit;
+  }
+  .uijig-siblings a {
+    font-weight: 600;
+  }
+  .uijig-suite {
+    margin: 0.5rem 0 0;
+    text-align: center;
+  }
+  .uijig-siblings a:hover,
+  .uijig-suite a:hover {
+    color: var(--site-ink);
+  }
+</style>

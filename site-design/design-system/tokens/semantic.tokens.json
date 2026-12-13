@@ -1,0 +1,198 @@
+{
+  "site": {
+    "ground": {
+      "$type": "color",
+      "$value": "{midnight.900}",
+      "$description": "The page ground: midnight in dark, white in light.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{white}",
+      "$description": "Strongest text on the ground.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "gray-1": {
+      "$type": "color",
+      "$value": "{slate.75}",
+      "$description": "Headings and body text.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "gray-2": {
+      "$type": "color",
+      "$value": "{mist.200}",
+      "$description": "Secondary text.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "gray-3": {
+      "$type": "color",
+      "$value": "{mist.300}",
+      "$description": "Muted text: captions, footer.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "gray-4": {
+      "$type": "color",
+      "$value": "{slate.500}",
+      "$description": "Quiet chrome: rules, disabled.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "gray-5": {
+      "$type": "color",
+      "$value": "{midnight.700}",
+      "$description": "Borders and inline code ground.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "gray-6": {
+      "$type": "color",
+      "$value": "{midnight.800}",
+      "$description": "Raised panels: sidebar, cards.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "gray-7": {
+      "$type": "color",
+      "$value": "{midnight.800}",
+      "$description": "Deepest panel tint (light: the docs sidebar).",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "text-invert": {
+      "$type": "color",
+      "$value": "{midnight.900}",
+      "$description": "Text on an accent fill.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "paper": {
+      "$type": "color",
+      "$value": "{midnight.50}",
+      "$description": "The marketing ground on uijig.com (light only).",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "paper-border": {
+      "$type": "color",
+      "$value": "{midnight.200}",
+      "$description": "Borders on paper.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "paper-muted": {
+      "$type": "color",
+      "$value": "{midnight.600}",
+      "$description": "Muted text on paper.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "accent-low": {
+      "$type": "color",
+      "$value": "{jig.dark-low}",
+      "$description": "Accent tint behind badges and asides. Each site sets its own.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic",
+          "overridable": true
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{jig.dark-base}",
+      "$description": "The site accent: buttons, links, focus. Each site sets its own.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic",
+          "overridable": true
+        }
+      }
+    },
+    "accent-high": {
+      "$type": "color",
+      "$value": "{jig.dark-high}",
+      "$description": "Strong accent text on accent-low. Each site sets its own.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic",
+          "overridable": true
+        }
+      }
+    },
+    "text-accent": {
+      "$type": "color",
+      "$value": "{jig.dark-text}",
+      "$description": "Accent link text on the ground. Each site sets its own.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic",
+          "overridable": true
+        }
+      }
+    },
+    "font-sans": {
+      "$type": "fontFamily",
+      "$value": "{face.sans}",
+      "$description": "Body and heading face.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "font-mono": {
+      "$type": "fontFamily",
+      "$value": "{face.mono}",
+      "$description": "Code face.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    }
+  }
+}

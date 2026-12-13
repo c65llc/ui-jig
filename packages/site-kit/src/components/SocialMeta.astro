@@ -1,0 +1,38 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright 2026 C65 LLC
+//
+// The head tags a link preview reads: the site's 1200 x 630 social card
+// (rendered from site-design by ui-jig scripts/social-cards.mjs), its
+// title and description, and twitter:card summary_large_image (ruling
+// site-social-card). Put it in a page's <head>, or in the docs theme's
+// head config through a Head override.
+import type { SiteId } from '../tools.ts';
+import uijig from '../social/uijig.png';
+import airframe from '../social/airframe.png';
+import starboard from '../social/starboard.png';
+import gantry from '../social/gantry.png';
+
+interface Props {
+  site: SiteId;
+  title: string;
+  description: string;
+  /** The page's absolute URL. */
+  url: string | URL;
+}
+const { site, title, description, url } = Astro.props;
+const cards = { uijig, airframe, starboard, gantry };
+const image = new URL(cards[site].src, url).href;
+const alt = `${title}: ${description}`;
+---
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={String(url)} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={image} />
