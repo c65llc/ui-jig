@@ -150,7 +150,7 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
 .feed-badge { padding: 0 .5rem; border: 1px solid var(--border); border-radius: 999px; }
 .index-shell .lede a { color: var(--ink); text-underline-offset: .2em; }
 .article-date { margin-top: 1rem; color: var(--muted); font: .875rem/1.5 var(--mono); }
-.footer-tools { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+.footer-tools { --site-ink: var(--ink); margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
 .footer-tools .uijig-siblings ul { justify-content: flex-start; }
 .footer-feeds { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .9rem; }
 
