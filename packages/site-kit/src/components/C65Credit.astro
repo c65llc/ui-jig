@@ -3,30 +3,13 @@
 // Copyright 2026 C65 LLC
 //
 // "A C65 LLC project": the C65 mark and a link to https://c65llc.com, in
-// every uijig site's footer (SiteFooter, DocsFooter). The mark is C65's own
+// every uijig site's footer (uijig.com's, each landing page's and DocsFooter). The mark is C65's own
 // path data, the same as c65llc.com's. At rest it is monochrome, both shapes
 // in the link's colour (currentColor), so it sits in each footer's palette.
 // Hovering or focusing the link shows the coloured mark: the "65" turns
 // ember (#b8653d, c65llc.com's --color-rust). It is inlined, never loaded
 // from c65llc.com. Both states keep 3:1 against every footer ground (WCAG
 // 1.4.11). No inline style, so a strict CSP has nothing to hash.
-// SPDX-License-Identifier: AGPL-3.0-only
-// Copyright 2026 C65 LLC
-//
-// "A C65 LLC project": the C65 mark and a link to https://c65llc.com, in the
-// landing page's footer (src/pages/index.astro) and in every Starlight
-// page's footer (src/components/Footer.astro).
-//
-// The mark is C65's own path data, the same as c65llc.com's (c65llc_site:
-// src/components/Logo.astro) and the other C65 product sites'. At rest it is
-// monochrome, both shapes in the link's colour (currentColor), so it sits in
-// each footer's palette. Hovering or focusing the link shows the coloured
-// mark: the "65" turns ember (#b8653d, c65llc.com's --color-rust). It is
-// inlined, never loaded from c65llc.com. Both states keep 3:1 against every
-// footer ground (WCAG 1.4.11); e2e/footer.spec.ts checks each.
-//
-// The link's colour is inherited: each footer sets it. No inline style, so
-// the CSP (scripts/csp-postbuild.mjs) has nothing to hash.
 ---
 
 <a class="c65-credit" href="https://c65llc.com" rel="noopener">
