@@ -1,5 +1,7 @@
 ---
-import C65Credit from '../components/C65Credit.astro';
+import C65Credit from '@uijig/site-kit/components/C65Credit.astro';
+import Siblings from '@uijig/site-kit/components/Siblings.astro';
+import SocialMeta from '@uijig/site-kit/components/SocialMeta.astro';
 import '../styles/site.css';
 
 interface Props {
@@ -32,6 +34,7 @@ const feeds = [
   <meta name="theme-color" content="#f3f5f8">
   <title>{pageTitle}</title>
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+  <SocialMeta title={pageTitle} description={description} url={new URL(Astro.url.pathname, Astro.site)} />
   <link rel="icon" type="image/svg+xml" href="/assets/ui-jig-favicon.svg">
   {feeds.map(({ href, title }) => <link rel="alternate" type="application/rss+xml" {title} href={new URL(href, Astro.site)}>)}
   {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
@@ -57,6 +60,7 @@ const feeds = [
       </nav>
       <C65Credit />
     </div>
+    <div class="wrap footer-tools"><Siblings current="uijig" /></div>
   </footer>
 </body>
 </html>

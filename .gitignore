@@ -1,4 +1,5 @@
 /dist/
+/public/social-card.png
 node_modules/
 /.astro/
 .DS_Store

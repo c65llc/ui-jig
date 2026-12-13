@@ -1,3 +1,10 @@
+/*
+ * uijig.com's styles. The palette reads the site tokens
+ * (generated/tokens.css, from airframe.yaml, which extends site-design/):
+ * paper, ink, the uijig orange and each tool's card colour. The colours
+ * left as literals are this page's own and have no token yet.
+ */
+@import './generated/tokens.css';
 @font-face {
   font-family: Inter;
   src: url('/assets/inter.woff2') format('woff2');
@@ -12,11 +19,11 @@
 }
 :root {
   color-scheme: light;
-  --paper: #f3f5f8;
-  --ink: #101e30;
-  --muted: #4b5a6e;
-  --border: #d4dbe4;
-  --orange: #f77b53;
+  --paper: var(--site-paper);
+  --ink: var(--site-section-ink);
+  --muted: var(--site-paper-muted);
+  --border: var(--site-paper-border);
+  --orange: var(--site-accent);
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   font-family: Inter, system-ui, sans-serif;
@@ -53,9 +60,9 @@ h2 { font-size: clamp(2.2rem, 4.35vw, 4rem); line-height: 1.06; letter-spacing: 
 .section-heading > p { color: var(--muted); max-width: 39ch; }
 .tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .tool { --accent: #64758a; display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.15rem, 2.3vw, 1.9rem); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: .55rem; background: #f9fafc; text-decoration: none; }
-.tool.airframe { --accent: #d37649; }
-.tool.starboard { --accent: #328f80; }
-.tool.gantry { --accent: #648bd2; }
+.tool.airframe { --accent: var(--site-tool-airframe); }
+.tool.starboard { --accent: var(--site-tool-starboard); }
+.tool.gantry { --accent: var(--site-tool-gantry); }
 .tool-heading { display: flex; align-items: center; gap: .85rem; }
 .tool-heading img { flex: none; }
 .category { color: var(--muted); letter-spacing: 0; }
@@ -143,6 +150,8 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
 .feed-badge { padding: 0 .5rem; border: 1px solid var(--border); border-radius: 999px; }
 .index-shell .lede a { color: var(--ink); text-underline-offset: .2em; }
 .article-date { margin-top: 1rem; color: var(--muted); font: .875rem/1.5 var(--mono); }
+.footer-tools { --site-ink: var(--ink); margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+.footer-tools .uijig-siblings ul { justify-content: flex-start; }
 .footer-feeds { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .9rem; }
 
 /* Screenshots in walkthroughs */
