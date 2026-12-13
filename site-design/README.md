@@ -34,7 +34,7 @@ The components that draw these widgets are in
 | `face` | Inter and JetBrains Mono |
 
 The roles a page reads are under `site-*`: `site-ground`, `site-ink`,
-`site-gray-1` to `site-gray-7`, `site-text-invert`, `site-paper*`, `site-section*` (a light band inside a dark landing page) and the
+`site-gray-1` to `site-gray-7`, `site-text-invert`, `site-paper*`, `site-section*` (a light band inside a dark landing page), `site-tool-airframe`, `site-tool-starboard` and `site-tool-gantry` (each tool's rule colour on paper, for uijig.com's tool cards) and the
 accent roles `site-accent-low`, `site-accent`, `site-accent-high`,
 `site-text-accent` and `site-section-accent-text`. Dark is the base appearance (`:root`); light is
 `:root[data-theme='light']`.

@@ -905,6 +905,42 @@
         }
       }
     },
+    "site-tool-airframe": {
+      "type": "color",
+      "tier": "semantic",
+      "value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.660793,
+          0.13096,
+          45.494257
+        ]
+      }
+    },
+    "site-tool-gantry": {
+      "type": "color",
+      "tier": "semantic",
+      "value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.638813,
+          0.115854,
+          261.724421
+        ]
+      }
+    },
+    "site-tool-starboard": {
+      "type": "color",
+      "tier": "semantic",
+      "value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.59134,
+          0.089667,
+          180.399796
+        ]
+      }
+    },
     "slate-100": {
       "type": "color",
       "tier": "primitive",

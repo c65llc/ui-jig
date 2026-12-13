@@ -66,6 +66,9 @@
   --site-section-ink: var(--midnight-900);
   --site-text-accent: var(--jig-dark-text);
   --site-text-invert: var(--midnight-900);
+  --site-tool-airframe: var(--ember-card);
+  --site-tool-gantry: var(--signal-card);
+  --site-tool-starboard: var(--sea-card);
   --slate-100: oklch(93.9683% 0.0084 236.5639);
   --slate-250: oklch(85.4225% 0.0181 240.0332);
   --slate-400: oklch(65.1541% 0.0347 239.6691);

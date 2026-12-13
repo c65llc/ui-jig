@@ -150,6 +150,36 @@
         }
       }
     },
+    "tool-airframe": {
+      "$type": "color",
+      "$value": "{ember.card}",
+      "$description": "Airframe's rule colour on paper: its card on uijig.com.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "tool-starboard": {
+      "$type": "color",
+      "$value": "{sea.card}",
+      "$description": "Starboard's rule colour on paper: its card on uijig.com.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
+    "tool-gantry": {
+      "$type": "color",
+      "$value": "{signal.card}",
+      "$description": "Gantry's rule colour on paper: its card on uijig.com.",
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "semantic"
+        }
+      }
+    },
     "accent-low": {
       "$type": "color",
       "$value": "{jig.dark-low}",
