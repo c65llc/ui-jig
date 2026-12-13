@@ -4,19 +4,31 @@
   "description": "Shared components, suite data and docs theme for the uijig sites (uijig.com, Starboard, Gantry, Airframe).",
   "license": "AGPL-3.0-only",
   "type": "module",
-  "repository": { "type": "git", "url": "https://github.com/c65llc/ui-jig.git", "directory": "packages/site-kit" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/c65llc/ui-jig.git",
+    "directory": "packages/site-kit"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./tools": "./src/tools.ts",
     "./components/*": "./src/components/*",
     "./marks/*": "./src/marks/*",
-    "./styles/*": "./src/styles/*"
+    "./styles/*": "./src/styles/*",
+    "./head": "./src/head.ts"
   },
-  "files": ["src", "README.md", "LICENSE"],
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "peerDependencies": {
-    "astro": ">=6"
+    "astro": ">=6",
+    "@sagegrouse/docs": ">=0.1.0"
   },
   "peerDependenciesMeta": {
-    "@sagegrouse/docs": { "optional": true }
+    "@sagegrouse/docs": {
+      "optional": true
+    }
   }
 }

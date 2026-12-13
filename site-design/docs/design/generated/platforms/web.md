@@ -6,7 +6,7 @@
 
 ### [Markdown for agents](../../rulings/site-agent-markdown.md)
 
-Every page has a markdown copy beside it (page/index.md), served at the page's own URL to requests that prefer text/markdown, and listed in /llms.txt. The build fails when a page has no markdown.
+Every page has a markdown copy beside it (page/index.md), served at the page's own URL to requests that prefer text/markdown. The build fails when a page has no markdown. /llms.txt is the site's own curated index and may stay hand-written.
 
 ### [Related tools](../../rulings/site-related-tools.md)
 

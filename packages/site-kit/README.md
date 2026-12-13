@@ -32,9 +32,10 @@ uijig.com itself uses it from the workspace (`workspace:*`).
 | `components/DocsFooter.astro` | The docs theme's footer, then the siblings and the credit. A site's Footer override is `<DocsFooter current="airframe" {...Astro.props} />` |
 | `components/RelatedTools.astro` | The landing page's "Part of UI Jig" block, `current` marked |
 | `components/DesktopDownload.astro` | The landing page's Download section, one card per OS |
-| `components/SocialMeta.astro` | Open Graph and Twitter tags with the site's social card |
+| `components/SocialMeta.astro` | Open Graph and Twitter tags with the social card, for a landing page |
+| `@uijig/site-kit/head` | `socialCardHead()`: the same card as docs theme `head` entries |
 | `styles/docs-theme.css` | The docs theme's `--sl-*` variables read from the site tokens |
-| `marks/*.svg`, `social/*.png` | The suite marks and the 1200 x 630 social cards |
+| `marks/*.svg`, `social/*.png` | The suite marks and the 1200 x 630 social cards (a site copies its own to `public/social-card.png`) |
 
 Colours come from the `--site-*` custom properties a site's own
 `airframe build` emits (its `website/airframe.yaml` extends

@@ -9,6 +9,6 @@ assertions:
   - {kind: ui-test, ref: "axe finds no violations in dark and light", platform: web}
 ---
 
-A site picks its accent by overriding the four accent tokens of site-design.
+A site picks its accent by overriding the accent tokens of site-design (README, Overrides).
 The invariants run in that site's own Airframe lint, so an accent that
 fails contrast fails the site's build, not just this base.

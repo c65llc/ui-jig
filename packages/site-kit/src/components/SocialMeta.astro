@@ -2,37 +2,31 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright 2026 C65 LLC
 //
-// The head tags a link preview reads: the site's 1200 x 630 social card
-// (rendered from site-design by ui-jig scripts/social-cards.mjs), its
-// title and description, and twitter:card summary_large_image (ruling
-// site-social-card). Put it in a page's <head>, or in the docs theme's
-// head config through a Head override.
-import type { SiteId } from '../tools.ts';
-import uijig from '../social/uijig.png';
-import airframe from '../social/airframe.png';
-import starboard from '../social/starboard.png';
-import gantry from '../social/gantry.png';
-
+// The head tags a link preview reads: the site's 1200 x 630 social card,
+// its title and description, and twitter:card summary_large_image (ruling
+// site-social-card). The card is the kit's social/<site>.png, which the
+// site copies to public/social-card.png when it syncs its content, so the
+// docs pages (through the docs theme's head config) and the landing page
+// name the same file.
 interface Props {
-  site: SiteId;
   title: string;
   description: string;
   /** The page's absolute URL. */
   url: string | URL;
+  /** The card's path on the site. */
+  image?: string;
 }
-const { site, title, description, url } = Astro.props;
-const cards = { uijig, airframe, starboard, gantry };
-const image = new URL(cards[site].src, url).href;
-const alt = `${title}: ${description}`;
+const { title, description, url, image = '/social-card.png' } = Astro.props;
+const src = new URL(image, url).href;
 ---
 
 <meta property="og:type" content="website" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={String(url)} />
-<meta property="og:image" content={image} />
+<meta property="og:image" content={src} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={alt} />
+<meta property="og:image:alt" content={`${title}: ${description}`} />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content={image} />
+<meta name="twitter:image" content={src} />
