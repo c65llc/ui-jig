@@ -1,0 +1,4 @@
+# The site (the repository root) and the shared uijig site kit, which the
+# site uses from this checkout and the tool sites pin by commit.
+packages:
+  - packages/*

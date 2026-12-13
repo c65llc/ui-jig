@@ -32,7 +32,8 @@ jobs:
         run: pnpm build
 
   site-design:
-    # The sites' shared design system (site-design/) is linted by the tools
+    # The sites' shared design system (site-design/), and uijig.com's tokens
+    # that extend it (airframe.yaml), are linted by the tools
     # it is written for, at the commits it was last checked against, and
     # the social cards must match their sources.
     runs-on: ubuntu-latest
@@ -45,6 +46,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          # uijig.com's airframe.yaml extends site-design with `repo: .`,
+          # read at its pinned commit, which a shallow clone lacks.
+          fetch-depth: 0
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27'
@@ -60,6 +64,10 @@ jobs:
           airframe lint --strict
           starboard lint
           gantry lint
+      - name: Lint uijig.com's tokens
+        run: |
+          airframe build --check
+          airframe lint --strict
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '24'

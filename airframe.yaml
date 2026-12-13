@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright 2026 C65 LLC
+#
+# uijig.com's design tokens. They extend the uijig sites' shared design
+# system (site-design/, in this repository), pinned at one commit, with
+# the base's own accent, the uijig orange, so nothing is overridden. The
+# site is light paper only: it reads the paper, ink and tool-card tokens,
+# which do not change with the appearance, and sets no colour-scheme from
+# here (site.css says light). Separate from the base's own build
+# (site-design/airframe.yaml) and from the examples' design systems.
+version: 1
+content: design-system
+extends:
+  name: site-design
+  repo: .
+  commit: 43bad1670b099264f80d0c318626614d3c347a19
+  path: site-design
+platforms:
+  web:
+    emit: [css]
+    out: {css: src/styles/generated/tokens.css}
+    # The site shows every tool's card colour, so only the dark accent
+    # families it never shows are left out.
+    tokens: {exclude: [lagoon-*]}
+    consumers: [src/styles/site.css]

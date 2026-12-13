@@ -8,19 +8,22 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "pnpm social-card && astro dev",
     "check": "pnpm test && sagegrouse check",
-    "build": "pnpm check && astro build && sh scripts/package-example.sh",
+    "build": "pnpm social-card && pnpm check && astro build && sh scripts/package-example.sh",
     "preview": "astro preview",
-    "test": "node --test"
+    "test": "node --test",
+    "social-card": "cp packages/site-kit/src/social/uijig.png public/social-card.png"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.19",
-    "@sagegrouse/core": "0.1.0",
+    "@sagegrouse/astro": "0.3.0",
+    "@sagegrouse/core": "0.2.0",
+    "@uijig/site-kit": "workspace:*",
     "astro": "7.4.13"
   },
   "devDependencies": {
-    "@sagegrouse/cli": "0.1.0",
+    "@sagegrouse/cli": "0.2.0",
     "playwright": "1.63.0",
     "sharp": "0.35.6",
     "wrangler": "4.167.0",
