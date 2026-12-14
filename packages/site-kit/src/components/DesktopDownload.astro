@@ -170,7 +170,9 @@ const appImage = linux.file.replace('@@', '*');
   .download-light {
     --download-accent: var(--site-section-accent-text);
     --download-muted: var(--site-paper-muted);
-    --download-card: var(--site-paper);
+    /* White, not --site-paper: the section accent on --site-paper is
+       under 4.5:1 for a tool whose accent is light (Starboard's teal). */
+    --download-card: var(--white);
     --download-border: var(--site-paper-border);
     --download-code: var(--site-section);
     background: var(--site-section);
@@ -260,6 +262,12 @@ const appImage = linux.file.replace('@@', '*');
   .download-next p {
     margin-top: 0.75rem;
     color: var(--download-muted);
+  }
+  /* The tone's accent, not the paragraph's muted grey: on the light card
+     an inherited muted link fails contrast. */
+  .download-next .text-link,
+  .download-more .text-link {
+    color: var(--download-accent);
   }
   .download-next .text-link {
     margin-top: 0;
