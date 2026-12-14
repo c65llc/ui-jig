@@ -39,6 +39,9 @@ uijig.com itself uses it from the workspace (`workspace:*`).
 | `@uijig/site-kit/discovery` | The suite's schema.org graph, once: `suiteStructuredData()` (uijig.com, `hasPart`), `toolStructuredData(id, { version })` (a tool, `isPartOf`), `entityId()`, `robotsTxt()` |
 | `@uijig/site-kit/integration` | `discovery(site)`: the sitemap with `/llms.txt` in it, robots.txt, and the discovery check after every build |
 | `checks/discovery.ts` | The discovery check on a built site; `node checks/discovery.ts <dist> <site>` by hand |
+| `checks/llms.mjs` | A tool site's `/llms.txt` drift check (`checkLlms`): install command, every `--help` command and MCP tool, links |
+| `releases` | A tool site's release history for `/releases/` and its feed: `releaseHistory({ repo, title })` gives `REPO`, `RELEASES_URL`, `releases(env)` and `releasesMarkdown(list)` |
+| `landing` | A tool site's landing page as markdown for agents: `landingMarkdown(readLanding(file), { tool, next })` walks whatever keys its frontmatter uses |
 | `styles/docs-theme.css` | The docs theme's `--sl-*` variables read from the site tokens |
 | `marks/*.svg`, `social/*.png` | The suite marks and the 1200 x 630 social cards (a site copies its own to `public/social-card.png`) |
 
@@ -63,6 +66,20 @@ a legacy redirect that is not a 301, a repository's About box, topics or
 README) is checked daily by `scripts/suite-audit.mjs` at the repository
 root (`.github/workflows/suite-audit.yml`), which keeps one issue open while
 anything fails.
+
+## Tool site scripts
+
+`releases`, `landing` and `checks/llms.mjs` are plain JavaScript so node can
+load them from `node_modules` in a site's own scripts (the `.ts` files can't
+be type-stripped there). A tool site keeps a short `scripts/releases.mjs`:
+
+```js
+import { releaseHistory } from '@uijig/site-kit/releases';
+export const { REPO, RELEASES_URL, releases, releasesMarkdown } = releaseHistory({
+  repo: 'c65llc/starboard',
+  title: 'Starboard',
+});
+```
 
 ## Changing it
 

@@ -19,7 +19,9 @@
     "./head": "./src/head.ts",
     "./discovery": "./src/discovery.ts",
     "./integration": "./src/integration.ts",
-    "./checks/*": "./src/checks/*"
+    "./checks/*": "./src/checks/*",
+    "./releases": "./src/releases.mjs",
+    "./landing": "./src/landing.mjs"
   },
   "files": [
     "src",
@@ -27,7 +29,8 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@astrojs/sitemap": "3.7.6"
+    "@astrojs/sitemap": "3.7.6",
+    "yaml": "2.9.1"
   },
   "peerDependencies": {
     "astro": ">=6",
