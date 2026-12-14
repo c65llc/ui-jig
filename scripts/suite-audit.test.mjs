@@ -62,6 +62,18 @@ describe('suite audit', () => {
     ]);
   });
 
+  it('should accept a site that shows the latest release only in its download links, and report stale ones', async () => {
+    const download = (v) => `<a class="button download-button" href="https://github.com/c65llc/airframe/releases/download/${v}/Airframe_${v.slice(1)}_aarch64.dmg" download>Download for macOS</a> <a href="https://github.com/c65llc/airframe/releases/tag/${v}">Checksums</a>`;
+    const page = (routes) => routes.get('https://airframe.uijig.com/').replace(/<code>.*?<\/code>/, '');
+    const fresh = world((routes) => routes.set('https://airframe.uijig.com/', page(routes).replace('<footer>', `${download('v0.25.0')}<footer>`)));
+    assert.deepEqual(await audit({ fetchImpl: fresh, token: '' }), []);
+    const stale = world((routes) => routes.set('https://airframe.uijig.com/', page(routes).replace('<footer>', `${download('v0.22.1')}<footer>`)));
+    assert.deepEqual(await audit({ fetchImpl: stale, token: '' }), [
+      'https://airframe.uijig.com/: the home page does not install the latest release v0.25.0 (shows v0.22.1); publish the site',
+      'https://airframe.uijig.com/: the home page pins v0.22.1, not the latest release v0.25.0',
+    ]);
+  });
+
   it('should report a temporary or path-dropping legacy redirect and a missing sitemap', async () => {
     const fetchImpl = world((routes) => {
       routes.set('https://airframe.c65llc.com/llms.txt?from=audit', { redirect: 302, location: 'https://airframe.uijig.com/llms.txt?from=audit' });

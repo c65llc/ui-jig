@@ -89,9 +89,15 @@ async function auditSite(fetchImpl, site, url) {
   }
 }
 
-/** Every `go install …/cmd/<tool>@vX.Y.Z` and Action `version: vX.Y.Z` pin of the tool in `body`. */
+/**
+ * Every release of the tool that `body` points people at: `go install
+ * …/cmd/<tool>@vX.Y.Z`, the Action's `version: vX.Y.Z`, and download links
+ * (`…/releases/download/vX.Y.Z/…` and `…/releases/tag/vX.Y.Z`, as the kit's
+ * DesktopDownload writes them).
+ */
 export function pinnedVersions(body, id) {
   const pins = new Set();
+  for (const m of body.matchAll(new RegExp(`github\\.com/c65llc/${id}/releases/(?:download|tag)/(v\\d+\\.\\d+\\.\\d+)\\b`, 'g'))) pins.add(m[1]);
   for (const m of body.matchAll(new RegExp(`c65llc/${id}/cmd/${id}@(v\\d+\\.\\d+\\.\\d+)`, 'g'))) pins.add(m[1]);
   for (const m of body.matchAll(new RegExp(`c65llc/${id}@v\\d+[\\s\\S]{0,200}?version:\\s*["']?(v\\d+\\.\\d+\\.\\d+)`, 'g'))) pins.add(m[1]);
   return [...pins];

@@ -9,7 +9,7 @@ What was checked locally on 2026-12-14:
   `<link rel="alternate" type="text/plain" href="/llms.txt">` and the same
   JSON-LD graph as before, now built by the kit (`hasPart` each tool with
   `@id` `https://<tool>.uijig.com/#software`, `isPartOf` back).
-- `pnpm test`: 57 of 57 pass, including 16 for the discovery check and 7
+- `pnpm test`: 58 of 58 pass, including 16 for the discovery check and 8
   for the suite audit (served from fixtures, no network).
 - Screenshots at 1280, 768 and 375 px: Compare sits between Tools and News
   in the header; at 375 px the header nav wraps to two lines as its CSS

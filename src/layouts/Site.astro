@@ -39,7 +39,6 @@ const feeds = [
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
   <SocialMeta title={pageTitle} description={description} url={new URL(Astro.url.pathname, Astro.site)} />
   <link rel="icon" type="image/svg+xml" href="/assets/ui-jig-favicon.svg">
-  <link rel="sitemap" href="/sitemap-index.xml">
   {feeds.map(({ href, title }) => <link rel="alternate" type="application/rss+xml" {title} href={new URL(href, Astro.site)}>)}
   <AgentHead {structuredData} />
 </head>
