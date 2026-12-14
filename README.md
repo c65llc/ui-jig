@@ -40,6 +40,8 @@ For new tools, use the same 112 × 112 viewBox, midnight tile, and rounded corne
 
 Cloudflare Workers Builds watches the `main` branch of `c65llc/ui-jig`. It runs `pnpm run build` and then `pnpm exec wrangler deploy`. The `ui-jig` Worker serves `dist/` at [uijig.com](https://uijig.com/), using the domain and assets declared in `wrangler.jsonc`.
 
+The Worker script, [`worker/index.mjs`](worker/index.mjs), serves agents markdown. A request whose `Accept` header ranks `text/markdown` at least as high as `text/html` gets the page's markdown copy at the page's own URL, through `@sagegrouse/astro`'s `serveAgentMarkdown`. Static folders listed under `run_worker_first` in `wrangler.jsonc` skip the script. With this in place, Cloudflare's zone-level "Markdown for Agents" setting can be turned off.
+
 ## Home page workflow graphic
 
 `src/components/Workflow.astro` renders the three linked app panels. Tool names

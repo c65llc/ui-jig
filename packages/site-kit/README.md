@@ -81,6 +81,27 @@ export const { REPO, RELEASES_URL, releases, releasesMarkdown } = releaseHistory
 });
 ```
 
+## Markdown for agents: the Worker
+
+Each site's Worker answers a request that asks for `text/markdown` with the
+page's markdown copy, through `@sagegrouse/astro`'s `serveAgentMarkdown`, so
+Cloudflare's "Markdown for Agents" can stay off. `agent-worker` writes that
+Worker for a deploy with no `node_modules` (the tool sites' `live` branch):
+
+```js
+import { fileURLToPath } from 'node:url';
+import { runWorkerFirst, writeAgentWorker } from '@uijig/site-kit/agent-worker';
+
+writeAgentWorker('dist-worker', {
+  workerModule: fileURLToPath(import.meta.resolve('@sagegrouse/astro/worker')),
+});
+// wrangler.jsonc: "main": "./worker/index.js",
+// "assets": { "binding": "ASSETS", "run_worker_first": runWorkerFirst('dist', ['/_astro/*']) }
+```
+
+`runWorkerFirst` refuses to skip the Worker for a folder that holds a
+markdown copy.
+
 ## Changing it
 
 Edit here, then move each site's pin (its `package.json` and lockfile)
