@@ -1,0 +1,26 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright 2026 C65 LLC
+//
+// The footer link to the site's /llms.txt, so crawlers find each site's
+// file from its own pages and not only from uijig.com's. Inherits the
+// footer's colour and size; the discovery check fails the build without it.
+import { LLMS_TXT_PATH } from '../discovery.ts';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<a class:list={['uijig-llms', className]} href={LLMS_TXT_PATH} title="This site for coding agents and LLMs">llms.txt</a>
+
+<style>
+  .uijig-llms {
+    display: inline-flex;
+    align-items: center;
+    /* A target at least 24px tall (WCAG 2.5.8). */
+    min-height: 24px;
+    color: inherit;
+  }
+</style>

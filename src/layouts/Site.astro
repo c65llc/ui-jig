@@ -1,5 +1,7 @@
 ---
+import AgentHead from '@uijig/site-kit/components/AgentHead.astro';
 import C65Credit from '@uijig/site-kit/components/C65Credit.astro';
+import LlmsLink from '@uijig/site-kit/components/LlmsLink.astro';
 import Siblings from '@uijig/site-kit/components/Siblings.astro';
 import SocialMeta from '@uijig/site-kit/components/SocialMeta.astro';
 import '../styles/site.css';
@@ -17,6 +19,7 @@ const brandIcon = '/assets/ui-jig-icon.svg';
 const links = [
   { href: '/walkthroughs/', label: 'Walkthroughs' },
   { href: '/tools/', label: 'Tools' },
+  { href: '/compare/', label: 'Compare' },
   { href: '/news/', label: 'News' },
   { href: '/releases/', label: 'Releases' },
 ];
@@ -37,7 +40,7 @@ const feeds = [
   <SocialMeta title={pageTitle} description={description} url={new URL(Astro.url.pathname, Astro.site)} />
   <link rel="icon" type="image/svg+xml" href="/assets/ui-jig-favicon.svg">
   {feeds.map(({ href, title }) => <link rel="alternate" type="application/rss+xml" {title} href={new URL(href, Astro.site)}>)}
-  {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
+  <AgentHead {structuredData} />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -55,8 +58,10 @@ const feeds = [
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="brand" href="/" aria-label="UI Jig home"><img src={brandIcon} width="28" height="28" alt=""><span>UI Jig</span></a>
-      <nav aria-label="Feeds" class="footer-feeds">
+      <nav aria-label="More" class="footer-feeds">
         {feeds.map(({ href, label }) => <a {href}>{label} (RSS)</a>)}
+        <a href="/compare/">Compare</a>
+        <LlmsLink />
       </nav>
       <C65Credit />
     </div>

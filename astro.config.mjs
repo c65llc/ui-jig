@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 
 import { defineConfig } from 'astro/config';
 import { agentMarkdown } from '@sagegrouse/astro/agent-markdown';
+import { discovery } from '@uijig/site-kit/integration';
 
 import { listing, newsMarkdown, readEntries, releasesMarkdown } from './scripts/agent-markdown.mjs';
 
@@ -12,6 +13,9 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { inlineStylesheets: 'never' },
   integrations: [
+    // The sitemap (with /llms.txt), robots.txt, and the discovery check that
+    // fails the build if the /llms.txt links or the JSON-LD graph drift.
+    discovery('uijig'),
     // Every page is also written as markdown for agents, beside its HTML
     // (page/index.md). Serving it at the page's own URL to requests that
     // prefer text/markdown (serveAgentMarkdown in a Worker) is a follow-up:

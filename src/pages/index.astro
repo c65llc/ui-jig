@@ -2,6 +2,7 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import Workflow from '../components/Workflow.astro';
+import { suiteStructuredData } from '@uijig/site-kit/discovery';
 
 const entry = await getEntry('home', 'intro');
 if (!entry) throw new Error('Missing UI Jig home content');
@@ -21,40 +22,17 @@ const guides = (await getCollection('walkthroughs')).sort((a, b) => a.data.order
 const { title, description, lead } = entry.data;
 
 // schema.org: UI Jig as one SoftwareApplication whose parts are the three
-// tools, each with its own site, repository and downloads, so search
-// engines can treat the family as one entity.
-const site = 'https://uijig.com/';
-const license = 'https://www.gnu.org/licenses/agpl-3.0.html';
-const publisher = { '@type': 'Organization', name: 'C65 LLC', url: 'https://github.com/c65llc' };
-const common = {
-  applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'macOS, Windows, Linux',
-  license,
-  isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  publisher,
-};
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  '@id': `${site}#software`,
-  name: 'UI Jig',
-  url: site,
+// tools, each with its own site, repository and downloads and an isPartOf
+// back to UI Jig, so search engines can treat the family as one entity. The
+// graph and its @ids come from the site kit, which each tool's own landing
+// page uses for its side (toolStructuredData); the build checks both.
+const structuredData = suiteStructuredData({
   description: lead,
-  ...common,
-  hasPart: projects.map(({ data }) => ({
-    '@type': 'SoftwareApplication',
-    '@id': `${data.website}/#software`,
-    name: data.title,
-    url: `${data.website}/`,
-    description: data.description,
-    applicationSubCategory: data.category,
-    ...common,
-    sameAs: [data.repository],
-    downloadUrl: `${data.repository}/releases/latest`,
-    isPartOf: { '@id': `${site}#software` },
-  })),
-};
+  describe: (id) => {
+    const project = projects.find((p) => p.id === id);
+    return project ? { description: project.data.description, category: project.data.category } : {};
+  },
+});
 ---
 <Site title="UI Jig — Tools for cross-platform UI" {description} {structuredData}>
   <section class="hero wrap" aria-labelledby="intro">
