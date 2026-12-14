@@ -1,0 +1,69 @@
+# The daily suite audit (scripts/suite-audit.mjs): the four live sites read
+# as a crawler reads them, the tool sites' install versions against each
+# tool's latest release, the retired *.c65llc.com redirects, and each
+# repository's About box and README. While anything fails it keeps one
+# issue labelled `suite-audit` open with the current report, and closes it
+# once everything checks out again.
+name: Suite audit
+
+on:
+  schedule:
+    - cron: '41 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: suite-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Audit the live sites and repositories
+        id: audit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          node scripts/suite-audit.mjs > report.md
+          status=$?
+          cat report.md
+          echo "failed=$([ "$status" -ne 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Open, update or close the audit issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ steps.audit.outputs.failed }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create suite-audit --color d93f0b --description "Daily suite audit findings" --force >/dev/null
+          open=$(gh issue list --label suite-audit --state open --json number --jq '.[0].number // empty')
+          if [ "$FAILED" = true ]; then
+            {
+              echo "The daily suite audit found these problems ([run]($RUN)):"
+              echo
+              cat report.md
+              echo
+              echo "Each line names what to fix. The checks are in scripts/suite-audit.mjs; this issue closes itself once a run passes."
+            } > body.md
+            if [ -n "$open" ]; then
+              gh issue edit "$open" --body-file body.md
+            else
+              gh issue create --title "Suite audit: live sites or repositories drifted" --label suite-audit --body-file body.md
+            fi
+            echo "::error::The suite audit found problems; see report above"
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "The suite audit passes again ([run]($RUN))."
+          fi

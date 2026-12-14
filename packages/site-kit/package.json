@@ -16,13 +16,19 @@
     "./marks/*": "./src/marks/*",
     "./styles/*": "./src/styles/*",
     "./social/*": "./src/social/*",
-    "./head": "./src/head.ts"
+    "./head": "./src/head.ts",
+    "./discovery": "./src/discovery.ts",
+    "./integration": "./src/integration.ts",
+    "./checks/*": "./src/checks/*"
   },
   "files": [
     "src",
     "README.md",
     "LICENSE"
   ],
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6"
+  },
   "peerDependencies": {
     "astro": ">=6",
     "@sagegrouse/docs": ">=0.1.0"

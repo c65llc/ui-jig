@@ -33,7 +33,12 @@ uijig.com itself uses it from the workspace (`workspace:*`).
 | `components/RelatedTools.astro` | The landing page's "Part of UI Jig" block, `current` marked |
 | `components/DesktopDownload.astro` | The landing page's Download section, one card per OS |
 | `components/SocialMeta.astro` | Open Graph and Twitter tags with the social card, for a landing page |
-| `@uijig/site-kit/head` | `socialCardHead()`: the same card as docs theme `head` entries |
+| `@uijig/site-kit/head` | `socialCardHead()`: the same card as docs theme `head` entries; `agentHead()`: the `/llms.txt` link as `head` entries |
+| `components/AgentHead.astro` | A landing page's `/llms.txt` link and its JSON-LD (`structuredData`) |
+| `components/LlmsLink.astro` | The footer link to `/llms.txt` (DocsFooter already has it) |
+| `@uijig/site-kit/discovery` | The suite's schema.org graph, once: `suiteStructuredData()` (uijig.com, `hasPart`), `toolStructuredData(id, { version })` (a tool, `isPartOf`), `entityId()`, `robotsTxt()` |
+| `@uijig/site-kit/integration` | `discovery(site)`: the sitemap with `/llms.txt` in it, robots.txt, and the discovery check after every build |
+| `checks/discovery.ts` | The discovery check on a built site; `node checks/discovery.ts <dist> <site>` by hand |
 | `styles/docs-theme.css` | The docs theme's `--sl-*` variables read from the site tokens |
 | `marks/*.svg`, `social/*.png` | The suite marks and the 1200 x 630 social cards (a site copies its own to `public/social-card.png`) |
 
@@ -41,6 +46,23 @@ Colours come from the `--site-*` custom properties a site's own
 `airframe build` emits (its `website/airframe.yaml` extends
 `site-design`, with its accent), so every component shows that site's
 accent.
+
+## Discovery: what keeps the sites findable
+
+Every site lists `discovery('<site>')` first in its `astro.config.mjs`
+integrations. After each build it fails the build unless the home page
+links `/llms.txt` in its `<head>` (`rel="alternate" type="text/plain"`)
+and in its footer, the sitemap lists `/llms.txt`, robots.txt names the
+sitemap, the home page's JSON-LD is the suite graph (uijig.com `hasPart`
+each tool; each tool `isPartOf` uijig.com; the same `@id`, `url` and
+repository on both sides, from `tools.ts`), and no page names a retired
+`*.c65llc.com` host.
+
+What only shows live (a site that failed to publish an install version,
+a legacy redirect that is not a 301, a repository's About box, topics or
+README) is checked daily by `scripts/suite-audit.mjs` at the repository
+root (`.github/workflows/suite-audit.yml`), which keeps one issue open while
+anything fails.
 
 ## Changing it
 

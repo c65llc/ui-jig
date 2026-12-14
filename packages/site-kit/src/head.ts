@@ -16,3 +16,6 @@ export function socialCardHead(site: string, name: string, image = '/social-card
     { tag: 'meta', attrs: { name: 'twitter:image', content: src } },
   ];
 }
+
+// The /llms.txt link, as docs theme `head` entries: `head: [...agentHead()]`.
+export { agentHead } from './discovery.ts';

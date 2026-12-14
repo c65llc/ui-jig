@@ -1,0 +1,19 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright 2026 C65 LLC
+//
+// The <head> tags agents and crawlers read on a landing page: the link to
+// /llms.txt and the page's schema.org graph (discovery.ts:
+// suiteStructuredData on uijig.com, toolStructuredData on a tool's site).
+// The kit's discovery check fails the build when either goes missing.
+import { LLMS_TXT_LINK, jsonLd } from '../discovery.ts';
+
+interface Props {
+  /** schema.org JSON-LD for the page. */
+  structuredData?: Record<string, unknown>;
+}
+const { structuredData } = Astro.props;
+---
+
+<link {...LLMS_TXT_LINK} />
+{structuredData && <script type="application/ld+json" set:html={jsonLd(structuredData)} />}

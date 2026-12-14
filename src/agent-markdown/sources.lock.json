@@ -1,11 +1,11 @@
 {
   "/compare": {
     "source": "src/pages/compare/index.astro",
-    "sourceHash": "c9257dff2002ecf5",
-    "markdownHash": "7d5ce85398419876",
+    "sourceHash": "9e5b0020370ae867",
+    "markdownHash": "39255d68f69616ed",
     "files": {
       "src/layouts/Article.astro": "f21688aec0179c69",
-      "src/layouts/Site.astro": "5588f187579f9fdd",
+      "src/layouts/Site.astro": "1c207066bcf0fc10",
       "src/pages/compare/index.astro": "3408ff070bf7fb9b"
     }
   }
