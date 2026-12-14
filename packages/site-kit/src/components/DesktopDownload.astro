@@ -12,8 +12,11 @@
 // itself (docs/guides/desktop.md).
 //
 // Shared by the tool sites (ui-jig packages/site-kit). Colours are the
-// site-design tokens, so each site shows its own accent. The download
-// buttons use the site's own .button class.
+// site-design tokens, so each site shows its own accent: on the dark ground
+// by default, or on the light section ground with tone="light". The section
+// is the site's .wrap unless `inner` names the site's own container class,
+// which then wraps its content. The download buttons use the site's own
+// button class (`button`, or `buttonClass`).
 
 interface Props {
   app: string;
@@ -27,9 +30,18 @@ interface Props {
   cli: { tool: string; menu: string };
   /** Draw the corner brackets (Gantry's landing style). */
   corners?: boolean;
+  /** dark (default): the site ground. light: the section ground and paper cards. */
+  tone?: 'dark' | 'light';
+  /** The site's container class to wrap the content in, instead of .wrap on the section. */
+  inner?: string;
+  /** The class list for the download buttons. Defaults to `button`. */
+  buttonClass?: string;
 }
 
-const { app, github, version, mac, windows, linux, cli, corners = false } = Astro.props;
+const { app, github, version, mac, windows, linux, cli, corners = false, tone = 'dark', inner, buttonClass = 'button' } =
+  Astro.props;
+const Inner = inner ? 'div' : Fragment;
+const innerProps = inner ? { class: inner } : {};
 const releases = `${github}/releases`;
 const released = version !== 'dev';
 const bare = version.replace(/^v/, '');
@@ -40,7 +52,12 @@ const href = (file: string) => (released ? `${releases}/download/${version}/${na
 const appImage = linux.file.replace('@@', '*');
 ---
 
-<section id="download" class:list={['download', 'wrap', { corners }]} aria-labelledby="download-title">
+<section
+  id="download"
+  class:list={['download', { wrap: !inner, corners, 'download-light': tone === 'light' }]}
+  aria-labelledby="download-title"
+>
+  <Inner {...innerProps}>
   <div class="download-intro">
     <h2 id="download-title">Download <em>{app}.</em></h2>
     <p class="download-lede">
@@ -54,7 +71,7 @@ const appImage = linux.file.replace('@@', '*');
       <li class="download-card" data-os="macos">
         <h3>macOS</h3>
         <p class="download-note">{mac.note}</p>
-        <a class="button download-button" href={href(mac.file)} download>Download for macOS</a>
+        <a class:list={[buttonClass, 'download-button']} href={href(mac.file)} download>Download for macOS</a>
         <ol class="download-steps">
           <li>Open the downloaded <code>.dmg</code> and drag {app} to Applications.</li>
           <li>Open {app}. macOS checks it once and asks whether to open an app downloaded from the internet: choose <strong>Open</strong>.</li>
@@ -63,7 +80,7 @@ const appImage = linux.file.replace('@@', '*');
       <li class="download-card" data-os="windows">
         <h3>Windows</h3>
         <p class="download-note">{windows.note}</p>
-        <a class="button download-button" href={href(windows.file)} download>Download for Windows</a>
+        <a class:list={[buttonClass, 'download-button']} href={href(windows.file)} download>Download for Windows</a>
         <ol class="download-steps">
           <li>Run the downloaded installer.</li>
           <li>If SmartScreen says <strong>Windows protected your PC</strong>, choose <strong>More info</strong>, then <strong>Run anyway</strong>. The app is not code signed yet.</li>
@@ -73,7 +90,7 @@ const appImage = linux.file.replace('@@', '*');
       <li class="download-card" data-os="linux">
         <h3>Linux</h3>
         <p class="download-note">{linux.note}</p>
-        <a class="button download-button" href={href(linux.file)} download>Download for Linux</a>
+        <a class:list={[buttonClass, 'download-button']} href={href(linux.file)} download>Download for Linux</a>
         <ol class="download-steps">
           <li>Make the AppImage executable, then run it:
             <code class="download-command">chmod +x {appImage}</code>
@@ -105,6 +122,7 @@ const appImage = linux.file.replace('@@', '*');
       <span aria-hidden="true"> · </span>
       <a class="text-link" href="/guides/desktop/">Using the desktop app</a>
     </p>
+  </Inner>
 </section>
 
 <script>
@@ -142,10 +160,24 @@ const appImage = linux.file.replace('@@', '*');
 
 <style>
   .download {
+    --download-accent: var(--site-text-accent);
+    --download-muted: var(--site-gray-2);
+    --download-card: var(--site-gray-6);
+    --download-border: var(--site-gray-5);
+    --download-code: var(--site-ground);
     padding-block: clamp(3rem, 5.5vw, 5.6rem);
   }
+  .download-light {
+    --download-accent: var(--site-section-accent-text);
+    --download-muted: var(--site-paper-muted);
+    --download-card: var(--site-paper);
+    --download-border: var(--site-paper-border);
+    --download-code: var(--site-section);
+    background: var(--site-section);
+    color: var(--site-section-ink);
+  }
   .download h2 em {
-    color: var(--site-text-accent);
+    color: var(--download-accent);
     font-style: normal;
   }
   /* Gantry's corner brackets come from its landing.css (.corners). */
@@ -161,11 +193,11 @@ const appImage = linux.file.replace('@@', '*');
     max-width: 44ch;
     font-size: clamp(1.125rem, 2.2vw, 1.4rem);
     line-height: 1.43;
-    color: var(--site-gray-2);
+    color: var(--download-muted);
   }
   .download-detected {
     margin-top: 1rem;
-    color: var(--site-gray-2);
+    color: var(--download-muted);
   }
   .download-grid {
     display: grid;
@@ -181,16 +213,16 @@ const appImage = linux.file.replace('@@', '*');
     flex-direction: column;
     gap: 0.75rem;
     padding: clamp(1.1rem, 2.4vw, 1.6rem);
-    background: var(--site-gray-6);
-    border: 1px solid var(--site-gray-5);
+    background: var(--download-card);
+    border: 1px solid var(--download-border);
     border-radius: 0.2rem;
   }
   .download-card-detected {
-    border-color: var(--site-text-accent);
-    box-shadow: 0 0 0 1px var(--site-text-accent);
+    border-color: var(--download-accent);
+    box-shadow: 0 0 0 1px var(--download-accent);
   }
   .download-note {
-    color: var(--site-gray-2);
+    color: var(--download-muted);
     font-size: 0.9375rem;
   }
   .download-button {
@@ -204,7 +236,7 @@ const appImage = linux.file.replace('@@', '*');
     line-height: 1.5;
   }
   .download-aside {
-    color: var(--site-gray-2);
+    color: var(--download-muted);
     font-size: 0.875rem;
     line-height: 1.5;
   }
@@ -214,20 +246,20 @@ const appImage = linux.file.replace('@@', '*');
     padding: 0.5rem 0.75rem;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    background: var(--site-ground);
-    border: 1px solid var(--site-gray-5);
+    background: var(--download-code);
+    border: 1px solid var(--download-border);
     border-radius: 0.2rem;
   }
   .download-next {
     margin-top: clamp(1.25rem, 3vw, 2rem);
     padding: clamp(1.1rem, 2.4vw, 1.6rem);
-    background: var(--site-gray-6);
-    border: 1px solid var(--site-gray-5);
+    background: var(--download-card);
+    border: 1px solid var(--download-border);
     border-radius: 0.2rem;
   }
   .download-next p {
     margin-top: 0.75rem;
-    color: var(--site-gray-2);
+    color: var(--download-muted);
   }
   .download-next .text-link {
     margin-top: 0;
