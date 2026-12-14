@@ -21,7 +21,8 @@
     "./integration": "./src/integration.ts",
     "./checks/*": "./src/checks/*",
     "./releases": "./src/releases.mjs",
-    "./landing": "./src/landing.mjs"
+    "./landing": "./src/landing.mjs",
+    "./agent-worker": "./src/agent-worker.mjs"
   },
   "files": [
     "src",
