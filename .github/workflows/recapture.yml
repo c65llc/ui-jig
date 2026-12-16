@@ -55,11 +55,13 @@ jobs:
           TOUR: ${{ inputs.tour }}
         run: |
           if [ -n "$TOUR" ]; then node scripts/tours/capture.mjs --tour "$TOUR"; else node scripts/tours/capture.mjs; fi
+      - name: Redraw the content art that shows the changed screenshots
+        run: node scripts/content-art.mjs
       - name: Open a pull request with the changed screenshots
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain public/walkthroughs)" ]; then
+          if [ -z "$(git status --porcelain public/walkthroughs public/art)" ]; then
             echo "Every screenshot is unchanged."
             exit 0
           fi
@@ -68,7 +70,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add public/walkthroughs
+          git add public/walkthroughs public/art
           git commit -m "docs(walkthroughs): recapture screenshots" -m "Built from:" -m "$refs"
           git push origin "$branch"
           gh api repos/${{ github.repository }}/pulls -f title="docs(walkthroughs): recapture screenshots" \

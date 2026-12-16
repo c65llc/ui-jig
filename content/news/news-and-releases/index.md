@@ -2,6 +2,10 @@
 title: News and release history for the whole suite
 description: UI Jig and each tool's site now have a news page and a release history, all with RSS feeds.
 date: 2026-12-11
+cover:
+  image: /showcase/gantry-desktop.webp
+  tools: [uijig]
+  alt: Gantry's desktop app comparing two captures
 ---
 
 Airframe, Starboard and Gantry ship often, and until now the only place to

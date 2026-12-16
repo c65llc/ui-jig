@@ -2,6 +2,10 @@
 title: Connect a checkout action
 description: Follow one cart-to-review action from Starboard’s screen registry through Airframe’s token to Gantry’s ruling and regression check.
 order: 2
+cover:
+  image: /walkthroughs/suite/starboard-walk.webp
+  tools: [airframe, starboard, gantry]
+  alt: Starboard walking a flow step by step
 ---
 
 ## Get the example

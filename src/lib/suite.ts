@@ -2,10 +2,11 @@
 // UI Jig's own posts (content/news) and the tools' blog posts, newest first.
 
 import { getCollection } from 'astro:content';
+import { artPaths } from '@uijig/site-kit/art';
 import { cachedToolPosts, cachedToolReleases } from '../../scripts/feeds.mjs';
 
 export interface Tool { id: string; title: string; website: string; repository: string }
-export interface NewsItem { title: string; href: string; date: Date; description: string; tool?: Tool }
+export interface NewsItem { title: string; href: string; date: Date; description: string; tool?: Tool; image?: { src: string; alt: string } }
 export interface Release { tool: string; toolName: string; tag: string; name: string; link: string; date: Date; prerelease: boolean }
 
 export async function tools(): Promise<Tool[]> {
@@ -21,6 +22,7 @@ export async function news(): Promise<NewsItem[]> {
     href: `/news/${id}/`,
     date: data.date,
     description: data.description,
+    image: { src: artPaths('news', id).thumb, alt: data.cover.alt },
   }));
   const posts: NewsItem[] = (await cachedToolPosts(suite)).map((p: { title: string; link: string; date: Date; description: string; tool: string }) => ({
     title: p.title,

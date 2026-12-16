@@ -2,6 +2,10 @@
 title: Rename a token safely
 description: Change an Airframe token, see the stale citation Gantry catches, and verify the updated design records together.
 order: 4
+cover:
+  image: /walkthroughs/suite/airframe-tokens.webp
+  tools: [airframe, gantry]
+  alt: Airframe's token table
 ---
 
 ## Preview the token rename

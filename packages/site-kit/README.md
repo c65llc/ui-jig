@@ -102,6 +102,34 @@ writeAgentWorker('dist-worker', {
 `runWorkerFirst` refuses to skip the Worker for a folder that holds a
 markdown copy.
 
+## Content art
+
+Every walkthrough, guide and post carries a header graphic, a listing
+thumbnail and a link card (og:image) drawn in one design from a screenshot
+it names in front matter (ruling site-content-art):
+
+```yaml
+cover:
+  image: /walkthroughs/model-shop/starboard-gallery.webp   # under public/
+  second: /walkthroughs/model-shop/shop-home-phone.webp    # optional, drawn as a phone
+  tools: [airframe, starboard, gantry]                     # marks; the first sets the accent
+  alt: Starboard's gallery of the shop's screens
+  kind: GUI walkthrough                                     # optional label
+```
+
+```js
+import { artPaths, renderContentArt } from '@uijig/site-kit/art';
+await renderContentArt(pieces, { publicDir: 'public' });               // draw what changed (Playwright + sharp)
+const stale = await renderContentArt(pieces, { publicDir: 'public', check: true }); // no browser
+artPaths('blog', 'introducing-x'); // { header, thumb, card } site paths
+```
+
+`pieces` is `[{ collection, slug, title, kind, site, cover }]`. The art
+goes to `public/art/<collection>/<slug>/{header.webp,thumb.webp,card.jpg}`
+with a source hash per image in `public/art/sources.json`; the check
+fails when a title, a screenshot or the design changed since the art was
+drawn, so a recapture also needs a redraw.
+
 ## Changing it
 
 Edit here, then move each site's pin (its `package.json` and lockfile)

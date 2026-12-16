@@ -2,6 +2,10 @@
 title: Review and close a defect
 description: Reproduce a broken cart link, file it against the existing ruling, and close it with a gate that proves the fix.
 order: 3
+cover:
+  image: /walkthroughs/suite/gantry-defects.webp
+  tools: [gantry]
+  alt: Gantry's defect list
 ---
 
 ## Reproduce the regression

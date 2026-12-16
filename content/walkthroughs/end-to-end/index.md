@@ -2,6 +2,11 @@
 title: From design system to enforced UI
 description: Follow one small app through all three tools, in screenshots. Set up a design system and its components in Airframe, wireframe the screens in Starboard, then record decisions in Gantry and hold the build to them.
 order: 1
+cover:
+  image: /walkthroughs/suite/starboard-screen.webp
+  second: /walkthroughs/suite/web-list-light.webp
+  tools: [airframe, starboard, gantry]
+  alt: Starboard's screen editor on the plant list, beside the running Greenhouse app
 ---
 
 ## The example

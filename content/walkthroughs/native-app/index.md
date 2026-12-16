@@ -2,6 +2,11 @@
 title: Bring an existing iOS and Android app into UI Jig
 description: Import a shared palette, map a journey across SwiftUI and Compose, and link a design decision to each platform’s UI test.
 order: 4
+cover:
+  image: /walkthroughs/almanac-calendar/editor-per-platform.webp
+  second: /walkthroughs/almanac-calendar/ios-month.webp
+  tools: [airframe, starboard, gantry]
+  alt: A native macOS calendar window beside the same app on an iPhone
 ---
 
 Choose one journey that already ships on both platforms. A list that opens a detail screen is enough to trace an action from design to implementation. Work in the app repository so the reference changes alongside the code.

@@ -3,6 +3,7 @@ import { getCollection, getEntry, render } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import Workflow from '../components/Workflow.astro';
 import { suiteStructuredData } from '@uijig/site-kit/discovery';
+import { artPaths } from '@uijig/site-kit/art';
 
 const entry = await getEntry('home', 'intro');
 if (!entry) throw new Error('Missing UI Jig home content');
@@ -90,7 +91,7 @@ const structuredData = suiteStructuredData({
       <div class="section-heading"><h2 id="workflow-title">Follow a change</h2><div class="overview-copy"><Content /></div></div>
       <div class="guide-grid">
         {guides.map(({ id, data }) => (
-          <a class="guide-card" href={`/walkthroughs/${id}/`}><h3>{data.title}</h3><p>{data.description}</p></a>
+          <a class="guide-card has-art" href={`/walkthroughs/${id}/`}><img class="guide-art" src={artPaths('walkthroughs', id).thumb} width="960" height="480" alt="" loading="lazy" decoding="async"><h3>{data.title}</h3><p>{data.description}</p></a>
         ))}
       </div>
     </div>

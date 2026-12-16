@@ -2,7 +2,7 @@
 title: "Comparison and alternatives"
 description: "How plain-text, Git-native UI governance with Airframe, Starboard and Gantry compares with Style Dictionary, Tokens Studio, Figma Dev Mode and screenshot diffing, and when to use each."
 source: src/pages/compare/index.astro
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # Comparison and alternatives

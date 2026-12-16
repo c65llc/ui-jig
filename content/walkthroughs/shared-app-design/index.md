@@ -2,6 +2,10 @@
 title: Share one design system across several apps
 description: Keep a base design system in one place, extend it from each app, lay out the shared shell in Starboard, and hold every app to it with Gantry rulings.
 order: 5
+cover:
+  image: /walkthroughs/almanac-tasks/airframe-components.webp
+  tools: [airframe, starboard, gantry]
+  alt: Airframe's component list for a shared design base
 ---
 
 Several apps that belong together should look like one family, and each copy of a shared palette drifts on its own. UI Jig's own desktop apps are built this way: Starboard, Gantry and Airframe share one neutral, native-feeling app chrome, kept in one base design system that each app extends, lays out and enforces with the tools themselves. This walkthrough follows that setup, so every file it names is one you can open.

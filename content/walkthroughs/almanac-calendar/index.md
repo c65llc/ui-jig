@@ -2,6 +2,11 @@
 title: Build one calendar for four platforms
 description: Take one design system to native macOS, iOS, Android and Windows apps. Extend a shared base in Airframe, lay out each form factor in Starboard, rule where the platforms differ in Gantry, and try the result live.
 order: 6
+cover:
+  image: /walkthroughs/almanac-calendar/starboard-month.webp
+  second: /walkthroughs/almanac-calendar/ios-month.webp
+  tools: [airframe, starboard, gantry]
+  alt: Starboard's month screen for the calendar, beside the iPhone month view
 ---
 
 Almanac Calendar is a calendar with year, month, week and day views, an event's details, and an editor. It ships as four native apps, SwiftUI on macOS and iOS, Jetpack Compose on Android and WinUI on Windows, and every one of them takes its colours, sizes and type from one design system. This walkthrough follows the example in [`examples/calendar`](https://github.com/c65llc/ui-jig/tree/main/examples/calendar) through the three tools.

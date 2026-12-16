@@ -91,6 +91,16 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
 .guide-card:hover :is(h2, h3) { text-decoration: underline; text-underline-offset: .2em; }
 .guide-card :is(h2, h3) { font-size: clamp(1.55rem, 2.4vw, 2rem); line-height: 1.1; }
 .guide-card p { color: var(--muted); }
+.guide-card.has-art { padding-top: 0; overflow: hidden; }
+/* The piece's thumbnail (content art), edge to edge at the top of its card. */
+.guide-art { display: block; width: calc(100% + 2 * clamp(1.2rem, 2.5vw, 2rem)); max-width: none; margin-inline: calc(-1 * clamp(1.2rem, 2.5vw, 2rem)); margin-bottom: .55rem; aspect-ratio: 2 / 1; height: auto; background: #101e30; }
+.article-art { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; border-radius: .6rem; overflow: hidden; background: #101e30; }
+.article-art img { display: block; width: 100%; height: auto; }
+.article-art + .article-header { padding-top: clamp(1.8rem, 4vw, 3.2rem); }
+.feed-item.has-art { display: grid; grid-template-columns: minmax(9rem, 15rem) 1fr; column-gap: 1.4rem; align-items: start; }
+.feed-item.has-art > :not(.feed-art) { grid-column: 2; }
+.feed-art { grid-column: 1; grid-row: 1 / span 3; display: block; border-radius: .4rem; overflow: hidden; background: #101e30; }
+.feed-art img { display: block; width: 100%; aspect-ratio: 2 / 1; height: auto; }
 .index-shell { min-height: 70vh; padding-block: clamp(2.8rem, 6vw, 5.5rem); }
 .index-shell > .lede { max-width: 58ch; margin-bottom: 2rem; }
 .article-shell { max-width: 67rem; }
@@ -114,6 +124,10 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
 .prose p code { padding: .12em .28em; border-radius: .2rem; background: #e4eaf1; overflow-wrap: anywhere; }
 .prose code { font: .875em/1.55 var(--mono); }
 .prose pre { padding: 1rem 1.2rem; border-radius: .45rem; overflow-x: auto; }
+/* A code block's caption: its file name (```yaml title="docs/flows/screens.yaml"), else its language (scripts/shiki-titles.mjs). */
+.prose pre[data-caption] { position: relative; padding-top: 2.6rem; }
+.prose pre[data-caption]::before { content: attr(data-caption); position: absolute; inset: 0 0 auto; padding: .45rem 1.2rem; border-bottom: 1px solid #ffffff1f; font: 600 .78rem/1.4 var(--mono); letter-spacing: .02em; color: #c9d3dc; background: #ffffff0d; }
+.prose pre[data-caption-kind="language"]::before { text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; color: #93a5b5; }
 .next-link { display: grid; gap: .3rem; margin-top: 2.75rem; padding: 1.2rem; border-block: 1px solid var(--border); }
 .next-link span { font: .875rem/1.5 var(--mono); text-transform: uppercase; }
 .next-link strong { font-size: 1.2rem; }
@@ -123,6 +137,9 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
 }
 @media (max-width: 48rem) {
   .section-heading, .tools-grid, .guide-grid, .article-layout { grid-template-columns: 1fr; }
+  .feed-item.has-art { grid-template-columns: 1fr; }
+  .feed-item.has-art > *, .feed-art { grid-column: 1; grid-row: auto; }
+  .feed-art { margin-bottom: .8rem; }
   h1 { max-width: 14ch; font-size: clamp(3rem, 9.4vw, 4.4rem); }
   .tool-heading { align-items: center; flex-direction: row; }
   .contents nav { position: static; }

@@ -2,6 +2,11 @@
 title: Design a responsive shop for phone and desktop
 description: Build Hoardstone, a shop for 3D models to print and play, with all three tools. Theme it by collection with an Airframe accent group, give each screen a phone and a desktop layout in Starboard, and hold the responsive decisions with Gantry rulings and a gate.
 order: 6
+cover:
+  image: /walkthroughs/model-shop/starboard-gallery.webp
+  second: /walkthroughs/model-shop/shop-home-phone.webp
+  tools: [airframe, starboard, gantry]
+  alt: Starboard's gallery of the shop's screens, beside the shop's home page on a phone
 ---
 
 ## The example

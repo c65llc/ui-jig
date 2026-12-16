@@ -5,6 +5,7 @@ import { agentMarkdown } from '@sagegrouse/astro/agent-markdown';
 import { discovery } from '@uijig/site-kit/integration';
 
 import { listing, newsMarkdown, readEntries, releasesMarkdown } from './scripts/agent-markdown.mjs';
+import { captionTransformer } from './scripts/shiki-titles.mjs';
 
 const content = fileURLToPath(new URL('./content/', import.meta.url));
 
@@ -12,6 +13,8 @@ export default defineConfig({
   site: 'https://uijig.com',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'never' },
+  // Every code block is captioned with its file name or language (scripts/shiki-titles.mjs).
+  markdown: { shikiConfig: { theme: 'github-dark', transformers: [captionTransformer] } },
   integrations: [
     // The sitemap (with /llms.txt), robots.txt, and the discovery check that
     // fails the build if the /llms.txt links or the JSON-LD graph drift.

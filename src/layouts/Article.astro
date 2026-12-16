@@ -8,11 +8,14 @@ interface Props {
   headings: { depth: number; slug: string; text: string }[];
   next?: { href: string; title: string };
   date?: Date;
+  /** The piece's content art (scripts/content-art.mjs): header graphic, link card and the picture's description. */
+  art?: { header: string; card: string; alt: string };
 }
-const { title, description, section, headings, next, date } = Astro.props;
+const { title, description, section, headings, next, date, art } = Astro.props;
 ---
-<Site {title} {description}>
+<Site {title} {description} image={art?.card}>
   <div class="wrap article-shell">
+    {art && <figure class="article-art"><img src={art.header} width="1600" height="600" alt={art.alt} fetchpriority="high"></figure>}
     <div class="article-header">
       <p class="eyebrow"><span class="square"></span><a href={section.href}>{section.label}</a></p>
       <h1>{title}</h1>

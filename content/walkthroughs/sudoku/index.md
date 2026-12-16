@@ -2,6 +2,11 @@
 title: Build a game for three platforms
 description: Take Ninefold, a small sudoku game for iOS, Android and the web, through all three tools. Give it a design system of its own, draw its screens once for every platform, hold each build to the same rulings, then capture the web build and file what the screenshots show.
 order: 6
+cover:
+  image: /walkthroughs/sudoku/starboard-board.webp
+  second: /walkthroughs/sudoku/game-midgame.webp
+  tools: [airframe, starboard, gantry]
+  alt: Starboard's board screen for the game, beside a game in progress on a phone
 ---
 
 ## The example

@@ -11,7 +11,8 @@ const description = 'News from UI Jig, with the articles from the Airframe, Star
     <p class="lede">{description} Subscribe to <a href="/news/rss.xml">the news feed (RSS)</a>, which carries all of it.</p>
     <ol class="feed-list">
       {items.map((item) => (
-        <li class:list={['feed-item', item.tool?.id]}>
+        <li class:list={['feed-item', item.tool?.id, item.image && 'has-art']}>
+          {item.image && <a class="feed-art" href={item.href} tabindex="-1" aria-hidden="true"><img src={item.image.src} width="960" height="480" alt="" loading="lazy" decoding="async"></a>}
           <p class="feed-meta">
             <time datetime={item.date.toISOString()}>{day.format(item.date)}</time>
             <span class="feed-source">{item.tool ? `${item.tool.title} blog` : 'UI Jig'}</span>
