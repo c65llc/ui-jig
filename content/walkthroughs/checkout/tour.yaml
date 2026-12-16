@@ -1,0 +1,48 @@
+project: examples/checkout
+# Shared by the three checkout walkthroughs (checkout, review, rename).
+assetFolder: checkout
+viewport: {width: 1400, height: 880}
+scale: 1
+shots:
+  - {id: web-cart, app: example, route: "index.html", viewport: {width: 900, height: 620}}
+  - {id: web-review, app: example, route: "review/", viewport: {width: 900, height: 620}}
+  - {id: starboard-cart, app: starboard, route: "#/screens/checkout.cart"}
+  - {id: starboard-walk, app: starboard, route: "#/flows/review-order/walk"}
+  - {id: starboard-map, app: starboard, route: "#/map"}
+  - {id: airframe-component, app: airframe, route: "#/components/checkout-button"}
+  - {id: airframe-tokens, app: airframe, route: "#/tokens"}
+  - {id: gantry-ruling, app: gantry, route: "#/ruling/checkout-action"}
+  - {id: gantry-ledger, app: gantry, route: "#/ledger"}
+  - id: airframe-token
+    app: airframe
+    route: "#/tokens"
+    steps:
+      - click: "role=button[name='checkout-continue-min-height']"
+      - wait: 300
+  - id: airframe-usages
+    app: airframe
+    route: "#/tokens"
+    steps:
+      - click: "role=button[name='checkout-continue-min-height']"
+      - click: "role=link[name='Usages of checkout-continue-min-height']"
+      - wait: 600
+  - id: gantry-new-defect
+    app: gantry
+    route: "#/defects"
+    steps: &new-defect
+      - click: "role=button[name='New defect']"
+      - fill: {selector: "role=dialog >> role=textbox >> nth=0", value: Cart loops back to itself}
+      - select: {selector: "role=dialog >> role=combobox >> nth=0", value: unseen}
+      - select: {selector: "role=dialog >> role=combobox >> nth=1", value: blocking}
+      - click: "role=dialog >> role=checkbox[name=/^checkout-action/]"
+      - click: "role=dialog >> role=checkbox[name='web']"
+      - wait: 400
+  - id: gantry-defect-filed
+    app: gantry
+    route: "#/defects"
+    steps:
+      - *new-defect
+      - click: "role=button[name='File defect']"
+      - wait: 800
+      - click: "role=button[name='Board']"
+      - wait: 400

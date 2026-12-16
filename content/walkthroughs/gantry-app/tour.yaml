@@ -1,0 +1,72 @@
+project: examples/sudoku
+# Each shot replays the steps before it: every shot opens a fresh copy of
+# the project, and the anchors below name each stage of the walkthrough.
+viewport: {width: 1400, height: 880}
+scale: 1
+shots:
+  - id: ledger
+    app: gantry
+    route: "#/ledger"
+    alt: Gantry's ledger of Ninefold's twelve rulings, each with its status on iOS, Android and the web.
+
+  - id: ruling
+    app: gantry
+    route: "#/ruling/keypad"
+    alt: The keypad ruling, with its current answer, a cell per platform, its assertions and the evidence that cites it.
+
+  - id: pass
+    app: gantry
+    route: "#/passes"
+    steps:
+      - click: "role=link[name=/^001/]"
+      - wait: 800
+    alt: Design pass 001, the first playable build, with the rulings it checked, the defect it found and its frames.
+
+  - id: compare
+    app: gantry
+    route: "#/compare"
+    steps: &compare
+      - select: {selector: "role=combobox >> nth=0", value: 001-web-play-board-web-narrow}
+      - select: {selector: "role=combobox >> nth=1", value: 001-web-play-board-hint-dark}
+      - wait: 1000
+    alt: The Compare view with the board in the light and dark appearances side by side.
+
+  - id: flag
+    app: gantry
+    route: "#/compare"
+    steps: &flag
+      - *compare
+      - click: "role=button[name=/^Flag Discrepancy/]"
+      - wait: 500
+      - fill: {selector: "role=dialog >> role=textbox >> nth=0", value: Keypad counts are hard to read in dark mode}
+      - select: {selector: "role=dialog >> role=combobox >> nth=0", value: residue}
+      - select: {selector: "role=dialog >> role=combobox >> nth=1", value: polish}
+      - click: "role=dialog >> role=checkbox[name=/^keypad/]"
+      - wait: 400
+    alt: The New defect form opened from Compare, with both frames already ticked, the keypad ruling and the web platform.
+
+  - id: filed
+    app: gantry
+    route: "#/compare"
+    steps:
+      - *flag
+      - click: "role=button[name='File defect']"
+      - wait: 800
+      - goto: "#/defects"
+      - wait: 600
+      - click: "role=button[name='Board']"
+      - wait: 500
+    alt: The defect board with the new defect open beside the one the pass found.
+
+  - id: amend
+    app: gantry
+    route: "#/ruling/keypad"
+    steps:
+      - click: "role=button[name='Amend this ruling']"
+      - wait: 600
+      - fill: {selector: "main form input >> nth=0", value: "Dark keypad counts use the secondary text colour, so they pass 4.5:1 on the key fill."}
+      - select: {selector: "main select >> nth=1", value: answer}
+      - fill: {selector: "main form input >> nth=1", value: design}
+      - eval: "(() => { const el = [...document.querySelectorAll('main h2, main h3')].find((h) => h.textContent.trim() === 'Amend'); let p = el?.parentElement; while (p && p.scrollHeight <= p.clientHeight + 1) p = p.parentElement; if (el && p) p.scrollTop += el.getBoundingClientRect().top - p.getBoundingClientRect().top - 16; })()"
+      - wait: 300
+    alt: The form for amending the keypad ruling, which records why the answer changed.

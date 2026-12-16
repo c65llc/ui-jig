@@ -98,7 +98,8 @@ function checkTour(article, tour, file) {
     ids.add(shot.id);
     if (![...TOOLS, "example"].includes(shot.app)) fail(`shot ${shot.id}: app must be starboard, gantry, airframe or example.`);
     if (shot.scheme && !["light", "dark"].includes(shot.scheme)) fail(`shot ${shot.id}: scheme must be light or dark.`);
-    for (const step of shot.steps ?? []) {
+    // A step list may nest lists (YAML anchors), so one shot can replay the steps of the shots before it.
+    for (const step of (shot.steps ?? []).flat(Infinity)) {
       const kinds = Object.keys(step);
       if (kinds.length !== 1 || !STEP_KINDS.includes(kinds[0])) fail(`shot ${shot.id}: a step is one of ${STEP_KINDS.join(", ")}; got ${JSON.stringify(step)}.`);
     }
@@ -249,7 +250,8 @@ async function shoot(browser, base, tour, shot, project) {
       }
     }
     await settle(page);
-    for (const step of shot.steps ?? []) {
+    // A step list may nest lists (YAML anchors), so one shot can replay the steps of the shots before it.
+    for (const step of (shot.steps ?? []).flat(Infinity)) {
       await runStep(page, step);
       await page.waitForTimeout(150);
     }

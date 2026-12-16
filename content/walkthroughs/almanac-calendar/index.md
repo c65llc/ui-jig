@@ -1,7 +1,7 @@
 ---
 title: Build one calendar for four platforms
 description: Take one design system to native macOS, iOS, Android and Windows apps. Extend a shared base in Airframe, lay out each form factor in Starboard, rule where the platforms differ in Gantry, and try the result live.
-order: 6
+order: 10
 cover:
   image: /walkthroughs/almanac-calendar/starboard-month.webp
   second: /walkthroughs/almanac-calendar/ios-month.webp

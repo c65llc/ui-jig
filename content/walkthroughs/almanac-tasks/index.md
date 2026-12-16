@@ -1,7 +1,7 @@
 ---
 title: Share one design base between two apps
 description: Build a second app, a to-do list with many lists, on the same design base as the calendar. Reuse its tokens, components, widgets and rulings on four platforms, and add only what is the app's own.
-order: 7
+order: 11
 cover:
   image: /walkthroughs/almanac-tasks/starboard-list.webp
   second: /walkthroughs/almanac-tasks/ios-lists.webp

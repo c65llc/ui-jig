@@ -1,0 +1,72 @@
+project: examples/greenhouse
+# Each shot replays the steps before it: every shot opens a fresh copy of
+# the project, and the anchors below name each stage of the walkthrough.
+viewport: {width: 1400, height: 880}
+scale: 1
+shots:
+  - id: tokens
+    app: airframe
+    route: "#/tokens"
+    steps:
+      - click: "role=button[name='leaf-600']"
+      - wait: 300
+    alt: Airframe's Tokens view of Greenhouse with leaf-600 selected and its mode keys and emitted names in the Inspector.
+
+  - id: picker
+    app: airframe
+    route: "#/tokens/leaf-600/edit"
+    steps: &picker
+      - click: "role=button[name='Pick a colour for Value']"
+      - fill: {selector: "role=spinbutton[name='Lightness, exactly']", value: "0.44"}
+      - press: Tab
+      - fill: {selector: "role=spinbutton[name='Chroma, exactly']", value: "0.14"}
+      - press: Tab
+      - wait: 300
+    alt: The token's edit form with the colour picker open at oklch(44% 0.14 150), and what each platform will write.
+
+  - id: preview
+    app: airframe
+    route: "#/tokens/leaf-600/edit"
+    steps: &preview
+      - *picker
+      - click: "role=button[name='Use this colour']"
+      - click: "role=button[name='Preview']"
+      - wait: 800
+      - eval: "[...document.querySelectorAll('main h2, main h3')].find((h) => h.textContent.trim() === 'Preview')?.scrollIntoView({block: 'start'})"
+    alt: The preview of the edit, listing every generated file the save will change.
+
+  - id: saved
+    app: airframe
+    route: "#/tokens/leaf-600/edit"
+    steps: &saved
+      - *preview
+      - click: "role=button[name='Save']"
+      - wait: 800
+      - goto: "#/tokens"
+      - wait: 600
+      - click: "role=button[name='leaf-600']"
+      - wait: 300
+    alt: Back in the Tokens view, leaf-600 now darker in both appearances.
+
+  - id: contrast
+    app: airframe
+    route: "#/tokens/leaf-600/edit"
+    steps:
+      - *saved
+      - goto: "#/contrast"
+      - wait: 800
+    alt: The Contrast view checking every text and background pair after the change.
+
+  - id: components
+    app: airframe
+    route: "#/components/button"
+    alt: The button component, with the tokens it owns, the files that implement it and its Gantry ruling.
+
+  - id: specimen
+    app: airframe
+    route: "#/tokens/leaf-600/edit"
+    steps:
+      - *saved
+      - goto: "#/specimen"
+      - wait: 800
+    alt: The Specimen view drawing the palette, type and spacing with the new leaf-600.

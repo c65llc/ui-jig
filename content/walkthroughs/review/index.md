@@ -1,11 +1,11 @@
 ---
 title: Review and close a defect
 description: Reproduce a broken cart link, file it against the existing ruling, and close it with a gate that proves the fix.
-order: 3
+order: 6
 cover:
-  image: /walkthroughs/suite/gantry-defects.webp
+  image: /walkthroughs/checkout/gantry-defect-filed.webp
   tools: [gantry]
-  alt: Gantry's defect list
+  alt: Gantry’s defects board with the cart-loop defect open
 ---
 
 ## Reproduce the regression
@@ -15,6 +15,11 @@ Use a clean copy of the [checkout example](/checkout-example.tar.gz). In `web/in
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
+
+<figure class="shot">
+  <a href="/walkthroughs/checkout/web-review.webp"><img src="/walkthroughs/checkout/web-review.webp" width="900" height="620" alt="The order review page the Continue link should open." loading="lazy" decoding="async"></a>
+  <figcaption>Where <strong>Continue to review</strong> should land. After the edit, the link reopens the cart instead.</figcaption>
+</figure>
 
 Selecting **Continue to review** now returns to the cart. The Starboard flow still points to the registered review screen, and Airframe’s generated CSS still supplies the right token. Run the checks in a second terminal.
 
@@ -35,6 +40,18 @@ The fixture uses the `unseen` class for defects missed in review and requires a 
 gantry new defect --title 'Cart loops back to itself' \
   --class unseen --severity blocking --ruling checkout-action --platform web
 ```
+
+In the Gantry app, open **Defects** and choose **New defect**. Fill in the same title, class and severity, tick the `checkout-action` ruling and the web platform, and check the preview of the file it will write.
+
+<figure class="shot">
+  <a href="/walkthroughs/checkout/gantry-new-defect.webp"><img src="/walkthroughs/checkout/gantry-new-defect.webp" width="1400" height="880" alt="Gantry’s New defect dialog with the title Cart loops back to itself, class unseen, severity blocking, and the checkout-action ruling ticked." loading="lazy" decoding="async"></a>
+  <figcaption>The dialog writes the same <code>D-0001.md</code> as the command. The preview lists the generated files that <code>gantry generate</code> will refresh.</figcaption>
+</figure>
+
+<figure class="shot">
+  <a href="/walkthroughs/checkout/gantry-defect-filed.webp"><img src="/walkthroughs/checkout/gantry-defect-filed.webp" width="1400" height="880" alt="Gantry’s defects board with D-0001 Cart loops back to itself in the Open column." loading="lazy" decoding="async"></a>
+  <figcaption><strong>File defect</strong> puts D-0001 on the board, open and blocking, citing the ruling.</figcaption>
+</figure>
 
 Open `docs/design/defects/D-0001.md`. Add a short account of what happened and the specific region involved. Paste this after the closing front-matter delimiter.
 

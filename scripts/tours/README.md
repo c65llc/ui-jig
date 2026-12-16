@@ -75,6 +75,20 @@ shots:
     alt: Starboard's screen editor showing the month view   # for the article's author
 ```
 
+Each shot starts from a fresh copy of the project, so a GUI walkthrough
+whose shots build on each other replays the earlier steps. Name a step
+list with a YAML anchor and nest it; nested lists are flattened in order:
+
+```yaml
+shots:
+  - id: new-screen
+    steps: &new-screen
+      - click: "role=button[name=/^Screen: /]"
+      - click: "role=button[name='New screen…']"
+  - id: regions
+    steps: [*new-screen, {click: "role=treeitem[name=/^header/]"}, {press: Enter}]
+```
+
 Tool shots open the project through the app's test hook
 (`window.__starboardE2E`, `__gantryE2E`, `__airframeE2E`), which the apps
 install under browser automation, so a tour needs no file picker. An
