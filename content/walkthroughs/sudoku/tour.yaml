@@ -86,4 +86,7 @@ shots:
   - id: gantry-defects
     app: gantry
     route: "#/defects"
+    steps:
+      - click: "role=button[name='Board']"
+      - wait: '[data-layout="board"]'
     alt: Gantry's defects board with one open defect, the hint cell that reads as a mistake in dark mode

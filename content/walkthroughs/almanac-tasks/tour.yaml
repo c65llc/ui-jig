@@ -46,8 +46,10 @@ shots:
     alt: Almanac Tasks on macOS in high contrast, every colour from the shared base's high-contrast theme.
   - id: airframe-components
     app: airframe
-    route: "#/components"
-    alt: Airframe's components for the tasks app, the base's shared components with the app's owner files.
+    route: "#/components/checkbox"
+    steps:
+      - wait: "text=Round checkbox"
+    alt: Airframe's inherited Almanac checkbox showing its Gantry ruling and owned tokens.
   - id: starboard-list
     app: starboard
     route: "#/screens/list.tasks"

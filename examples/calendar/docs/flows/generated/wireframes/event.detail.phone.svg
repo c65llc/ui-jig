@@ -26,12 +26,11 @@
 <text class="name" x="393" y="200" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendar</text>
 <rect class="region" x="46" y="206" width="12" height="100" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M46 206 L58 306 M58 206 L46 306" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="52" y="216" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendar/tag</text>
 <rect class="region" x="66" y="244" width="289" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="74" y="260" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Work</text>
 <text class="name" x="349" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendar/name</text>
 <rect class="region" x="363" y="244" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="389" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendar/count</text>
+<text class="label" x="371" y="260" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">C…</text>
 <rect class="region" x="38" y="322" width="365" height="200" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M38 322 L403 522 M403 322 L38 522" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="46" y="426" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Studio B</text>

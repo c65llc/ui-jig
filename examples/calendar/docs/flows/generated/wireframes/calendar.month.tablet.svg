@@ -34,33 +34,28 @@
 <text class="label" x="50" y="135" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">side/mini-m…</text>
 <text class="name" x="224" y="132" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/mini-month</text>
 <rect class="region" x="46" y="138" width="19" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="59" y="148" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/d1</text>
 <rect class="region" x="73" y="138" width="19" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="85.5" y="148" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/d2</text>
 <rect class="region" x="99.5" y="138" width="19" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="112.5" y="148" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/d3</text>
 <rect class="region" x="42" y="174" width="188" height="454" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="50" y="187" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">side/work</text>
 <text class="name" x="224" y="184" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/work</text>
 <rect class="region" x="46" y="327" width="12" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M46 327 L58 487 M58 327 L46 487" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="52" y="337" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/work/tag</text>
 <rect class="region" x="66" y="395" width="120" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="74" y="411" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Wo…</text>
 <text class="name" x="180" y="405" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/work/name</text>
 <rect class="region" x="194" y="395" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="220" y="405" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/work/count</text>
+<text class="label" x="202" y="411" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">C…</text>
 <rect class="region" x="42" y="636" width="188" height="454" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="50" y="649" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">side/home</text>
 <text class="name" x="224" y="646" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/home</text>
 <rect class="region" x="46" y="789" width="12" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M46 789 L58 949 M58 789 L46 949" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="52" y="799" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/home/tag</text>
 <rect class="region" x="66" y="857" width="120" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="74" y="873" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Ho…</text>
 <text class="name" x="180" y="867" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/home/name</text>
 <rect class="region" x="194" y="857" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="220" y="867" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/home/count</text>
+<text class="label" x="202" y="873" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">C…</text>
 <rect class="region" x="42" y="1098" width="188" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="50" y="1122" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Add calen…</text>
 <text class="name" x="224" y="1108" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">side/new-calendar</text>
@@ -77,7 +72,7 @@
 <text class="label" x="338" y="162" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">2</text>
 <text class="name" x="400" y="132" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tuesday</text>
 <rect class="region" x="414" y="122" width="76" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="484" y="132" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">wednesday</text>
+<text class="label" x="422" y="162" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3 · Sta…</text>
 <rect class="region" x="498" y="122" width="76" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="506" y="162" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">4</text>
 <text class="name" x="568" y="132" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">thursday</text>

@@ -39,9 +39,9 @@
 <text class="label" x="44" y="398" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">12.4k followers · 86 models</text>
 <text class="name" x="301" y="390" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">followers</text>
 <rect class="region" x="1348.5" y="380" width="103.5" height="28" rx="4" fill="#C9C9C1" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="1446" y="390" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">follow</text>
-<g class="lock" fill="none" stroke="#5B5F66" stroke-width="1"><path d="M1354.5 386 V384 A3 3 0 0 1 1360.5 384 V386"/><rect x="1353.5" y="386" width="8" height="5" rx="1" fill="#5B5F66"/></g>
-<text class="cap" x="1407.5" y="390" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">signedIn</text>
+<text class="label" x="1356.5" y="398" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Fo…</text>
+<g class="lock" fill="none" stroke="#5B5F66" stroke-width="1"><path d="M1393 386 V384 A3 3 0 0 1 1399 384 V386"/><rect x="1392" y="386" width="8" height="5" rx="1" fill="#5B5F66"/></g>
+<text class="cap" x="1446" y="390" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">signedIn</text>
 <rect class="region" x="32" y="420" width="1424" height="392" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="40" y="433" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">sets</text>
 <text class="name" x="1450" y="430" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">sets</text>
