@@ -5,12 +5,12 @@
 <text class="label" x="40" y="45" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">header</text>
 <text class="name" x="400" y="42" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">header</text>
 <rect class="region" x="36" y="48" width="91" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="121" y="58" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">header/logo</text>
+<text class="label" x="44" y="66" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Hoardstone</text>
 <rect class="region" x="135" y="48" width="183.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="143" y="66" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Search mode…</text>
 <text class="name" x="312.5" y="58" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">header/search</text>
 <rect class="region" x="326.5" y="48" width="75.5" height="28" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="396" y="58" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">header/bag</text>
+<text class="label" x="334.5" y="66" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Bag · 3</text>
 <defs><clipPath id="sb-clip"><rect x="32" y="88" width="374" height="716"/></clipPath></defs>
 <g clip-path="url(#sb-clip)">
 <rect class="region" x="32" y="88" width="374" height="716" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
@@ -65,7 +65,7 @@
 <rect class="tab" x="40" y="668" width="83.5" height="32" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="48" y="688" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135" font-weight="600">about</text>
 <rect class="region" x="131.5" y="668" width="83.5" height="32" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="209" y="678" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">print-settings</text>
+<text class="label" x="139.5" y="688" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">print-se…</text>
 <rect class="region" x="223" y="668" width="83.5" height="32" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="231" y="688" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">files</text>
 <text class="name" x="300.5" y="678" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">files</text>

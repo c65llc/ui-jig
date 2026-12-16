@@ -29,7 +29,7 @@
 <text class="name" x="397" y="232" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account</text>
 <rect class="region" x="42" y="292" width="32" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M42 292 L74 452 M74 292 L42 452" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="68" y="302" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/avatar</text>
+<text class="label" x="50" y="376" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">A…</text>
 <rect class="region" x="82" y="326" width="154.5" height="92" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="90" y="339" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">account/w…</text>
 <text class="name" x="230.5" y="336" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/who</text>
@@ -48,21 +48,19 @@
 <rect class="region" x="42" y="534" width="357" height="180" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <rect class="region" x="46" y="550" width="12" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M46 550 L58 710 M58 550 L46 710" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="52" y="560" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/tag</text>
 <rect class="region" x="66" y="618" width="289" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="74" y="634" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">List name</text>
 <text class="name" x="349" y="628" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/name</text>
 <rect class="region" x="363" y="618" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="389" y="628" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/count</text>
+<text class="label" x="371" y="634" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">C…</text>
 <rect class="region" x="42" y="722" width="357" height="180" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <rect class="region" x="46" y="738" width="12" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M46 738 L58 898 M58 738 L46 898" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="52" y="748" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/tag</text>
 <rect class="region" x="66" y="806" width="289" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="74" y="822" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">List name</text>
 <text class="name" x="349" y="816" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/name</text>
 <rect class="region" x="363" y="806" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="389" y="816" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/count</text>
+<text class="label" x="371" y="822" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">C…</text>
 <rect class="region" x="38" y="814" width="365" height="48" rx="4" fill="#C9C9C1" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="46" y="842" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Add calendar</text>
 <text class="name" x="397" y="824" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">add</text>

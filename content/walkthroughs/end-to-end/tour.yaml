@@ -29,6 +29,9 @@ shots:
   - id: gantry-defects
     app: gantry
     route: "#/defects"
+    steps:
+      - click: "role=button[name='Board']"
+      - wait: '[data-layout="board"]'
     viewport: {width: 1600, height: 706}
     staged: true
   - id: web-list-light

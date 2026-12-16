@@ -41,11 +41,11 @@
 <text class="label" x="46" y="667" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">days</text>
 <text class="name" x="824" y="664" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">days</text>
 <rect class="region" x="42" y="670" width="48" height="96" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="84" y="680" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">hour-labels</text>
+<text class="label" x="50" y="683" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">hou…</text>
 <rect class="region" x="46" y="686" width="40" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="80" y="696" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">nine</text>
+<text class="label" x="54" y="702" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">9 …</text>
 <rect class="region" x="46" y="718" width="40" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="80" y="728" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">ten</text>
+<text class="label" x="54" y="734" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">10…</text>
 <rect class="region" x="98" y="670" width="237.5" height="96" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="106" y="683" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">monday</text>
 <text class="name" x="329.5" y="680" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">monday</text>

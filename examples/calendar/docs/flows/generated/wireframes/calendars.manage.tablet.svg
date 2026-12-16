@@ -33,7 +33,7 @@
 <text class="name" x="828" y="277" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account</text>
 <rect class="region" x="38" y="409" width="32" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M38 409 L70 569 M70 409 L38 569" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="64" y="419" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/avatar</text>
+<text class="label" x="46" y="493" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">A…</text>
 <rect class="region" x="78" y="443" width="372" height="92" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="86" y="456" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">account/who</text>
 <text class="name" x="444" y="453" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/who</text>
@@ -52,30 +52,27 @@
 <rect class="region" x="38" y="722.5" width="792" height="180" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <rect class="region" x="42" y="738.5" width="12" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M42 738.5 L54 898.5 M54 738.5 L42 898.5" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="48" y="748.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/tag</text>
 <rect class="region" x="62" y="806.5" width="724" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="70" y="822.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">List name</text>
 <text class="name" x="780" y="816.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/name</text>
 <rect class="region" x="794" y="806.5" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="820" y="816.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/count</text>
+<text class="label" x="802" y="822.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">C…</text>
 <rect class="region" x="38" y="910.5" width="792" height="180" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <rect class="region" x="42" y="926.5" width="12" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M42 926.5 L54 1086.5 M54 926.5 L42 1086.5" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="48" y="936.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/tag</text>
 <rect class="region" x="62" y="994.5" width="724" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="70" y="1010.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">List name</text>
 <text class="name" x="780" y="1004.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/name</text>
 <rect class="region" x="794" y="994.5" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="820" y="1004.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/count</text>
+<text class="label" x="802" y="1010.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">C…</text>
 <rect class="region" x="38" y="1098.5" width="792" height="180" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <rect class="region" x="42" y="1114.5" width="12" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M42 1114.5 L54 1274.5 M54 1114.5 L42 1274.5" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="48" y="1124.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/tag</text>
 <rect class="region" x="62" y="1182.5" width="724" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="70" y="1198.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">List name</text>
 <text class="name" x="780" y="1192.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/name</text>
 <rect class="region" x="794" y="1182.5" width="32" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="820" y="1192.5" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">calendars/count</text>
+<text class="label" x="802" y="1198.5" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">C…</text>
 <rect class="region" x="34" y="1146" width="800" height="48" rx="4" fill="#C9C9C1" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="42" y="1174" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Add calendar</text>
 <text class="name" x="828" y="1156" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">add</text>

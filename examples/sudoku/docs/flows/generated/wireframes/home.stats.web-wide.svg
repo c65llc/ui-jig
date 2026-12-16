@@ -76,7 +76,7 @@
 <text class="label" x="784" y="268" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">31</text>
 <text class="name" x="910" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/played/value</text>
 <rect class="region" x="776" y="292" width="140" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="910" y="302" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/played/caption</text>
+<text class="label" x="784" y="308" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Played</text>
 <rect class="region" x="932" y="220" width="156" height="104" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="940" y="233" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">medium/s…</text>
 <text class="name" x="1082" y="230" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/solved</text>
@@ -84,7 +84,7 @@
 <text class="label" x="948" y="268" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">9…</text>
 <text class="name" x="1074" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/solved/value</text>
 <rect class="region" x="940" y="292" width="140" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="1074" y="302" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/solved/caption</text>
+<text class="label" x="948" y="308" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Solved</text>
 <rect class="region" x="1096" y="220" width="156" height="104" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="1104" y="233" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">medium/be…</text>
 <text class="name" x="1246" y="230" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/best</text>
@@ -101,7 +101,7 @@
 <text class="label" x="1276" y="268" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">9</text>
 <text class="name" x="1402" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/streak/value</text>
 <rect class="region" x="1268" y="292" width="140" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="1402" y="302" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/streak/caption</text>
+<text class="label" x="1276" y="308" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Streak</text>
 <rect class="region" x="56" y="356" width="680" height="212" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="64" y="369" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">hard</text>
 <text class="name" x="730" y="366" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">hard</text>
@@ -163,7 +163,7 @@
 <text class="label" x="784" y="496" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">31</text>
 <text class="name" x="910" y="482" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/played/value</text>
 <rect class="region" x="776" y="520" width="140" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="910" y="530" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/played/caption</text>
+<text class="label" x="784" y="536" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Played</text>
 <rect class="region" x="932" y="448" width="156" height="104" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="940" y="461" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">expert/s…</text>
 <text class="name" x="1082" y="458" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/solved</text>
@@ -171,7 +171,7 @@
 <text class="label" x="948" y="496" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">9…</text>
 <text class="name" x="1074" y="482" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/solved/value</text>
 <rect class="region" x="940" y="520" width="140" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="1074" y="530" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/solved/caption</text>
+<text class="label" x="948" y="536" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Solved</text>
 <rect class="region" x="1096" y="448" width="156" height="104" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="1104" y="461" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">expert/be…</text>
 <text class="name" x="1246" y="458" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/best</text>
@@ -188,7 +188,7 @@
 <text class="label" x="1276" y="496" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">9</text>
 <text class="name" x="1402" y="482" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/streak/value</text>
 <rect class="region" x="1268" y="520" width="140" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="name" x="1402" y="530" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/streak/caption</text>
+<text class="label" x="1276" y="536" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Streak</text>
 </g>
 <rect class="frame" x="24" y="24" width="1440" height="900" rx="8" fill="none" stroke="#9A9A92" stroke-width="2"/>
 </svg>

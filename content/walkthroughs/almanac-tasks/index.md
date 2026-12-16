@@ -35,8 +35,8 @@ What the two apps share is what makes them a family:
 - the rulings on navigation, colour tags, destructive confirms, density and completing a task.
 
 <figure class="shot">
-  <a href="/walkthroughs/almanac-tasks/airframe-components.webp"><img src="/walkthroughs/almanac-tasks/airframe-components.webp" width="1600" height="1000" alt="Airframe's components for the tasks app, the base's shared components with the app's owner files." loading="lazy"></a>
-  <figcaption>Airframe › Components on the tasks app. The base's components arrive from almanac; the app's own files implement them.</figcaption>
+  <a href="/walkthroughs/almanac-tasks/airframe-components.webp"><img src="/walkthroughs/almanac-tasks/airframe-components.webp" width="1600" height="1000" alt="Airframe's inherited Almanac checkbox showing its Gantry ruling and owned tokens." loading="lazy"></a>
+  <figcaption>Airframe › Components on the tasks app. The inherited checkbox carries its ruling and token definitions from Almanac.</figcaption>
 </figure>
 
 When the base changes, both apps see it the same way: `airframe extends diff` shows which tokens moved, and `airframe extends update` moves an app's pin.
