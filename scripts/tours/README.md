@@ -9,6 +9,12 @@ click. `capture.mjs` replays every step in Chromium and writes
 into that shared folder instead. When a tool's UI or an example
 changes, run it again and the pictures follow.
 
+The runner is the site kit's `@uijig/site-kit/tours`, which the tool
+sites also use for their tutorials; `capture.mjs` only says where
+uijig.com keeps its tours and pictures. A tour's `project` may also be
+`{repo, commit, path}`: a folder of another public repository, pinned at
+a full commit SHA and downloaded once into `.tours/projects/`.
+
 ## Run it
 
 ```sh
@@ -73,6 +79,20 @@ shots:
     clip: ".canvas"               # optional: crop to this element
     fullPage: false
     alt: Starboard's screen editor showing the month view   # for the article's author
+```
+
+Each shot starts from a fresh copy of the project, so a GUI walkthrough
+whose shots build on each other replays the earlier steps. Name a step
+list with a YAML anchor and nest it; nested lists are flattened in order:
+
+```yaml
+shots:
+  - id: new-screen
+    steps: &new-screen
+      - click: "role=button[name=/^Screen: /]"
+      - click: "role=button[name='New screen…']"
+  - id: regions
+    steps: [*new-screen, {click: "role=treeitem[name=/^header/]"}, {press: Enter}]
 ```
 
 Tool shots open the project through the app's test hook

@@ -11,9 +11,11 @@ interface Props {
   description: string;
   /** schema.org JSON-LD for the page, written into <head> as application/ld+json. */
   structuredData?: Record<string, unknown>;
+  /** The page's own link card (content art), else the site's social card. */
+  image?: string;
 }
 
-const { title, description, structuredData } = Astro.props;
+const { title, description, structuredData, image } = Astro.props;
 const pageTitle = Astro.url.pathname === '/' ? title : `${title} · UI Jig`;
 const brandIcon = '/assets/ui-jig-icon.svg';
 const links = [
@@ -37,7 +39,7 @@ const feeds = [
   <meta name="theme-color" content="#f3f5f8">
   <title>{pageTitle}</title>
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
-  <SocialMeta title={pageTitle} description={description} url={new URL(Astro.url.pathname, Astro.site)} />
+  <SocialMeta title={pageTitle} description={description} url={new URL(Astro.url.pathname, Astro.site)} {image} />
   <link rel="icon" type="image/svg+xml" href="/assets/ui-jig-favicon.svg">
   {feeds.map(({ href, title }) => <link rel="alternate" type="application/rss+xml" {title} href={new URL(href, Astro.site)}>)}
   <AgentHead {structuredData} />

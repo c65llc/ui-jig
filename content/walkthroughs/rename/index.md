@@ -1,7 +1,11 @@
 ---
 title: Rename a token safely
 description: Change an Airframe token, see the stale citation Gantry catches, and verify the updated design records together.
-order: 4
+order: 7
+cover:
+  image: /walkthroughs/checkout/airframe-token.webp
+  tools: [airframe, gantry]
+  alt: Airframe’s inspector for the checkout button token
 ---
 
 ## Preview the token rename
@@ -15,6 +19,16 @@ airframe rename --dry-run \
 ```
 
 The preview lists the token declaration, component inventory entry, and CSS consumer. The `--path` option supplies the full new DTCG path explicitly.
+
+<figure class="shot">
+  <a href="/walkthroughs/checkout/airframe-token.webp"><img src="/walkthroughs/checkout/airframe-token.webp" width="1400" height="880" alt="Airframe’s token list with checkout-continue-min-height selected, showing its component, mode value and emitted CSS name." loading="lazy" decoding="async"></a>
+  <figcaption>Before the rename, in the Airframe app: <strong>Tokens</strong>, then the token. The inspector shows the component that owns it and the CSS name Airframe emits.</figcaption>
+</figure>
+
+<figure class="shot">
+  <a href="/walkthroughs/checkout/airframe-usages.webp"><img src="/walkthroughs/checkout/airframe-usages.webp" width="1400" height="880" alt="Airframe’s usages page for checkout-continue-min-height: one read in web/checkout.css." loading="lazy" decoding="async"></a>
+  <figcaption><strong>Usages</strong> lists every file that reads the token. These are the reads the rename updates.</figcaption>
+</figure>
 
 ## Make the change and check the handoff
 
@@ -30,6 +44,11 @@ gantry lint --strict
 Airframe updates the files it manages and rebuilds `web/tokens.css`. Airframe lint passes. Gantry reports `ref-unresolved` in `docs/design/rulings/checkout-action.md` because the ruling body still cites `@token:checkout-continue-min-height`.
 
 In the ruling body, replace that citation with `@token:checkout-continue-target-height`. The wording of the ruling and the value of the token stay the same.
+
+<figure class="shot">
+  <a href="/walkthroughs/checkout/gantry-ruling.webp"><img src="/walkthroughs/checkout/gantry-ruling.webp" width="1400" height="880" alt="Gantry’s checkout-action ruling, whose current answer cites the token by name." loading="lazy" decoding="async"></a>
+  <figcaption>The citation to fix is in the ruling’s current answer. Choose <strong>Amend this ruling</strong> in the Gantry app to record the change with a reason, or edit the file.</figcaption>
+</figure>
 
 ```sh
 airframe usages checkout-continue-target-height

@@ -9,11 +9,12 @@
   },
   "scripts": {
     "dev": "pnpm social-card && astro dev",
-    "check": "pnpm test && sagegrouse check",
+    "check": "pnpm test && sagegrouse check && node scripts/content-art.mjs --check",
     "build": "pnpm social-card && pnpm check && astro build && sh scripts/package-example.sh",
     "preview": "astro preview",
     "test": "node --test",
-    "social-card": "cp packages/site-kit/src/social/uijig.png public/social-card.png"
+    "social-card": "cp packages/site-kit/src/social/uijig.png public/social-card.png",
+    "content-art": "node scripts/content-art.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.19",

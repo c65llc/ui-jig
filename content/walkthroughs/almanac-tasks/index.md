@@ -1,7 +1,12 @@
 ---
 title: Share one design base between two apps
 description: Build a second app, a to-do list with many lists, on the same design base as the calendar. Reuse its tokens, components, widgets and rulings on four platforms, and add only what is the app's own.
-order: 7
+order: 11
+cover:
+  image: /walkthroughs/almanac-tasks/starboard-list.webp
+  second: /walkthroughs/almanac-tasks/ios-lists.webp
+  tools: [airframe, starboard, gantry]
+  alt: Starboard's list screen for the to-do app, beside its iPhone lists
 ---
 
 Almanac Tasks is a to-do app in the spirit of the list apps people use every day: smart lists (My Day, Important, Planned) above the person's own lists, tasks with steps, a due date, a reminder and notes, and completing a task with Undo. Like [Almanac Calendar](/walkthroughs/almanac-calendar/), it ships on macOS, iOS, Android and Windows, and it is built on the same **Almanac** base. This walkthrough shows what the second app takes from the base and what it adds. The example is in [`examples/todo`](https://github.com/c65llc/ui-jig/tree/main/examples/todo).

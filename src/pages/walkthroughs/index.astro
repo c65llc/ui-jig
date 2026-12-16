@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { artPaths } from '@uijig/site-kit/art';
 import Site from '../../layouts/Site.astro';
 const guides = (await getCollection('walkthroughs')).sort((a, b) => a.data.order - b.data.order);
 const description = 'See one app go from design system to enforced UI, then work through a checkout change, review a defect, and see how cross-tool references fail and recover.';
@@ -10,7 +11,7 @@ const description = 'See one app go from design system to enforced UI, then work
     <p class="lede">{description}</p>
     <div class="guide-grid">
       {guides.map(({ id, data }) => (
-        <a class="guide-card" href={`/walkthroughs/${id}/`}><h2>{data.title}</h2><p>{data.description}</p></a>
+        <a class="guide-card has-art" href={`/walkthroughs/${id}/`}><img class="guide-art" src={artPaths('walkthroughs', id).thumb} width="960" height="480" alt="" loading="lazy" decoding="async"><h2>{data.title}</h2><p>{data.description}</p></a>
       ))}
     </div>
   </div>
