@@ -6,11 +6,10 @@ interface Props {
   projects: CollectionEntry<'tools'>[];
 }
 const { projects } = Astro.props;
-// Asset filenames stay stable so new screenshots and app marks need no layout changes.
 const stages = [
-  { id: 'airframe', purpose: 'Design the system', tagline: 'Colors, type & components', shot: 'airframe-tokens', alt: 'Airframe editing the Greenhouse design tokens, including light and dark color swatches.' },
-  { id: 'starboard', purpose: 'Compose the experience', tagline: 'Screens, layouts & flows', shot: 'starboard-screen', alt: 'Starboard editing the My plants screen, with the layout tree beside the wireframe.' },
-  { id: 'gantry', purpose: 'Review & uphold it', tagline: 'Decisions, evidence & checks', shot: 'gantry-ledger', alt: 'Gantry’s Greenhouse ledger showing design rulings, platform status and a linked defect.' },
+  { id: 'airframe', purpose: 'Design the system', tagline: 'Colors, type & components', alt: 'Airframe’s desktop token editor showing Greenhouse’s light and dark colors.' },
+  { id: 'starboard', purpose: 'Compose the experience', tagline: 'Screens, layouts & flows', alt: 'Starboard’s desktop screen editor with the My plants wireframe, layout tree and inspector.' },
+  { id: 'gantry', purpose: 'Review & uphold it', tagline: 'Decisions, evidence & checks', alt: 'Gantry’s desktop ledger showing Greenhouse’s design rulings and an open defect.' },
 ].map(stage => {
   const project = projects.find(project => project.id === stage.id);
   if (!project) throw new Error(`Missing tool content for ${stage.id}`);
@@ -20,23 +19,20 @@ const stages = [
 <section class="board" data-workflow aria-labelledby="workflow-graphic-title">
   <div class="board-heading">
     <h2 id="workflow-graphic-title">From design system to screens to decisions.</h2>
-    <span class="project">One project open in all three apps</span>
+    <span class="project">Greenhouse in three desktop apps</span>
   </div>
   <div class="workflow">
-    {stages.map(({ id, title, website, purpose, tagline, shot, alt }, index) => (
+    {stages.map(({ id, title, website, purpose, tagline, alt }, index) => (
       <>
         <a href={website} class:list={['app', id]}>
-          <div class="identity"><h3>{title}</h3></div>
+          <div class="identity">
+            <img src={`/assets/${id}-mark.svg`} width="36" height="36" alt="" />
+            <h3>{title}</h3>
+          </div>
           <h4>{purpose}</h4>
           <div class="screen-stage">
-            <img class="floating-icon" src={`/assets/${id}-mark.svg`} width="84" height="84" alt="" />
             <div class="window">
-              <div class="windowbar" aria-hidden="true">
-                <span class="dots">● ● ●</span><span>{title} / greenhouse</span><span class="expand">↗</span>
-              </div>
-              <div class="screen">
-                <img src={`/walkthroughs/suite/${shot}.webp`} width="1600" height="1000" {alt} />
-              </div>
+              <img src={`/showcase/${id}-desktop.webp`} width="1600" height="1075" {alt} />
             </div>
           </div>
           <div class="subhead"><span class="nav-arrow" aria-hidden="true">↖</span><span>{tagline}</span></div>

@@ -107,4 +107,4 @@ markdown copy.
 Edit here, then move each site's pin (its `package.json` and lockfile)
 to the new commit. The social cards are generated: run
 `node scripts/social-cards.mjs` at the repository root after changing a
-tagline, a mark or the tokens.
+tagline, a mark, the tokens or a desktop capture in `public/showcase/`.

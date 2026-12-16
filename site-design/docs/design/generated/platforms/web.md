@@ -26,7 +26,7 @@ Every page, landing and docs, ends with links to the two sibling tools' sites an
 
 ### [Social card](../../rulings/site-social-card.md)
 
-Every page names a 1200 by 630 social card (og:image, twitter:card summary_large_image) drawn from the @widget:social-card: the tool mark, its name, its tagline and its address, on midnight.
+Every page names a 1200 by 630 social card (og:image, twitter:card summary_large_image) drawn from the @widget:social-card: the tool mark, its name, its tagline, its address and one or more captured desktop workspaces, on midnight.
 
 ## Primer
 

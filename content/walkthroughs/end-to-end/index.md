@@ -197,6 +197,8 @@ A design pass gathers screenshots of what shipped. Add them as evidence, then am
 gantry new pass --title "First look at the web app" first-look
 gantry evidence add --platform web --appearance light --pass 001 \
   --label 001-web-detail-light detail-light.png
+gantry evidence add --platform web --appearance dark --pass 001 \
+  --label 001-web-detail-dark detail-dark.png
 gantry amend --summary "Seen on the web app in light and dark" \
   --replaces none --change none --pass 001 \
   --evidence 001-web-detail-light --evidence 001-web-detail-dark primary-button
