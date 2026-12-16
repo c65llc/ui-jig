@@ -2,6 +2,10 @@
 title: New desktop workspaces for Starboard, Gantry, and Airframe
 description: The three redesigned UI Jig desktop apps are available for macOS, Windows, and Linux.
 date: 2026-12-16
+cover:
+  image: /showcase/starboard-desktop.webp
+  tools: [starboard, gantry, airframe]
+  alt: Starboard's redesigned desktop workspace with Screen Studio open
 ---
 
 Starboard, Gantry, and Airframe each open a project in their own desktop window. The title bar shows the open folder, and search starts with records in the current app.
