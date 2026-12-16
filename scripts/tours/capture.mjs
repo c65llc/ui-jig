@@ -4,7 +4,7 @@
 // A tour is content/walkthroughs/<article>/tour.yaml: the example project it
 // opens and the shots the article shows. Each shot opens one of the three
 // tools' web apps (or the example's own runnable web app), opens the project
-// in it, follows the steps and saves public/walkthroughs/<article>/<id>.webp.
+// in it, follows the steps and saves public/walkthroughs/<asset-folder>/<id>.webp.
 // So when a tool's UI or an example changes, running this again brings every
 // article's pictures up to date. See scripts/tours/README.md.
 //
@@ -51,13 +51,17 @@ const MIME = {
 const BINARY = new Set([".png", ".webp", ".jpg", ".jpeg", ".gif", ".ico", ".woff", ".woff2", ".wasm", ".zip", ".gz", ".pdf"]);
 
 function parseArgs(argv) {
-  const args = { tour: null, shot: null, list: false };
+  const args = { tour: null, shot: null, fixture: null, list: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--tour") args.tour = argv[++i];
     else if (a === "--shot") args.shot = argv[++i];
+    else if (a === "--fixture") args.fixture = argv[++i];
     else if (a === "--list") args.list = true;
-    else throw new Error(`Unknown argument ${a}. Use --tour <article>, --shot <id> or --list.`);
+    else throw new Error(`Unknown argument ${a}. Use --tour <article>, --shot <id>, --fixture <path> or --list.`);
+  }
+  if (args.fixture !== null && (!args.fixture || !args.tour || !args.shot || !existsSync(args.fixture) || !statSync(args.fixture).isDirectory())) {
+    throw new Error("Use --fixture <existing directory> with --tour and --shot to capture one staged screenshot.");
   }
   return args;
 }
@@ -82,6 +86,10 @@ function checkTour(article, tour, file) {
   };
   if (!tour || typeof tour !== "object") fail("is empty; it needs project and shots.");
   if (typeof tour.project !== "string" || !existsSync(join(ROOT, tour.project))) fail(`project ${tour.project} is not a folder of this repository.`);
+  const assetFolder = tour.assetFolder ?? article;
+  if (typeof assetFolder !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(assetFolder)) {
+    fail("assetFolder must be one directory name containing lowercase letters, digits and hyphens.");
+  }
   if (!Array.isArray(tour.shots) || tour.shots.length === 0) fail("has no shots.");
   const ids = new Set();
   for (const shot of tour.shots) {
@@ -95,7 +103,7 @@ function checkTour(article, tour, file) {
       if (kinds.length !== 1 || !STEP_KINDS.includes(kinds[0])) fail(`shot ${shot.id}: a step is one of ${STEP_KINDS.join(", ")}; got ${JSON.stringify(step)}.`);
     }
   }
-  return { article, ...tour, viewport: tour.viewport ?? { width: 1600, height: 1000 } };
+  return { ...tour, article, assetFolder, viewport: tour.viewport ?? { width: 1600, height: 1000 } };
 }
 
 /** projectFiles reads a project folder as the apps' memory hosts take it: text files, and binary ones as blobs. */
@@ -250,7 +258,7 @@ async function shoot(browser, base, tour, shot, project) {
     const png = shot.clip
       ? await page.locator(shot.clip).first().screenshot({ animations: "disabled" })
       : await page.screenshot({ fullPage: Boolean(shot.fullPage), animations: "disabled" });
-    const out = join(ROOT, "public/walkthroughs", tour.article, `${shot.id}.webp`);
+    const out = join(ROOT, "public/walkthroughs", tour.assetFolder, `${shot.id}.webp`);
     mkdirSync(dirname(out), { recursive: true });
     const webp = await sharp(png).webp({ quality: 88, effort: 6 }).toBuffer();
     const meta = await sharp(png).metadata();
@@ -266,10 +274,21 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const tours = loadTours(args.tour);
   if (args.list) {
-    for (const t of tours) for (const s of t.shots) console.log(`${t.article}/${s.id}\t${s.app}\t${s.route ?? ""}`);
+    for (const t of tours) for (const s of t.shots) console.log(`${t.article}/${s.id}\t${s.app}\t${s.route ?? ""}${s.staged ? "\tRequires --fixture" : ""}`);
     return;
   }
-  const needed = new Set(tours.flatMap((t) => t.shots.filter((s) => !args.shot || s.id === args.shot).map((s) => s.app)));
+  for (const tour of tours) {
+    tour.shots = tour.shots.filter((shot) => !args.shot || args.shot === shot.id);
+    if (args.shot && !args.fixture && tour.shots.some((shot) => shot.staged)) {
+      throw new Error(`${tour.article}/${args.shot} requires --fixture pointing to the project with the walkthrough's changes.`);
+    }
+    if (args.fixture && !tour.shots.some((shot) => shot.staged)) {
+      throw new Error("Use --fixture only with a staged screenshot. Use --list to see which shots need a fixture.");
+    }
+    tour.shots = tour.shots.filter((shot) => args.fixture || !shot.staged);
+  }
+  const needed = new Set(tours.flatMap((tour) => tour.shots.map((shot) => shot.app)));
+  if (needed.size === 0) throw new Error("No matching screenshots. Use --list to see available tours and shots.");
   // The apps are built for /app/, so each tool gets a server (an origin) of its
   // own whose /app/ is its dist: their storage and base paths stay apart.
   const servers = {};
@@ -286,9 +305,8 @@ async function main() {
   let failures = 0;
   try {
     for (const tour of tours) {
-      const project = projectFiles(join(ROOT, tour.project));
+      const project = projectFiles(args.fixture ?? join(ROOT, tour.project));
       for (const shot of tour.shots) {
-        if (args.shot && shot.id !== args.shot) continue;
         const base = shot.app === "example" ? origin(exampleServer) : origin(servers[shot.app]);
         try {
           const result = await shoot(browser, base, tour, shot, project);
