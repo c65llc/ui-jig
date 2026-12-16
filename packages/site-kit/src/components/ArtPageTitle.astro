@@ -1,0 +1,40 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright 2026 C65 LLC
+//
+// The docs theme's page title with the page's header graphic above it when
+// its front matter has `art` (src/art/docs-art.mjs). Wire it as Starlight's
+// PageTitle: components: { PageTitle: '@uijig/site-kit/components/ArtPageTitle.astro' }.
+import Default from '@sagegrouse/docs/components/PageTitle.astro';
+import { docsArtPaths } from '../art/docs-art.mjs';
+
+const { entry } = Astro.locals.starlightRoute;
+const art = entry.data.art;
+const header = art ? docsArtPaths(entry.id).header : null;
+---
+
+{
+  art && (
+    <figure class="sk-page-art">
+      <img src={header} width="1600" height="600" alt={art.alt} decoding="async" fetchpriority="high" />
+    </figure>
+  )
+}
+<Default />
+
+<style>
+  .sk-page-art {
+    margin: 1rem 0 0;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--sl-color-hairline);
+    aspect-ratio: 8 / 3;
+    background: #101e30;
+  }
+  .sk-page-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

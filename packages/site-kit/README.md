@@ -130,6 +130,44 @@ with a source hash per image in `public/art/sources.json`; the check
 fails when a title, a screenshot or the design changed since the art was
 drawn, so a recapture also needs a redraw.
 
+### On a docs site (Starlight)
+
+Tool-site docs pages opt in with `art:` (same fields as `cover:`;
+starlight-blog already owns `cover`). `@uijig/site-kit/docs-art` gives the
+schema, the pieces and the head:
+
+```ts
+// src/content.config.ts
+schema: docsSchema({ extend: (c) => blogSchema(c).extend({ art: artSchema(z).optional() }) }),
+// astro.config.mjs (starlight)
+components: { PageTitle: '@uijig/site-kit/components/ArtPageTitle.astro' },
+routeMiddleware: './src/route-middleware.ts', // withArtHead(ctx.locals.starlightRoute, site)
+// scripts/content-art.mjs
+await renderContentArt(docsArtPieces({ contentDir: 'src/content/docs', site: 'airframe.uijig.com' }), { publicDir: 'public', check });
+```
+
+`ArtPageTitle` shows the header above the title, `withArtHead` makes the
+page's card its og:image and twitter:image, and
+`<ArtCards dir="tutorials" />` lists a section's pages as thumbnail cards.
+
+## Screenshot tours
+
+`@uijig/site-kit/tours` replays `tour.yaml` files in Chromium against the
+tools' built web apps and writes each shot as WebP (uijig.com's
+`scripts/tours/README.md` documents the format). A tool site keeps its
+tutorials' tours beside them and photographs its own app; the project can
+be a folder of another public repository pinned at a commit, so tutorials
+share uijig.com's examples without copying them:
+
+```js
+import { runToursCli } from '@uijig/site-kit/tours';
+await runToursCli({ root, toursDir: 'docs/tutorials', outDir: 'website/public/tutorials', apps: { airframe: 'web/app/dist' } });
+```
+
+```yaml
+project: {repo: c65llc/ui-jig, commit: <40-hex SHA>, path: examples/greenhouse}
+```
+
 ## Changing it
 
 Edit here, then move each site's pin (its `package.json` and lockfile)

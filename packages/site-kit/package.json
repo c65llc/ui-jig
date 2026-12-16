@@ -23,7 +23,9 @@
     "./releases": "./src/releases.mjs",
     "./landing": "./src/landing.mjs",
     "./agent-worker": "./src/agent-worker.mjs",
-    "./art": "./src/art/content-art.mjs"
+    "./art": "./src/art/content-art.mjs",
+    "./tours": "./src/tours/capture.mjs",
+    "./docs-art": "./src/art/docs-art.mjs"
   },
   "files": [
     "src",
@@ -38,7 +40,8 @@
     "astro": ">=6",
     "@sagegrouse/docs": ">=0.1.0",
     "playwright": ">=1.50",
-    "sharp": ">=0.33"
+    "sharp": ">=0.33",
+    "@playwright/test": ">=1.50"
   },
   "peerDependenciesMeta": {
     "@sagegrouse/docs": {
@@ -48,6 +51,9 @@
       "optional": true
     },
     "sharp": {
+      "optional": true
+    },
+    "@playwright/test": {
       "optional": true
     }
   }

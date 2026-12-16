@@ -31,6 +31,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { loadChromium } from '../browser.mjs';
+
 const here = dirname(fileURLToPath(import.meta.url));
 
 /**
@@ -182,7 +184,7 @@ export async function renderContentArt(pieces, { publicDir, check = false, chrom
     const orphans = Object.keys(lock).filter((key) => !expected.has(key));
     return [...stale.map((job) => job.key), ...orphans.map((key) => `${key} (no longer a piece; remove it from art/sources.json)`)];
   }
-  const { chromium } = await import('playwright');
+  const chromium = await loadChromium();
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : {});
   const next = {};
   try {
