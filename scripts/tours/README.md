@@ -5,7 +5,8 @@ article, `content/walkthroughs/<article>/tour.yaml` says which example the
 pictures come from and how to get each one: which app, which view, what to
 click. `capture.mjs` replays every step in Chromium and writes
 `public/walkthroughs/<article>/<id>.webp`, which the article shows as
-`/walkthroughs/<article>/<id>.webp`. When a tool's UI or an example
+`/walkthroughs/<article>/<id>.webp`. A tour with an `assetFolder` writes
+into that shared folder instead. When a tool's UI or an example
 changes, run it again and the pictures follow.
 
 ## Run it
@@ -31,10 +32,21 @@ The **Recapture walkthroughs** workflow (`.github/workflows/recapture.yml`,
 run by hand from the Actions tab) builds the apps, replays every tour and
 opens a pull request with the pictures that changed.
 
+The `end-to-end` tour uses Greenhouse, the same project as the homepage
+workflow. Run `node scripts/tours/capture.mjs --tour end-to-end` for the
+screens available in a fresh project. Recreate the pass and open defect in
+one disposable project copy and the failing contrast in another, using the
+article's steps. Use `--fixture` to take an individual staged screenshot:
+
+```sh
+node scripts/tours/capture.mjs --tour end-to-end --shot gantry-ledger --fixture /tmp/greenhouse
+```
+
 ## tour.yaml
 
 ```yaml
 project: examples/calendar        # the example the tools' apps open
+assetFolder: calendar             # optional override of the article's asset folder
 viewport: {width: 1600, height: 1000}
 scale: 1                          # device pixel ratio (default 1)
 now: 2027-03-10T09:30:00-06:00    # optional fixed clock, so "today" never moves
@@ -44,6 +56,7 @@ shots:
     app: starboard                # starboard | gantry | airframe | example
     scheme: dark                  # light (default) | dark: the browser's colour scheme
     route: "#/screens/calendar.month"   # a tool app's hash route; for example, a path under the example's web/
+    staged: false               # true requires --fixture with a prepared project
     viewport: {width: 390, height: 844} # optional, this shot only
     steps:                        # optional, in order; selectors are Playwright's
       - click: "role=button[name='Wireframe theme']"
