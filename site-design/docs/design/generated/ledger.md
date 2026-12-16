@@ -37,4 +37,4 @@ One row per pattern. Read its row before changing the UI it names.
 
 ### Social card
 
-- Web: Every page names a 1200 by 630 social card (og:image, twitter:card summary_large_image) drawn from the @widget:social-card: the tool mark, its name, its tagline and its address, on midnight.
+- Web: Every page names a 1200 by 630 social card (og:image, twitter:card summary_large_image) drawn from the @widget:social-card: the tool mark, its name, its tagline, its address and one or more captured desktop workspaces, on midnight.

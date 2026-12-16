@@ -147,3 +147,4 @@ widgets:
           - {region: name, kind: header, label: Tool name}
           - {region: tagline, kind: text, label: Tagline, style: {text: site-gray-2}}
           - {region: url, kind: text, label: Site address, style: {text: site-text-accent}}
+          - {region: workspace, kind: media, label: Captured desktop workspace}

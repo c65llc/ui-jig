@@ -52,12 +52,18 @@ text live in the component. Presentation lives in `src/styles/workflow.css`.
 To refresh the graphic, replace the existing assets in place:
 
 - App icons: `public/assets/{airframe,starboard,gantry}-mark.svg`.
-- Screenshots: `public/walkthroughs/suite/{airframe-tokens,starboard-screen,gantry-ledger}.webp`.
+- Desktop screenshots: `public/showcase/{airframe,starboard,gantry}-desktop.webp`.
 
-Use the same Greenhouse project in all three screenshots. Keep screenshots at
-1600 × 1000, or update their dimensions in the component when changing the
-capture size. Keep icon viewBoxes consistent with the suite icon guidance above.
-The icons, labels and connection arrows remain separate from the screenshots.
+Open a disposable Greenhouse project in all three desktop apps. Capture
+Airframe’s Tokens, Starboard’s My plants screen and Gantry’s Ledger with its
+design pass and open defect. The app can show the project’s path, so use a
+public demo folder. Save the full window at 1600 × 1075 in WebP or update the
+dimensions in the component. Keep icon viewBoxes consistent with the suite
+icon guidance above.
+
+The [walkthrough tour](scripts/tours/README.md) refreshes the web app
+screenshots used in the article. The [marketing visual inventory](docs/verification/desktop-marketing.md)
+lists each product surface and the example images retained in the walkthroughs.
 
 The circular animation plays once on load, then once on mouse/pen or keyboard
 entry. Entries during playback do not restart it. Reduced-motion preferences

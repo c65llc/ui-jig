@@ -65,7 +65,7 @@ that fails contrast fails that site's build.
 [`marketing/`](marketing/) holds the brand sheet (names, lines, colours,
 type, how to write about the suite) and the 1200 x 630 social cards, one
 per site, rendered by `node scripts/social-cards.mjs` from these tokens and
-the suite marks.
+the suite marks next to the desktop captures in `public/showcase/`.
 
 ## Checks
 
