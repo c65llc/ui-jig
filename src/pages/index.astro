@@ -4,6 +4,7 @@ import Site from '../layouts/Site.astro';
 import Workflow from '../components/Workflow.astro';
 import { suiteStructuredData } from '@uijig/site-kit/discovery';
 import { artPaths } from '@uijig/site-kit/art';
+import AgentSetup from '@uijig/site-kit/components/AgentSetup.astro';
 
 const entry = await getEntry('home', 'intro');
 if (!entry) throw new Error('Missing UI Jig home content');
@@ -86,6 +87,23 @@ const structuredData = suiteStructuredData({
       </div>
     </div>
   </section>
+  <AgentSetup
+    tools={['airframe', 'starboard', 'gantry']}
+    lede="Airframe, Starboard and Gantry each ship skills for your coding agent and an MCP server with typed tools. Set up all three once, and your agent can add a token, propose a screen and file a defect, with every change checked before you see it."
+    prompts={[
+      'In the watering history, mark late waterings in a warm colour that is readable in light and dark.',
+      'Propose a watering history screen for a plant, reached from the plant screen, and write the flow.',
+      'Run a design pass on the watering history and file anything that is not covered by a ruling.',
+    ]}
+    panel={{ text: 'Rather stay in the app? Each tool’s web and desktop app has an agent panel that uses your API key, or the Claude Code or Codex on your computer.', href: 'https://starboard.uijig.com/guides/agent-panel/' }}
+    links={[
+      { href: '/walkthroughs/agents-setup/', label: 'Set up your agent' },
+      { href: '/walkthroughs/agents-end-to-end/', label: 'Follow a change with an agent' },
+      { href: '/llms.txt', label: 'llms.txt' },
+    ]}
+    tone="light"
+    inner="wrap"
+  />
   <section id="workflow" class="walkthrough-section" aria-labelledby="workflow-title">
     <div class="wrap">
       <div class="section-heading"><h2 id="workflow-title">Follow a change</h2><div class="overview-copy"><Content /></div></div>

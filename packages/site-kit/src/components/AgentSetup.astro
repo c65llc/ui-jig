@@ -1,0 +1,304 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright 2026 C65 LLC
+//
+// The landing page's "Use with your agent" section: the three steps that
+// give a coding agent a tool (install the command, install the skills,
+// connect the MCP server), prompts to try, the agents that work with it,
+// and links to the site's agent guides. On a tool site it shows that tool's
+// commands; on uijig.com (all three tools) each step lists one command per
+// tool, so the suite is set up in one go.
+//
+// Every command shown is a real subcommand of each tool's CLI, the ones the
+// tools' own "Use with agents" docs run in their tests: `<tool> version`,
+// `<tool> skills install` and `<tool> skills mcp claude-code`.
+//
+// Shared by the four sites (ui-jig packages/site-kit). Colours are the
+// site-design tokens, as in DesktopDownload: dark ground by default, or the
+// light section ground with tone="light". The section is the site's .wrap
+// unless `inner` names the site's own container class.
+
+import { TOOLS, type ToolId } from '../tools.ts';
+
+interface Props {
+  /** The tools whose commands to show: one on a tool site, all three on uijig.com. */
+  tools: ToolId[];
+  /** The section heading; the word after the last space is drawn in the accent. */
+  heading?: string;
+  /** One or two sentences under the heading. */
+  lede: string;
+  /** Requests to try once the agent is set up, in the person's words. */
+  prompts: string[];
+  /** The site's agent guides, first one the main call to action. */
+  links: { href: string; label: string }[];
+  /** A line on the app's own agent panel, with its link. */
+  panel?: { text: string; href: string };
+  /** Draw the corner brackets (Gantry's landing style). */
+  corners?: boolean;
+  /** dark (default): the site ground. light: the section ground and paper cards. */
+  tone?: 'dark' | 'light';
+  /** The site's container class to wrap the content in, instead of .wrap on the section. */
+  inner?: string;
+  /** The class list for the main link. Defaults to `button`. */
+  buttonClass?: string;
+}
+
+const {
+  tools,
+  heading = 'Use with your agent.',
+  lede,
+  prompts,
+  links,
+  panel,
+  corners = false,
+  tone = 'dark',
+  inner,
+  buttonClass = 'button',
+} = Astro.props;
+if (tools.length === 0) throw new Error('AgentSetup: name at least one tool');
+const Inner = inner ? 'div' : Fragment;
+const innerProps = inner ? { class: inner } : {};
+const shown = TOOLS.filter((t) => tools.includes(t.id));
+const ids = shown.map((t) => t.id);
+const one = shown.length === 1 ? shown[0] : undefined;
+const cut = heading.lastIndexOf(' ');
+const [lead, accent] = cut > 0 ? [heading.slice(0, cut + 1), heading.slice(cut + 1)] : ['', heading];
+const agents = ['Claude Code', 'Codex', 'Cursor', 'GitHub Copilot', 'Gemini CLI', 'Aider'];
+const [main, ...more] = links;
+// A long module path breaks after a slash on a narrow card, not mid-word.
+const goPath = (id: string) => `github.com/c65llc/${id}/cmd/${id}@latest`.split('/');
+---
+
+<section
+  id="agents"
+  class:list={['agent-setup', { wrap: !inner, corners, 'agent-setup-light': tone === 'light' }]}
+  aria-labelledby="agents-title"
+>
+  <Inner {...innerProps}>
+    <div class="agent-intro">
+      <h2 id="agents-title">{lead}<em>{accent}</em></h2>
+      <p class="agent-lede">{lede}</p>
+      <ul class="agent-names" aria-label="Works with">
+        {agents.map((name) => <li>{name}</li>)}
+      </ul>
+    </div>
+
+    <ol class="agent-steps" role="list">
+      <li class="agent-step">
+        <span class="agent-number" aria-hidden="true">1</span>
+        <h3>Install the command</h3>
+        <p>
+          {one ? (
+            <>Choose <strong>Install Command Line Tools…</strong> in the {one.name} desktop app, or install with Go 1.27 or later. Then check it runs:</>
+          ) : (
+            <>Choose <strong>Install Command Line Tools…</strong> in each desktop app, or install all three with Go 1.27 or later:</>
+          )}
+        </p>
+        {one ? (
+          <>
+            <code class="agent-command">go install {goPath(one.id).map((part, i) => <>{i > 0 && <>/<wbr /></>}{part}</>)}</code>
+            <code class="agent-command">{one.id} version</code>
+          </>
+        ) : (
+          ids.map((id) => <code class="agent-command">go install {goPath(id).map((part, i) => <>{i > 0 && <>/<wbr /></>}{part}</>)}</code>)
+        )}
+      </li>
+      <li class="agent-step">
+        <span class="agent-number" aria-hidden="true">2</span>
+        <h3>Install the skills</h3>
+        <p>
+          In your project, write the skills where each agent you use looks for them. Commit them, so every
+          clone has the same.
+        </p>
+        {ids.map((id) => <code class="agent-command">{id} skills install</code>)}
+      </li>
+      <li class="agent-step">
+        <span class="agent-number" aria-hidden="true">3</span>
+        <h3>Connect the MCP server</h3>
+        <p>
+          Print the configuration for <code>.mcp.json</code> and add it. For another agent, give its name:{' '}
+          <code>cursor</code>, <code>copilot</code>, <code>gemini</code> or <code>codex</code>.
+        </p>
+        {ids.map((id) => <code class="agent-command">{id} skills mcp claude-code</code>)}
+      </li>
+    </ol>
+
+    <div class="agent-ask">
+      <div>
+        <h3>Then ask</h3>
+        <p>
+          The skills tell the agent what to read and to run lint after every edit, so it fixes its own mistakes
+          before you see them. The MCP tools preview each change before it is written.
+        </p>
+      </div>
+      <ul class="agent-prompts" role="list">
+        {prompts.map((prompt) => <li><q>{prompt}</q></li>)}
+      </ul>
+    </div>
+
+    {panel && (
+      <p class="agent-panel">
+        {panel.text} <a class="text-link" href={panel.href}>The agent panel</a>
+      </p>
+    )}
+
+    <p class="agent-links">
+      {main && <a class:list={[buttonClass, 'agent-main']} href={main.href}>{main.label}</a>}
+      {more.map((link) => <a class="text-link" href={link.href}>{link.label}</a>)}
+    </p>
+  </Inner>
+</section>
+
+<style>
+  .agent-setup {
+    --agent-accent: var(--site-text-accent);
+    --agent-muted: var(--site-gray-2);
+    --agent-card: var(--site-gray-6);
+    --agent-border: var(--site-gray-5);
+    --agent-code: var(--site-ground);
+    padding-block: clamp(3rem, 5.5vw, 5.6rem);
+  }
+  .agent-setup-light {
+    --agent-accent: var(--site-section-accent-text);
+    --agent-muted: var(--site-paper-muted);
+    /* White, not --site-paper: the section accent on --site-paper is under
+       4.5:1 for a tool whose accent is light (DesktopDownload has the same). */
+    --agent-card: var(--white, #fff);
+    --agent-border: var(--site-paper-border);
+    --agent-code: var(--site-section);
+    background: var(--site-section);
+    color: var(--site-section-ink);
+  }
+  .agent-setup h2 em {
+    color: var(--agent-accent);
+    font-style: normal;
+  }
+  .agent-setup.corners::before,
+  .agent-setup.corners::after {
+    margin-top: 1.2rem;
+  }
+  .agent-intro {
+    padding-left: 0.85rem;
+  }
+  .agent-lede {
+    margin-top: 1.2rem;
+    max-width: 52ch;
+    font-size: clamp(1.125rem, 2.2vw, 1.4rem);
+    line-height: 1.43;
+    color: var(--agent-muted);
+  }
+  .agent-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .agent-names li {
+    padding: 0.2rem 0.65rem;
+    font-size: 0.875rem;
+    border: 1px solid var(--agent-border);
+    border-radius: 999px;
+    color: var(--agent-muted);
+  }
+  .agent-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2rem);
+    margin: clamp(2rem, 4vw, 3.4rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .agent-step,
+  .agent-ask {
+    min-width: 0;
+    padding: clamp(1.1rem, 2.4vw, 1.6rem);
+    background: var(--agent-card);
+    border: 1px solid var(--agent-border);
+    border-radius: 0.2rem;
+  }
+  .agent-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .agent-number {
+    display: inline-grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    font-weight: 700;
+    border: 1px solid var(--agent-accent);
+    border-radius: 50%;
+    color: var(--agent-accent);
+  }
+  .agent-step p,
+  .agent-ask p {
+    color: var(--agent-muted);
+    line-height: 1.5;
+  }
+  .agent-command {
+    display: block;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    background: var(--agent-code);
+    border: 1px solid var(--agent-border);
+    border-radius: 0.2rem;
+  }
+  .agent-ask {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+  }
+  .agent-ask p {
+    margin-top: 0.75rem;
+  }
+  .agent-prompts {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .agent-prompts li {
+    padding: 0.65rem 0.9rem;
+    border-left: 3px solid var(--agent-accent);
+    background: var(--agent-code);
+    line-height: 1.5;
+  }
+  .agent-prompts q {
+    quotes: '“' '”';
+  }
+  .agent-panel {
+    margin-top: 1.4rem;
+    padding-left: 0.85rem;
+    color: var(--agent-muted);
+  }
+  .agent-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.4rem;
+    margin-top: 1.6rem;
+    padding-left: 0.85rem;
+  }
+  /* The tone's accent, not the paragraph's muted grey: on the light ground an
+     inherited muted link fails contrast. */
+  .agent-main {
+    margin-top: 0;
+  }
+  .agent-setup .text-link {
+    margin-top: 0;
+    color: var(--agent-accent);
+  }
+  @media (max-width: 900px) {
+    .agent-steps,
+    .agent-ask {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
