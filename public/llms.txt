@@ -53,6 +53,12 @@ Each CLI is also an MCP server on stdio: `airframe mcp`, `starboard mcp`, `gantr
 }}
 ```
 
+Guides for agents:
+
+- [Set up your coding agent for UI Jig](https://uijig.com/walkthroughs/agents-setup/): the three commands, skills, MCP servers and hooks in one project
+- [Follow a change with an agent](https://uijig.com/walkthroughs/agents-end-to-end/): a token, a screen and a ruling added by an agent, checked at every step
+- Each tool's own agent tutorials: [Airframe](https://airframe.uijig.com/agents/get-started/), [Starboard](https://starboard.uijig.com/agents/get-started/), [Gantry](https://gantry.uijig.com/agents/get-started/)
+
 ## The tools
 
 - [Airframe llms.txt](https://airframe.uijig.com/llms.txt): Airframe's CLI flags, MCP tools and docs

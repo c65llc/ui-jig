@@ -32,6 +32,7 @@ uijig.com itself uses it from the workspace (`workspace:*`).
 | `components/DocsFooter.astro` | The docs theme's footer, then the siblings and the credit. A site's Footer override is `<DocsFooter current="airframe" {...Astro.props} />` |
 | `components/RelatedTools.astro` | The landing page's "Part of UI Jig" block, `current` marked |
 | `components/DesktopDownload.astro` | The landing page's Download section, one card per OS |
+| `components/AgentSetup.astro` | The landing page's "Use with your agent" section: install the command, the skills and the MCP server, prompts to try, links to the agent guides |
 | `components/SocialMeta.astro` | Open Graph and Twitter tags with the social card, for a landing page |
 | `@uijig/site-kit/head` | `socialCardHead()`: the same card as docs theme `head` entries; `agentHead()`: the `/llms.txt` link as `head` entries |
 | `components/AgentHead.astro` | A landing page's `/llms.txt` link and its JSON-LD (`structuredData`) |
