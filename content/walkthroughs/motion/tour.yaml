@@ -79,10 +79,9 @@ shots:
     steps:
       - wait: 800
       - click: "text=Reduce motion"
-      - click: "role=button[name=/^Breathe in after:/]"
-      - wait: 1200
+      - wait: 5000
       - eval: "document.querySelectorAll('*').forEach((e) => { if (e.scrollTop > 0) e.scrollTop = 0; })"
-    alt: Starboard's Play view on session.breathe in its hold state, with the list of what the screen does beside it, including the after:4s timer to exhale
+    alt: Starboard's Play view on session.breathe, moved on by itself from inhale to hold, with the list of what the screen does beside it
 
   # Gantry
   - id: gantry-pass
