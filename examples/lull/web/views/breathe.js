@@ -53,7 +53,9 @@ export function patch(el, ctx) {
 function schedule(phase, ctx) {
   clearTimeout(session?.timer);
   if (!session || ctx.frozen) return;
-  if (phase === "paused") { session.left = session.endsAt - Date.now(); return; }
+  // Freeze the time left once, on entering the pause: a redraw while paused
+  // (an appearance change) must not count the paused time against it.
+  if (phase === "paused") { session.left ??= session.endsAt - Date.now(); return; }
   if (session.left != null) { session.endsAt = Date.now() + session.left; session.left = null; }
   const wait = phase === "hold" ? HOLD[session.pattern] ?? 4000 : durationOf("motion-duration-breath");
   session.timer = setTimeout(() => {
