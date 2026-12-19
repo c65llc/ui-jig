@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "reducedMotion": false,
+  "screen": "welcome.intro",
+  "state": "focus",
+  "animations": [
+    {
+      "target": "ol.welcome__track",
+      "token": "step",
+      "type": "transition",
+      "property": "transform",
+      "duration": 420,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "target": "span.dot",
+      "type": "transition",
+      "property": "background-color",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "target": "span.dot.is-current",
+      "type": "transition",
+      "property": "background-color",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  ]
+}

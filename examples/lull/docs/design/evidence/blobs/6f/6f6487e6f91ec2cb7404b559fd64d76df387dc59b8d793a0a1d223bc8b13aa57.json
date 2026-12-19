@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "reducedMotion": false,
+  "screen": "session.menu",
+  "animations": [
+    {
+      "target": "li.session-card.session-card--box",
+      "token": "fade",
+      "type": "transition",
+      "property": "transform",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "target": "li.session-card.session-card--box",
+      "token": "fade",
+      "type": "transition",
+      "property": "transform",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "target": "div.layer__scrim",
+      "token": "fade",
+      "type": "transition",
+      "property": "opacity",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "target": "section.dialog",
+      "token": "fade",
+      "type": "transition",
+      "property": "opacity",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "target": "section.dialog",
+      "token": "fade",
+      "type": "transition",
+      "property": "transform",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  ]
+}

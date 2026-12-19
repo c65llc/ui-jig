@@ -1,0 +1,12 @@
+/* The sheet component: owns the sheet-* tokens. It rises on sheet-enter and
+   sinks on sheet-exit; the token name on the element switches when it
+   closes, and so does the transition. */
+.layer--sheet { align-items: end; justify-items: center; }
+.sheet { position: relative; width: min(440px, 100%); padding: var(--gap-sm) var(--gap) var(--gap-lg); border-radius: var(--sheet-radius) var(--sheet-radius) 0 0; background: var(--sheet-bg); color: var(--ink); opacity: calc(1 - var(--travel)); transform: translateY(calc(100% * var(--travel))); transition: transform var(--sheet-enter), opacity var(--sheet-enter); }
+.layer.is-open .sheet { opacity: 1; transform: none; }
+.sheet[data-motion-token="sheet-exit"] { transition: transform var(--sheet-exit), opacity var(--sheet-exit); }
+.sheet__grabber { width: var(--gap-lg); height: var(--gap-sm); margin: 0 auto var(--gap); border-radius: var(--radius-sm); background: var(--border); cursor: grab; touch-action: none; }
+.sheet__title { font-size: var(--text-title); }
+.sheet__actions { display: grid; gap: var(--gap-sm); margin-top: var(--gap); }
+.choice { display: flex; flex-wrap: wrap; gap: var(--gap-sm); margin: 0 0 var(--gap); padding: 0; border: 0; }
+.choice legend { width: 100%; margin-bottom: var(--gap-sm); color: var(--ink-muted); font-size: var(--text-caption); text-transform: uppercase; letter-spacing: 0.08em; }

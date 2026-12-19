@@ -1,0 +1,70 @@
+/* Screen-specific layout. Every movement reads a transition token. */
+
+/* welcome.intro: the cards slide on `step`. */
+.welcome { display: grid; gap: var(--gap); padding-top: var(--gap-lg); }
+.welcome__viewport { overflow: hidden; border-radius: var(--radius-lg); touch-action: pan-y; }
+.welcome__track { --step-index: 0; display: flex; margin: 0; padding: 0; list-style: none; transform: translateX(calc(var(--step-index) * -100%)); transition: transform var(--step), opacity var(--step); }
+:root[data-motion="reduced"] .welcome__card[aria-hidden="true"] { opacity: 0; }
+.welcome__card { flex: 0 0 100%; min-height: 320px; padding: var(--gap-lg) var(--gap); background: var(--surface-raised); transition: opacity var(--step); }
+.welcome__glyph { display: block; width: var(--gap-lg); height: var(--gap-lg); margin-bottom: var(--gap); border-radius: 50%; background: var(--calm); }
+.welcome__glyph--focus { border-radius: var(--radius-sm); background: var(--accent); }
+.welcome__glyph--wind-down { background: var(--ink-muted); }
+.welcome__dots { display: flex; justify-content: center; gap: var(--gap-sm); }
+.dot { width: var(--gap-sm); height: var(--gap-sm); border-radius: 50%; background: var(--border); transition: background-color var(--fade); }
+.dot.is-current { background: var(--accent); }
+.welcome__controls { display: flex; justify-content: space-between; gap: var(--gap-sm); }
+.welcome__controls .button--primary { margin-left: auto; min-width: 50%; }
+
+/* today.home */
+.sessions { display: grid; gap: var(--gap); margin: var(--gap) 0; padding: 0; list-style: none; }
+.session-card { display: flex; align-items: stretch; border-radius: var(--radius-sm); background: var(--surface-raised); box-shadow: inset 4px 0 0 var(--calm); user-select: none; -webkit-touch-callout: none; transition: transform var(--fade); }
+.session-card:active { transform: scale(calc(1 - 0.02 * var(--travel))); }
+.session-card--steady { box-shadow: inset 4px 0 0 var(--accent); }
+.session-card--wind-down { box-shadow: inset 4px 0 0 var(--ink-muted); }
+.session-card__main { flex: 1; display: grid; padding: var(--gap); color: var(--ink); }
+.session-card__main span { color: var(--ink-muted); font-size: var(--text-caption); }
+.session-card__more { display: grid; place-items: center; min-width: var(--touch-target); color: var(--ink-muted); font-size: var(--text-title); }
+.tabs { position: fixed; bottom: 0; left: 0; right: 0; display: flex; width: min(440px, 100%); margin: 0 auto; border-top: 1px solid var(--border); background: var(--surface-raised); }
+.tabs__item { flex: 1; display: grid; place-items: center; min-height: var(--touch-target); color: var(--ink-muted); }
+.tabs__item.is-current { color: var(--accent); font-weight: 600; }
+
+/* session.breathe */
+.breathe { display: grid; justify-items: center; text-align: center; padding-top: var(--gap); }
+.breathe__clock { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.breathe__cue { min-height: 1.2em; }
+.breathe__paused { visibility: hidden; opacity: 0; transition: opacity var(--fade), visibility var(--fade); }
+[data-state="paused"] .breathe__paused { visibility: visible; opacity: 1; }
+.breathe__end { margin-top: var(--gap); }
+.breathe--wind-down .orb-stage { background: var(--surface-raised); }
+
+/* session.done: the toast pops on toast-in, which waits a moment first. */
+.done { display: grid; justify-items: center; gap: var(--gap-sm); padding-top: var(--gap-lg); text-align: center; }
+.done__mark { width: calc(var(--gap-lg) * 2); height: calc(var(--gap-lg) * 2); margin-bottom: var(--gap); border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--surface), var(--calm) 70%); }
+.done__summary { color: var(--ink-muted); }
+.toast { padding: var(--gap-sm) var(--gap); border-radius: var(--pill); background: var(--ink); color: var(--surface); opacity: 0; transform: translateY(calc(var(--gap) * var(--travel))); transition: opacity var(--toast-in), transform var(--toast-in); }
+[data-state="saved"] .toast { opacity: 1; transform: none; }
+[data-state="saved"] .done__saving { visibility: hidden; }
+.done__finish { margin-top: var(--gap-lg); }
+
+/* history.list: a swiped row slides aside on reveal and Delete shows. */
+.entries { display: grid; gap: var(--gap-sm); margin: 0; padding: 0; list-style: none; }
+.entry { position: relative; overflow: hidden; border-radius: var(--radius-sm); background: var(--danger); }
+.entry__delete { position: absolute; inset: 0 0 0 auto; width: calc(var(--gap-lg) * 3); border: 0; background: none; color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.entry__row { position: relative; display: flex; align-items: center; gap: var(--gap-sm); padding: var(--gap-sm) var(--gap); background: var(--surface-raised); touch-action: pan-y; transition: transform var(--reveal); }
+.entry__row.is-revealed { transform: translateX(calc(var(--gap-lg) * -3)); }
+.entry__text { flex: 1; display: grid; }
+.entry__text span { color: var(--ink-muted); font-size: var(--text-caption); }
+.entry__more { font-size: var(--text-title); line-height: 1; }
+
+/* settings.main */
+.group { margin-bottom: var(--gap-lg); }
+.switch-row { display: flex; align-items: center; gap: var(--gap); padding: var(--gap); border-radius: var(--radius-sm); background: var(--surface-raised); cursor: pointer; }
+.switch-row > span { flex: 1; display: grid; }
+.switch-row > span > span { color: var(--ink-muted); font-size: var(--text-caption); }
+.switch-row input { position: absolute; opacity: 0; }
+.switch { position: relative; flex: none; width: calc(var(--gap-lg) * 1.5); height: calc(var(--gap) * 1.75); border-radius: var(--pill); background: var(--border); transition: background-color var(--fade); }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: calc(var(--gap) * 1.75 - 6px); height: calc(var(--gap) * 1.75 - 6px); border-radius: 50%; background: var(--surface); transition: transform var(--fade); }
+.switch-row input:checked + .switch { background: var(--accent); }
+.switch-row input:checked + .switch::after { transform: translateX(calc(var(--gap-lg) * 1.5 - var(--gap) * 1.75)); }
+.switch-row input:focus-visible + .switch { outline: 2px solid var(--accent); outline-offset: 2px; }
+.segmented { display: flex; gap: var(--gap-sm); }

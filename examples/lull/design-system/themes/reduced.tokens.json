@@ -1,0 +1,56 @@
+{
+  "$extensions": {
+    "com.c65llc.airframe": {
+      "mode": "motion:reduced"
+    }
+  },
+  "sheet-enter": {
+    "$value": {
+      "duration": "{motion.duration.instant}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.standard}"
+    }
+  },
+  "sheet-exit": {
+    "$value": {
+      "duration": "{motion.duration.instant}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.standard}"
+    }
+  },
+  "push-in": {
+    "$value": {
+      "duration": "{motion.duration.none}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.standard}"
+    }
+  },
+  "fade": {
+    "$value": {
+      "duration": "{motion.duration.instant}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.standard}"
+    }
+  },
+  "step": {
+    "$value": {
+      "duration": "{motion.duration.none}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.standard}"
+    }
+  },
+  "reveal": {
+    "$value": {
+      "duration": "{motion.duration.none}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.standard}"
+    }
+  },
+  "toast-in": {
+    "$value": {
+      "duration": "{motion.duration.instant}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.standard}"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+/* The button component: owns the button-* tokens. */
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--button-target); padding: 0 var(--gap); border: 1px solid transparent; border-radius: var(--button-radius); background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; transition: background-color var(--fade), color var(--fade); }
+.button--primary { background: var(--button-bg); color: var(--button-ink); }
+.button--quiet { border-color: var(--border); color: var(--ink); }
+.button--block { width: 100%; }
+.button[hidden] { display: none; }

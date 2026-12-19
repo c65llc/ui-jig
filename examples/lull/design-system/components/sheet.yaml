@@ -1,0 +1,11 @@
+id: sheet
+noun: Sheet
+description: "A panel that rises from the bottom edge on sheet-enter and sinks on sheet-exit; swipe it down to dismiss."
+ruling: "@ruling:sheet-motion"
+tokens: [sheet-bg, sheet-radius]
+owners: [web/css/sheet.css]
+implementations:
+  web: web/css/sheet.css
+  apple: "n/a: Lull ships no native screens"
+  android: "n/a: Lull ships no native screens"
+  json: "n/a: the JSON contract draws no components"

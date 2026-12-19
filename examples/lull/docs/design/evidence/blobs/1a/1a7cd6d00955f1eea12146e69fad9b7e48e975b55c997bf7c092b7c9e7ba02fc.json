@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "reducedMotion": false,
+  "screen": "session.breathe",
+  "state": "exhale",
+  "animations": [
+    {
+      "target": "span.orb",
+      "token": "breath-out",
+      "type": "transition",
+      "property": "opacity",
+      "duration": 4000,
+      "delay": 0,
+      "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+    },
+    {
+      "target": "span.orb",
+      "token": "breath-out",
+      "type": "transition",
+      "property": "transform",
+      "duration": 4000,
+      "delay": 0,
+      "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+    }
+  ]
+}
