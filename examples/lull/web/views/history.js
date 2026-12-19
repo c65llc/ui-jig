@@ -34,5 +34,5 @@ export function mount(el, ctx) {
       ctx.update((s) => ({ history: s.history.filter((_, n) => n !== i) }));
       ctx.redraw();
     }
-  });
+  }, { signal: ctx.signal });
 }

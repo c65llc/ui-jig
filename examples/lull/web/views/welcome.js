@@ -50,5 +50,5 @@ export function mount(el, ctx) {
     if (act === "next") step(1);
     if (act === "back") step(-1);
     if (act === "start") { ctx.update(() => ({ welcomed: true })); ctx.go("#/"); }
-  });
+  }, { signal: ctx.signal });
 }

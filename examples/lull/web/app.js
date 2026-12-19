@@ -84,7 +84,12 @@ function draw() {
     current.cleanup?.();
     page.innerHTML = route.view.render(ctx);
     page.dataset.screen = route.screen;
-    current.cleanup = route.view.mount?.(page, ctx) ?? null;
+    // The page element outlives each view, so a view adds its listeners to it
+    // with ctx.signal and they go when the next view mounts.
+    const listeners = new AbortController();
+    ctx.signal = listeners.signal;
+    const unmount = route.view.mount?.(page, ctx);
+    current.cleanup = () => { listeners.abort(); unmount?.(); };
     if (pageChanged && current.path !== null) enter(route.presentation);
     current.path = route.path;
   } else route.view.patch(page, ctx);

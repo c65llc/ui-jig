@@ -64,7 +64,7 @@ function schedule(phase, ctx) {
 
 function finish(ctx) {
   const { minutes, breaths, pattern } = session;
-  ctx.go(`#/done?pattern=${pattern}&minutes=${minutes}&breaths=${Math.max(1, breaths)}`);
+  ctx.go(`#/done?pattern=${pattern}&minutes=${minutes}&breaths=${Math.max(1, breaths)}&id=${Date.now()}`);
 }
 
 export function mount(el, ctx) {
@@ -80,7 +80,7 @@ export function mount(el, ctx) {
     const act = e.target.closest("[data-act]")?.dataset.act;
     if (act === "pause" || act === "resume") pauseOrResume();
     if (act === "end") finish(ctx);
-  });
+  }, { signal: ctx.signal });
   const onKey = (e) => { if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); pauseOrResume(); } };
   document.addEventListener("keydown", onKey);
   // The page opens in its first state: start breathing on the next frame so

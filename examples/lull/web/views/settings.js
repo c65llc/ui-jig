@@ -19,7 +19,7 @@ export function mount(el, ctx) {
   el.addEventListener("change", (e) => {
     if (e.target.dataset.act === "motion") { ctx.update(() => ({ motion: e.target.checked ? "reduced" : "system" })); ctx.redraw(); }
     if (e.target.name === "theme") ctx.update(() => ({ theme: e.target.value }));
-  });
+  }, { signal: ctx.signal });
 }
 
 // Toggling a switch redraws only its caption, so the switch itself animates.
