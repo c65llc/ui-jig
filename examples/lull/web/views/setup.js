@@ -2,11 +2,12 @@
 // length; swipe the grabber down, or Cancel, to sink it on sheet-exit.
 import { onSwipe } from "../ui.js";
 
-const PATTERNS = [["box", "Box 4-4-4"], ["steady", "Steady 4-6-4"]];
+const PATTERNS = [["box", "Box 4-4-4"], ["steady", "Steady 4-6-4"], ["wind-down", "Wind down 4-4-4"]];
 const LENGTHS = [1, 3, 5];
 
 export function render({ state, query }) {
-  const pattern = query.get("pattern") === "steady" ? "steady" : "box";
+  const asked = query.get("pattern");
+  const pattern = PATTERNS.some(([id]) => id === asked) ? asked : "box";
   return `<div class="sheet__grabber" aria-hidden="true"></div>
   <h2 class="sheet__title">Set up a session</h2>
   <fieldset class="choice"><legend>Pattern</legend>
