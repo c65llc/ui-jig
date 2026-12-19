@@ -1,0 +1,88 @@
+# Replayed by scripts/tours/capture.mjs: node scripts/tours/capture.mjs --tour motion
+project: examples/lull
+viewport: {width: 1600, height: 1000}
+shots:
+  # Lull itself, from the example's web app
+  - id: app-today
+    app: example
+    route: "index.html?seed=practised&freeze=1#/"
+    viewport: {width: 390, height: 844}
+    scale: 2
+    alt: Lull's Today screen, a streak above three session cards
+  - id: app-setup
+    app: example
+    route: "index.html?seed=practised&freeze=1#/?sheet=setup"
+    viewport: {width: 390, height: 844}
+    scale: 2
+    alt: The set-up sheet risen over Today, with a pattern menu, a length and a Start button
+  - id: app-breathe
+    app: example
+    route: "index.html?seed=practised&freeze=1#/breathe?pattern=box&minutes=3&state=inhale"
+    viewport: {width: 390, height: 844}
+    scale: 2
+    alt: The breathing screen mid-inhale, the orb swelling under Breathe in
+  - id: app-reveal
+    app: example
+    route: "index.html?seed=practised&freeze=1#/history"
+    viewport: {width: 390, height: 844}
+    scale: 2
+    steps:
+      - click: "[data-act=options] >> nth=0"
+      - wait: 600
+    alt: History with the first session swiped open to show Delete
+
+  # Airframe
+  - id: airframe-motion
+    app: airframe
+    route: "#/tokens"
+    steps:
+      - click: "text=/^motion$/ >> nth=0"
+      - wait: 500
+    alt: Airframe's Tokens view on Lull's motion group, durations from none to breath and five curves
+  - id: airframe-transition
+    app: airframe
+    route: "#/tokens/sheet-enter"
+    alt: "The sheet-enter transition token in the inspector: 280 ms by default, 100 ms under motion:reduced, and its CSS, Swift and Kotlin names"
+  - id: airframe-reduced
+    app: airframe
+    route: "#/tokens/sheet-enter/edit"
+    steps:
+      - select: {selector: "main select >> nth=1", value: reduced}
+      - wait: 600
+    alt: Editing sheet-enter in the reduced motion mode, where it plays instantly
+
+  # Starboard
+  - id: starboard-states
+    app: starboard
+    route: "#/screens/session.breathe"
+    steps:
+      - select: {selector: "select:near(:text('State'))", value: hold}
+      - wait: 600
+    alt: Starboard's session.breathe screen in its hold state, the Hold cue in place of Breathe in
+  - id: starboard-source
+    app: starboard
+    route: "#/screens/history.list"
+    steps:
+      - click: "text=Source >> nth=0"
+      - wait: 600
+    alt: "Starboard's Source tab: the welcome screen's states, and its cards, each shown in one state, swiping left to the next state on the step token"
+  - id: starboard-flow
+    app: starboard
+    route: "#/flows"
+    steps:
+      - click: "role=link[name=/Breathe for three minutes/i]"
+      - wait: 600
+    alt: The Breathe for three minutes flow, its diagram stepping through the breathe screen's inhale, hold and exhale states
+
+  # Gantry
+  - id: gantry-pass
+    app: gantry
+    route: "#/passes"
+    steps:
+      - click: "role=link[name=/^001/]"
+      - wait: 1200
+    alt: Gantry's pass 001, seven motion rulings and the defect the motion gate found
+  - id: gantry-defect
+    app: gantry
+    route: "#/defects"
+    alt: The defects list, D-001 closed, class motion, owing gate:motion#duration

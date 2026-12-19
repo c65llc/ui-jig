@@ -228,7 +228,6 @@ screens:
         in: [filled]
         item:
           kind: card
-          label: Box breathing · 3 min · Tuesday
           children:
             - region: entry
               kind: text
