@@ -1,0 +1,279 @@
+screens:
+  welcome.intro:
+    title: Welcome
+    area: welcome
+    purpose: Introduce the three kinds of session, one card at a time, and send people to today's sessions.
+    presentation: root
+    states: [breathe, focus, wind-down]
+    files:
+      web: [web/views/welcome.js]
+    layout:
+      - {region: brand, kind: header, label: Lull}
+      - region: cards
+        kind: overlay
+        children:
+          - region: card-breathe
+            kind: card
+            label: Breathe · four counts each way
+            in: [breathe]
+            on:
+              - {trigger: swipe-left, action: set-state, state: focus, transition: "@token:step"}
+          - region: card-focus
+            kind: card
+            label: Focus · a timer that keeps quiet
+            in: [focus]
+            on:
+              - trigger: swipe-left
+                action: set-state
+                state: wind-down
+                transition: "@token:step"
+              - {trigger: swipe-right, action: set-state, state: breathe, transition: "@token:step"}
+          - region: card-wind-down
+            kind: card
+            label: Wind down · a slower breath for bed
+            in: [wind-down]
+            on:
+              - {trigger: swipe-right, action: set-state, state: focus, transition: "@token:step"}
+      - {region: dots, kind: text, label: Step 1 of 3 · 2 of 3 · 3 of 3}
+      - region: controls
+        kind: row
+        children:
+          - region: back-to-breathe
+            kind: action
+            label: Back
+            in: [focus]
+            on:
+              - {trigger: tap, action: set-state, state: breathe, transition: "@token:step"}
+          - region: back-to-focus
+            kind: action
+            label: Back
+            in: [wind-down]
+            on:
+              - {trigger: tap, action: set-state, state: focus, transition: "@token:step"}
+          - region: next-to-focus
+            kind: action
+            label: Next
+            in: [breathe]
+            on:
+              - {trigger: tap, action: set-state, state: focus, transition: "@token:step"}
+          - region: next-to-wind-down
+            kind: action
+            label: Next
+            in: [focus]
+            on:
+              - {trigger: tap, action: set-state, state: wind-down, transition: "@token:step"}
+          - {region: start, kind: primary-action, label: Start, to: today.home, in: [wind-down]}
+  session.menu:
+    title: Session menu
+    area: today
+    purpose: Start a session straight away or change its pattern, from a long press on its card.
+    presentation: dialog
+    files:
+      web: [web/views/menu.js]
+    layout:
+      - {region: start-now, kind: action, label: Start now, to: session.breathe}
+      - {region: edit, kind: action, label: Change pattern, to: session.setup}
+      - region: close
+        kind: action
+        label: Close
+        on:
+          - {trigger: tap, action: dismiss}
+          - {trigger: "key:escape", action: dismiss}
+  today.home:
+    title: Today
+    area: today
+    purpose: Offer today's sessions and show the streak once there is one.
+    presentation: root
+    states: [fresh, practised]
+    files:
+      web: [web/views/today.js]
+    layout:
+      - {region: title, kind: header, label: Today}
+      - {region: streak, kind: banner, label: 3-day streak, in: [practised]}
+      - {region: hint, kind: text, label: Pick a session to begin, in: [fresh]}
+      - region: sessions
+        kind: list
+        item:
+          kind: card
+          label: Session · pattern · minutes
+          on:
+            - {trigger: tap, action: open, to: session.setup}
+            - {trigger: long-press, action: open, to: session.menu}
+          children:
+            - {region: session-name, kind: text, label: Box breathing · 3 min}
+            - {region: session-more, kind: action, label: More, to: session.menu}
+      - region: tabs
+        kind: tabs
+        items:
+          - {label: Today}
+          - {label: History, to: history.list}
+          - {label: Settings, to: settings.main}
+  session.breathe:
+    title: Breathe
+    area: session
+    purpose: Pace each breath with an orb that swells and shrinks, until the time is up or the person stops.
+    presentation: push
+    states: [inhale, hold, exhale, paused]
+    files:
+      web: [web/views/breathe.js]
+    layout:
+      - {region: clock, kind: text, label: "2:48 left"}
+      - region: orb
+        kind: media
+        label: The breathing orb
+        on:
+          - {trigger: tap, action: set-state, state: paused, transition: "@token:fade"}
+          - {trigger: "key:space", action: set-state, state: paused, transition: "@token:fade"}
+      - region: cue-inhale
+        kind: header
+        label: Breathe in
+        in: [inhale]
+        on:
+          - {trigger: tap, action: set-state, state: paused, transition: "@token:fade"}
+          - {trigger: "after:motion-duration-breath", action: set-state, state: hold}
+      - region: cue-hold
+        kind: header
+        label: Hold
+        in: [hold]
+        on:
+          - {trigger: tap, action: set-state, state: paused, transition: "@token:fade"}
+          - {trigger: "after:4s", action: set-state, state: exhale, transition: "@token:breath-out"}
+      - region: cue-exhale
+        kind: header
+        label: Breathe out
+        in: [exhale]
+        on:
+          - {trigger: tap, action: set-state, state: paused, transition: "@token:fade"}
+          - trigger: "after:motion-duration-breath"
+            action: set-state
+            state: inhale
+            transition: "@token:breath-in"
+      - {region: cue-paused, kind: header, label: Paused, in: [paused]}
+      - region: resume
+        kind: primary-action
+        label: Resume
+        in: [paused]
+        on:
+          - {trigger: tap, action: set-state, state: inhale, transition: "@token:breath-in"}
+      - {region: finish, kind: action, label: End session, to: session.done}
+  session.done:
+    title: Session complete
+    area: session
+    purpose: Thank the person, save the session to history and show the streak it adds to.
+    presentation: push
+    states: [saving, saved]
+    files:
+      web: [web/views/done.js]
+    layout:
+      - {region: title, kind: header, label: Nicely done}
+      - {region: summary, kind: text, label: 3 minutes · 22 breaths}
+      - region: saving
+        kind: text
+        label: Saving…
+        in: [saving]
+        on:
+          - {trigger: tap, action: set-state, state: saved, transition: "@token:toast-in"}
+          - trigger: "after:1200ms"
+            action: set-state
+            state: saved
+            transition: "@token:toast-in"
+      - {region: toast, kind: banner, label: Saved to history · 3-day streak, in: [saved]}
+      - region: done
+        kind: primary-action
+        label: Done
+        on:
+          - {trigger: tap, action: navigate, to: today.home, state: practised}
+  session.setup:
+    title: Set up a session
+    area: session
+    purpose: Choose a breathing pattern and a length, then start.
+    presentation: sheet
+    files:
+      web: [web/views/setup.js]
+    layout:
+      - region: grabber
+        kind: header
+        label: Box breathing
+        on:
+          - {trigger: swipe-down, action: dismiss, transition: "@token:sheet-exit"}
+      - region: pattern
+        kind: menu
+        items:
+          - {label: Box 4-4-4}
+          - {label: Steady 4-6-4}
+          - {label: Wind down 4-4-4}
+      - region: length
+        kind: menu
+        items:
+          - {label: 1 min}
+          - {label: 3 min}
+          - {label: 5 min}
+      - {region: start, kind: primary-action, label: Start, to: session.breathe}
+      - region: cancel
+        kind: action
+        label: Cancel
+        on:
+          - {trigger: tap, action: dismiss, transition: "@token:sheet-exit"}
+  history.list:
+    title: History
+    area: history
+    purpose: List past sessions, newest first, and let people delete one.
+    presentation: push
+    states: [filled, empty]
+    files:
+      web: [web/views/history.js]
+    layout:
+      - {region: title, kind: header, label: History}
+      - region: entries
+        kind: list
+        in: [filled]
+        item:
+          kind: card
+          children:
+            - region: entry
+              kind: text
+              label: Box breathing · 3 min · Tuesday
+              on:
+                - {trigger: swipe-left, action: reveal, target: delete, transition: "@token:reveal"}
+            - region: entry-more
+              kind: action
+              label: Options
+              on:
+                - {trigger: tap, action: reveal, target: delete, transition: "@token:reveal"}
+            - region: delete
+              kind: action
+              label: Delete
+              on:
+                # Deleting the last entry leaves the list empty.
+                - {trigger: tap, action: set-state, state: empty, transition: "@token:fade"}
+      - {region: none, kind: text, label: No sessions yet, in: [empty]}
+      - region: back
+        kind: action
+        label: Back
+        on:
+          - {trigger: tap, action: back}
+  settings.main:
+    title: Settings
+    area: settings
+    purpose: Turn motion down, pick the appearance and choose how long a breath lasts.
+    presentation: push
+    files:
+      web: [web/views/settings.js]
+    layout:
+      - {region: title, kind: header, label: Settings}
+      - region: reduce-motion
+        kind: field
+        label: Reduce motion · follow the system
+        on:
+          - {trigger: tap, action: toggle, transition: "@token:fade"}
+      - region: appearance
+        kind: menu
+        items:
+          - {label: Light}
+          - {label: Dark}
+          - {label: System}
+      - region: back
+        kind: action
+        label: Back
+        on:
+          - {trigger: tap, action: back}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "reducedMotion": true,
+  "screen": "session.done",
+  "state": "saved",
+  "animations": [
+    {
+      "target": "p.toast",
+      "token": "toast-in",
+      "type": "transition",
+      "property": "opacity",
+      "duration": 100,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "target": "p.toast",
+      "token": "toast-in",
+      "type": "transition",
+      "property": "transform",
+      "duration": 100,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  ]
+}

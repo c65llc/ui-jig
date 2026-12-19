@@ -1,0 +1,82 @@
+{
+  "button-bg": {
+    "$type": "color",
+    "$value": "{accent}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "component",
+        "component": "button"
+      }
+    }
+  },
+  "button-ink": {
+    "$type": "color",
+    "$value": "{accent-ink}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "component",
+        "component": "button"
+      }
+    }
+  },
+  "button-radius": {
+    "$type": "dimension",
+    "$value": "{pill}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "component",
+        "component": "button"
+      }
+    }
+  },
+  "button-target": {
+    "$type": "dimension",
+    "$value": "{touch-target}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "component",
+        "component": "button"
+      }
+    }
+  },
+  "orb-fill": {
+    "$type": "color",
+    "$value": "{calm}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "component",
+        "component": "breath-orb"
+      }
+    }
+  },
+  "orb-size": {
+    "$type": "dimension",
+    "$value": "{orb-diameter}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "component",
+        "component": "breath-orb"
+      }
+    }
+  },
+  "sheet-radius": {
+    "$type": "dimension",
+    "$value": "{radius-lg}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "component",
+        "component": "sheet"
+      }
+    }
+  },
+  "sheet-bg": {
+    "$type": "color",
+    "$value": "{surface-raised}",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "component",
+        "component": "sheet"
+      }
+    }
+  }
+}

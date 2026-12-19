@@ -1,0 +1,27 @@
+# Lull: an invented breathing and focus timer for the web, laid out for a
+# phone (web-narrow) and centred in a column on a desktop. The point of the
+# example is motion: screen states, what each tap, swipe and pause does, and
+# which Airframe transition token carries each change.
+version: 1
+platforms:
+  web:
+    formFactors: [web-narrow]
+    roots: [web/views]
+    screenFiles: ["*.js"]
+areas: [welcome, today, session, history, settings]
+# The design system in this folder themes the wireframes and gives every
+# link its motion: a link that names no transition plays the default for
+# the presentation of the screen it leads to.
+design:
+  path: .
+  tokens:
+    radius: radius-sm
+  transitions:
+    root: fade
+    push: push-in
+    sheet: sheet-enter
+    dialog: fade
+capture:
+  command: node checks/capture.mjs
+  dir: .starboard/captures
+  appearance: light

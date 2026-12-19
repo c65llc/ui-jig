@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "reducedMotion": false,
+  "screen": "today.home",
+  "state": "practised",
+  "animations": [
+    {
+      "target": "main#page",
+      "token": "fade",
+      "type": "transition",
+      "property": "opacity",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "target": "main#page",
+      "token": "fade",
+      "type": "transition",
+      "property": "opacity",
+      "duration": 27.455,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+id: breath-orb
+noun: Breathing orb
+description: "The circle that swells on the inhale and shrinks on the exhale, played on breath-in and breath-out."
+ruling: "@ruling:breath-pacing"
+tokens: [orb-fill, orb-size]
+owners: [web/css/orb.css]
+implementations:
+  web: web/css/orb.css
+  apple: "n/a: Lull ships no native screens"
+  android: "n/a: Lull ships no native screens"
+  json: "n/a: the JSON contract draws no components"

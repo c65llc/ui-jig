@@ -1,0 +1,41 @@
+# Lull's rulings: how each thing moves and what each gesture does, held by
+# two gates. `motion` holds every animation a pass traced to its Airframe
+# transition token; `lull` checks the source for what a trace cannot see.
+version: 1
+content: docs/design
+platforms:
+  web:
+    label: Web
+    tests: ["checks/trace-motion.mjs"]
+appearances: [light, dark]
+ids:
+  defect:
+    prefix: "D-"
+    width: 3
+  pass:
+    width: 3
+rulings:
+  owners: [os, system, split]
+  required: [noun, owner, cells, assertion]
+defects:
+  severities: [blocking, polish, future]
+  classes:
+    unruled:
+      owes:
+        anyOf: [amendment]
+    motion:
+      owes:
+        anyOf: [gate, amendment]
+    interaction:
+      owes:
+        anyOf: [assertion]
+gates:
+  motion:
+    run: gantry motion
+    checks: [duration, delay, curve]
+  lull:
+    run: node checks/lull.mjs
+    checks: [token-named, travel-scaled, reduced-glow, breath-reads-token]
+evidence:
+  store:
+    backend: git

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "reducedMotion": false,
+  "screen": "session.breathe",
+  "state": "inhale",
+  "animations": [
+    {
+      "target": "span.orb",
+      "token": "breath-in",
+      "type": "transition",
+      "property": "opacity",
+      "duration": 4000,
+      "delay": 0,
+      "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+    },
+    {
+      "target": "span.orb",
+      "token": "breath-in",
+      "type": "transition",
+      "property": "transform",
+      "duration": 4000,
+      "delay": 0,
+      "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+    },
+    {
+      "target": "div.breathe__paused",
+      "token": "fade",
+      "type": "transition",
+      "property": "opacity",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "target": "div.breathe__paused",
+      "token": "fade",
+      "type": "transition",
+      "property": "visibility",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "reducedMotion": false,
+  "screen": "history.list",
+  "state": "filled",
+  "animations": [
+    {
+      "target": "main#page",
+      "token": "push-in",
+      "type": "transition",
+      "property": "opacity",
+      "duration": 280,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "target": "main#page",
+      "token": "push-in",
+      "type": "transition",
+      "property": "transform",
+      "duration": 280,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  ]
+}

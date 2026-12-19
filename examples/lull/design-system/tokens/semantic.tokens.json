@@ -1,0 +1,356 @@
+{
+  "surface": {
+    "$type": "color",
+    "$value": "{mist.50}",
+    "$description": "The page background.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "surface-raised": {
+    "$type": "color",
+    "$value": "{mist.100}",
+    "$description": "Cards, sheets and the tab bar.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "surface-sunken": {
+    "$type": "color",
+    "$value": "{mist.200}",
+    "$description": "Wells behind the orb and in fields.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "ink": {
+    "$type": "color",
+    "$value": "{night.900}",
+    "$description": "Body text, labels and icons.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "ink-muted": {
+    "$type": "color",
+    "$value": "{night.700}",
+    "$description": "Captions, counts and hints.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "border": {
+    "$type": "color",
+    "$value": "{mist.400}",
+    "$description": "Card, field and divider lines.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": "{tide.700}",
+    "$description": "The primary action and the current selection.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "accent-ink": {
+    "$type": "color",
+    "$value": "{mist.50}",
+    "$description": "Text and icons on the accent.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "calm": {
+    "$type": "color",
+    "$value": "{dusk.500}",
+    "$description": "The breathing orb and the wind-down session.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "danger": {
+    "$type": "color",
+    "$value": "{ember.600}",
+    "$description": "Delete, revealed behind a swiped row.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap": {
+    "$type": "dimension",
+    "$value": "{space.4}",
+    "$description": "The gap between cards and rows.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap-sm": {
+    "$type": "dimension",
+    "$value": "{space.2}",
+    "$description": "Tight gaps inside a card.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-sm": {
+    "$type": "dimension",
+    "$value": "{round.md}",
+    "$description": "Cards and fields.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "radius-lg": {
+    "$type": "dimension",
+    "$value": "{round.lg}",
+    "$description": "Sheets and dialogs.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "pill": {
+    "$type": "dimension",
+    "$value": "{round.full}",
+    "$description": "Fully rounded ends: buttons and chips.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "touch-target": {
+    "$type": "dimension",
+    "$value": "{size.target}",
+    "$description": "The smallest thing a finger is asked to hit.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "orb-diameter": {
+    "$type": "dimension",
+    "$value": "{size.orb}",
+    "$description": "The breathing orb at rest.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-sm": {
+    "$type": "dimension",
+    "$value": "{type.body}",
+    "$description": "Body text and labels.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-caption": {
+    "$type": "dimension",
+    "$value": "{type.caption}",
+    "$description": "Captions, counts and hints.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "text-title": {
+    "$type": "dimension",
+    "$value": "{type.title}",
+    "$description": "Screen titles and the breathing cue.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "gap-lg": {
+    "$type": "dimension",
+    "$value": "{space.8}",
+    "$description": "Space around a screen's main block.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "font-sans": {
+    "$type": "fontFamily",
+    "$value": "{typeface.sans}",
+    "$description": "All text.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "sheet-enter": {
+    "$type": "transition",
+    "$value": {
+      "duration": "{motion.duration.medium}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.settle}"
+    },
+    "$description": "A sheet rising from the bottom edge.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "sheet-exit": {
+    "$type": "transition",
+    "$value": {
+      "duration": "{motion.duration.quick}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.exit}"
+    },
+    "$description": "A sheet sinking back out of sight.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "push-in": {
+    "$type": "transition",
+    "$value": {
+      "duration": "{motion.duration.medium}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.standard}"
+    },
+    "$description": "A pushed screen sliding in from the trailing edge.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "fade": {
+    "$type": "transition",
+    "$value": {
+      "duration": "{motion.duration.quick}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.standard}"
+    },
+    "$description": "A cross-fade between two states of one screen.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "step": {
+    "$type": "transition",
+    "$value": {
+      "duration": "{motion.duration.slow}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.standard}"
+    },
+    "$description": "Onboarding cards sliding from one step to the next.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "reveal": {
+    "$type": "transition",
+    "$value": {
+      "duration": "{motion.duration.quick}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.pop}"
+    },
+    "$description": "A swiped row revealing the action behind it.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "toast-in": {
+    "$type": "transition",
+    "$value": {
+      "duration": "{motion.duration.medium}",
+      "delay": "{motion.duration.quick}",
+      "timingFunction": "{motion.ease.pop}"
+    },
+    "$description": "A toast popping up after a short pause.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
+  "breath-in": {
+    "$type": "transition",
+    "$value": {
+      "duration": "{motion.duration.breath}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.breath}"
+    },
+    "$description": "The orb swelling over one inhale.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "exempt": {
+          "duration-above": "The orb paces the breath, so it moves over a whole four-second inhale or exhale on purpose.",
+          "motion-reduced-missing": "The pacing is the content. Under reduced motion the orb keeps its size and the app cross-fades its glow over the same four seconds instead."
+        }
+      }
+    }
+  },
+  "breath-out": {
+    "$type": "transition",
+    "$value": {
+      "duration": "{motion.duration.breath}",
+      "delay": "{motion.duration.none}",
+      "timingFunction": "{motion.ease.breath}"
+    },
+    "$description": "The orb shrinking over one exhale.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic",
+        "exempt": {
+          "duration-above": "The orb paces the breath, so it moves over a whole four-second inhale or exhale on purpose.",
+          "motion-reduced-missing": "The pacing is the content. Under reduced motion the orb keeps its size and the app cross-fades its glow over the same four seconds instead."
+        }
+      }
+    }
+  }
+}

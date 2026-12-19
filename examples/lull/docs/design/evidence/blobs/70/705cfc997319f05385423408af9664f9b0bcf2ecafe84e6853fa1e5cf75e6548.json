@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "reducedMotion": false,
+  "screen": "session.setup",
+  "animations": [
+    {
+      "target": "div.layer__scrim",
+      "token": "fade",
+      "type": "transition",
+      "property": "opacity",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "target": "section.sheet",
+      "token": "sheet-exit",
+      "type": "transition",
+      "property": "opacity",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    {
+      "target": "section.sheet",
+      "token": "sheet-exit",
+      "type": "transition",
+      "property": "transform",
+      "duration": 160,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+    }
+  ]
+}
