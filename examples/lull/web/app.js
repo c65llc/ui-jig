@@ -76,7 +76,9 @@ function update(change) { state = { ...state, ...change(state) }; save(); applyS
 function draw() {
   applySettings();
   const route = parse();
-  const ctx = { state, query: route.query, update, go, dismiss, frozen, redraw: draw };
+  // state is read through a getter so a view that saves while it is torn
+  // down (session.done) is seen by the page drawn next.
+  const ctx = { get state() { return state; }, query: route.query, update, go, dismiss, frozen, redraw: draw };
   const pageChanged = route.path !== current.path;
   if (pageChanged || !route.view.patch) {
     current.cleanup?.();

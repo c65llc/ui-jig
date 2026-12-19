@@ -29,5 +29,6 @@ export function mount(el, ctx) {
   if (ctx.query.get("state") === "saved") return;
   el.querySelector("[data-act=save]").addEventListener("click", () => save(el, ctx));
   if (!ctx.frozen) timer = setTimeout(() => save(el, ctx), 1200);
-  return () => clearTimeout(timer);
+  // Leaving before the pause ends (Done, Back) still saves the session.
+  return () => { if (!ctx.frozen) save(el, ctx); else clearTimeout(timer); };
 }
