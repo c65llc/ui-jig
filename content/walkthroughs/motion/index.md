@@ -147,6 +147,15 @@ A flow step can name a screen in one state, `@session.breathe~hold`, so a flow f
   <figcaption>Starboard › Flows, Breathe for three minutes: Today, the sheet, then inhale, hold and exhale until Finish.</figcaption>
 </figure>
 
+### Play it
+
+**Play**, beside the State menu, turns the wireframes into a prototype. Every region with a `to` or a tap in its `on:` list gets a hotspot, and **On this screen** lists every action, swipes and keys included. Each change moves the way its transition token says: a state change fades, a pushed screen slides in, a sheet rises. An `after:` entry with a literal delay fires by itself, so `session.breathe` leaves `hold` for `exhale` after four seconds; one that names a token, like inhale's `after:motion-duration-breath`, waits in the list for you to choose it. Space pauses the session, as in the app. **Reduce motion** starts from the system setting and plays Lull's reduced values instead:
+
+<figure class="shot">
+  <a href="/walkthroughs/motion/starboard-play.webp"><img src="/walkthroughs/motion/starboard-play.webp" width="1600" height="1000" alt="Starboard's Play view on session.breathe in its hold state, with the list of what the screen does beside it, including the after:4s timer to exhale"></a>
+  <figcaption>Starboard › Play, <code>session.breathe</code> in <code>hold</code>, four seconds from moving on to <code>exhale</code> by itself. Back, Restart and Reduce motion sit above.</figcaption>
+</figure>
+
 ## 3. Hold the build to it with Gantry
 
 <figure class="shot">
@@ -202,7 +211,7 @@ gantry motion --pass 002            # the gate, against pass 002's traces
 
 ## Go further
 
-Each tool's site has a tutorial for its part: [motion tokens in Airframe](https://airframe.uijig.com/tutorials/motion/) and [checking motion in Gantry](https://gantry.uijig.com/tutorials/motion/). Their guides are the reference for the details: [Airframe's motion guide](https://airframe.uijig.com/guides/motion/) and [Gantry's](https://gantry.uijig.com/guides/motion/).
+Each tool's site has tutorials for its part: [motion tokens in Airframe](https://airframe.uijig.com/tutorials/motion/), [states and interactions](https://starboard.uijig.com/tutorials/states/) and [Play](https://starboard.uijig.com/tutorials/play/) in Starboard, and [checking motion in Gantry](https://gantry.uijig.com/tutorials/motion/). Their guides are the reference for the details: [Airframe's motion guide](https://airframe.uijig.com/guides/motion/) and [Gantry's](https://gantry.uijig.com/guides/motion/).
 
 ## Replay these pictures
 

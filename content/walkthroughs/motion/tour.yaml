@@ -73,6 +73,16 @@ shots:
       - click: "role=link[name=/Breathe for three minutes/i]"
       - wait: 600
     alt: The Breathe for three minutes flow, its diagram stepping through the breathe screen's inhale, hold and exhale states
+  - id: starboard-play
+    app: starboard
+    route: "#/play/session.breathe"
+    steps:
+      - wait: 800
+      - click: "text=Reduce motion"
+      - click: "role=button[name=/^Breathe in after:/]"
+      - wait: 1200
+      - eval: "document.querySelectorAll('*').forEach((e) => { if (e.scrollTop > 0) e.scrollTop = 0; })"
+    alt: Starboard's Play view on session.breathe in its hold state, with the list of what the screen does beside it, including the after:4s timer to exhale
 
   # Gantry
   - id: gantry-pass
