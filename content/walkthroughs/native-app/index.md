@@ -27,7 +27,7 @@ Configure Swift and colorset output for [Apple](https://airframe.uijig.com/guide
 In `starboard.yaml`, register iOS and Android and scope the file patterns to the first journey. In the screen registry, give the shared screens and action stable names. For a list-to-detail journey, add the SwiftUI view and Compose screen paths to each entry and give the list action a `to` destination pointing to the detail screen. Use those same region and screen names in the flow.
 
 <figure class="shot">
-  <a href="/walkthroughs/almanac-calendar/starboard-map.webp"><img src="/walkthroughs/almanac-calendar/starboard-map.webp" width="1600" height="1000" alt="Starboard’s map of the calendar’s screens and how they link." loading="lazy" decoding="async"></a>
+  <a href="/walkthroughs/almanac-calendar/starboard-map.webp"><img src="/walkthroughs/almanac-calendar/starboard-map.webp" width="1600" height="1000" alt="Starboard’s map of the calendar, opened on the month screen with its links in and out." loading="lazy" decoding="async"></a>
   <figcaption>The registry, drawn as a map in the Starboard app. Each screen names its SwiftUI and Compose implementation.</figcaption>
 </figure>
 

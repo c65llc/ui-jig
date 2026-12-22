@@ -13,7 +13,7 @@ Everything here happens in the Airframe app: the [desktop app](https://airframe.
 
 ## Find the token
 
-[Download Greenhouse](/greenhouse-example.tar.gz), unpack it, and open the folder from the app’s start screen. The **Tokens** view lists every token by tier, with a column per appearance and density. Select **leaf-600**, the green behind Greenhouse’s primary buttons.
+[Download Greenhouse](/greenhouse-example.tar.gz), unpack it, and open the folder from the app’s start screen. The **Tokens** view lists every token by tier, with a column for each appearance or density that changes a value. Select **leaf-600**, the green behind Greenhouse’s primary buttons.
 
 <figure class="shot">
   <a href="/walkthroughs/airframe-app/tokens.webp"><img src="/walkthroughs/airframe-app/tokens.webp" width="1400" height="880" alt="Airframe's Tokens view of Greenhouse with leaf-600 selected and its mode keys and emitted names in the Inspector." loading="lazy" decoding="async"></a>
@@ -22,7 +22,7 @@ Everything here happens in the Airframe app: the [desktop app](https://airframe.
 
 ## Pick the new colour
 
-Choose **Edit** in the Inspector, then **Pick a colour for Value**. The picker works in OKLCH: lightness, chroma and hue, each with a slider and an exact field. Set **Lightness** to 0.44 and **Chroma** to 0.14 for a deeper green.
+Choose **Edit** in the Inspector, then **Pick a colour for Value**. The picker opens on the current colour and works in OKLCH: lightness, chroma and hue, each with a slider and an exact field. Set **Lightness** to 0.44 and **Chroma** to 0.14 for a deeper green.
 
 <figure class="shot">
   <a href="/walkthroughs/airframe-app/picker.webp"><img src="/walkthroughs/airframe-app/picker.webp" width="1400" height="880" alt="The token's edit form with the colour picker open at oklch(44% 0.14 150), and what each platform will write." loading="lazy" decoding="async"></a>
@@ -31,10 +31,10 @@ Choose **Edit** in the Inspector, then **Pick a colour for Value**. The picker w
 
 ## Preview, then save
 
-Select **Use this colour**, then **Preview**. The preview lists every file the save will write and what changes in each, before anything is written.
+Select **Use this colour**, then **Preview**. The preview opens beside the form and lists every file the save will write and what changes in each, before anything is written.
 
 <figure class="shot">
-  <a href="/walkthroughs/airframe-app/preview.webp"><img src="/walkthroughs/airframe-app/preview.webp" width="1400" height="880" alt="The preview of the edit, listing every generated file the save will change." loading="lazy" decoding="async"></a>
+  <a href="/walkthroughs/airframe-app/preview.webp"><img src="/walkthroughs/airframe-app/preview.webp" width="1400" height="880" alt="The preview beside the form, listing every generated file the save will change." loading="lazy" decoding="async"></a>
   <figcaption>Preview first: Save stays disabled until there is a change to write.</figcaption>
 </figure>
 
@@ -56,7 +56,7 @@ Select **Save**. Back in **Tokens**, leaf-600 shows the new value in both appear
 
 ## Check contrast and the specimen
 
-**Contrast** measures every text and background pair your invariants name, in each appearance, against its minimum. A darker green raises the button label’s contrast. A lighter one could drop it below 4.5:1: the cell would turn red here, and `airframe lint` would fail.
+While you edit a colour, the form shows the contrast checks it is in and marks any it would break. **Contrast** measures every text and background pair your invariants name, in each appearance, against its minimum. A darker green raises the button label’s contrast. A lighter one could drop it below 4.5:1: the cell would turn red here, and `airframe lint` would fail.
 
 <figure class="shot">
   <a href="/walkthroughs/airframe-app/contrast.webp"><img src="/walkthroughs/airframe-app/contrast.webp" width="1400" height="880" alt="The Contrast view checking every text and background pair after the change." loading="lazy" decoding="async"></a>

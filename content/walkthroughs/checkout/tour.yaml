@@ -26,6 +26,15 @@ shots:
       - click: "role=button[name='checkout-continue-min-height']"
       - click: "role=link[name='Usages of checkout-continue-min-height']"
       - wait: 600
+  - id: airframe-rename
+    app: airframe
+    route: "#/tokens"
+    steps:
+      - click: "role=button[name='checkout-continue-min-height']"
+      - click: "role=button[name=/^Rename/]"
+      - fill: {selector: "role=textbox[name='New name']", value: checkout-continue-target-height}
+      - fill: {selector: "role=textbox[name=/^Place in the token file/]", value: checkout.continue.target-height}
+      - wait: 1200
   - id: gantry-new-defect
     app: gantry
     route: "#/defects"

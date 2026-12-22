@@ -1,6 +1,6 @@
 ---
 title: Add a screen in the Starboard app
-description: Give Greenhouse a new screen without writing YAML. Create it, lay it out from the library, link it from another screen, check the app map, and let the app fix what lint finds.
+description: Give Greenhouse a new screen without writing YAML. Create it, lay it out from the library, link it from another screen, check the app map, and read what lint finds.
 order: 3
 cover:
   image: /walkthroughs/starboard-app/regions.webp
@@ -22,10 +22,10 @@ Everything here happens in the Starboard app: the [desktop app](https://starboar
 
 ## Create the screen
 
-Open the screen picker and choose **New screen…**. Give the screen the ID `plants.history`, the title **Watering history**, and keep the **plants** area. The **push** presentation means it opens on top of the plant screen.
+Open the screen picker and choose **New screen…**. Give the screen the title **Watering history** and keep the **plants** area. The ID follows both, `plants.watering-history`; shorten it to `plants.history`. The **push** presentation means it opens on top of the plant screen. A new screen starts as proposed: designed, and still to be built.
 
 <figure class="shot">
-  <a href="/walkthroughs/starboard-app/new-screen.webp"><img src="/walkthroughs/starboard-app/new-screen.webp" width="1400" height="880" alt="The New screen dialog with the ID plants.history and the title Watering history." loading="lazy" decoding="async"></a>
+  <a href="/walkthroughs/starboard-app/new-screen.webp"><img src="/walkthroughs/starboard-app/new-screen.webp" width="1400" height="880" alt="The New screen dialog with the title Watering history and the ID plants.history." loading="lazy" decoding="async"></a>
   <figcaption>The ID is dotted and lower-case: the area, then the screen.</figcaption>
 </figure>
 
@@ -56,20 +56,20 @@ Go back to **plants.detail**, select its **history** list and set **Navigates to
   <figcaption>The Inspector edits whichever region is selected in the layout tree or on the canvas.</figcaption>
 </figure>
 
-Choose **App map** to see every screen and every link between them. Select **All** to show the whole graph.
+Choose **App map** to see every screen and every link between them. It opens with every screen in view.
 
 <figure class="shot">
   <a href="/walkthroughs/starboard-app/map.webp"><img src="/walkthroughs/starboard-app/map.webp" width="1400" height="520" alt="The app map with the new Watering history screen linked from the plant screen." loading="lazy" decoding="async"></a>
-  <figcaption>plants.detail now links to plants.history, and water-now links back.</figcaption>
+  <figcaption>plants.detail and plants.history now link to each other: one line, an arrowhead at each end. The new screen is dashed because it is still proposed.</figcaption>
 </figure>
 
-## See the YAML and fix what lint finds
+## See the YAML and what lint finds
 
-Open **plants.history** and choose the **Source** tab. It shows the entry the app wrote into `screens.yaml`, read-only while it parses, and the lint findings under it. Here the generated app map and screen list are out of date, because the screens changed.
+Open **plants.history** and choose the **Source** tab. It opens at the entry the app wrote into `screens.yaml`, read-only while it parses, and any problems under it. The app map and wireframes in `docs/flows/generated` are written with it, so nothing is out of date.
 
 <figure class="shot">
-  <a href="/walkthroughs/starboard-app/source.webp"><img src="/walkthroughs/starboard-app/source.webp" width="1400" height="880" alt="The Source tab showing the YAML the app wrote for plants.history in screens.yaml, and the lint findings under it." loading="lazy" decoding="async"></a>
-  <figcaption>The same YAML you would write by hand. Each lint finding links to its rule page.</figcaption>
+  <a href="/walkthroughs/starboard-app/source.webp"><img src="/walkthroughs/starboard-app/source.webp" width="1400" height="880" alt="The Source tab showing the YAML the app wrote for plants.history in screens.yaml, and one problem under it: no flow references it." loading="lazy" decoding="async"></a>
+  <figcaption>The same YAML you would write by hand. Select a problem to go to what it is about; Docs opens its rule.</figcaption>
 </figure>
 
 ```yaml title="docs/flows/screens.yaml"
@@ -78,19 +78,15 @@ plants.history:
   area: plants
   purpose: Every time this plant was watered, newest first.
   presentation: push
+  status: proposed
   layout:
     - {region: title, kind: header}
     - {region: last-watered, kind: text, label: Last watered 2 days ago}
     - {region: waterings, kind: list, label: 'Every watering, newest first'}
-    - {region: water-now, kind: primary-action, label: Water now, to: "plants.detail"}
+    - {region: water-now, kind: primary-action, label: Water now, to: plants.detail}
 ```
 
-Select **Fix automatically**. The app regenerates the stale files, the same as running `starboard generate`. The one warning left asks for the file that implements the screen: add it under **More screen properties** once the page exists.
-
-<figure class="shot">
-  <a href="/walkthroughs/starboard-app/fixed.webp"><img src="/walkthroughs/starboard-app/fixed.webp" width="1400" height="880" alt="The finished Watering history screen with no problems left in the toolbar." loading="lazy" decoding="async"></a>
-  <figcaption>The finished screen. Commit screens.yaml and the generated files together.</figcaption>
-</figure>
+The one warning left says no flow uses the screen yet: [write one in the app](https://starboard.uijig.com/tutorials/flows/). When the page that implements the screen exists, add its file under **Files and screenshots** in the Inspector and set its status to shipped. Commit `screens.yaml` and the generated files together.
 
 ## Next
 
