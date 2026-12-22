@@ -32,9 +32,9 @@ Because the lists are read at build time, [`refresh.yml`](.github/workflows/refr
 
 ## Suite icons
 
-[UI Jig's icon](public/assets/ui-jig-icon.svg) uses a right-angle fixture and a square workpiece. UI Jig uses mist for the suite mark. Each tool has its own accent and a glyph that is recognizable by silhouette.
+[UI Jig's icon](public/assets/ui-jig-icon.svg) is four white clamps closing on a centre. Each tool has its own accent and a glyph that is recognizable by silhouette.
 
-For new tools, use the same 112 × 112 viewBox, midnight tile, and rounded corner brackets. Center the glyph optically inside the brackets and check it at 28 px. For browser tabs, use the glyph alone on a 32 × 32 tile and check it at 16 px. Copy the full tool tile into `public/assets/<tool-id>-mark.svg` to display it on the home page.
+For new tools, use the same 1024 × 1024 viewBox and rounded midnight tile, and one flat glyph about 700 units wide, centred. Check it at 28 px. For browser tabs, draw the glyph 1.2 times larger on the same tile and check it at 16 px. Copy the full tool tile into `public/assets/<tool-id>-mark.svg` to display it on the home page.
 
 ## Production deployment
 

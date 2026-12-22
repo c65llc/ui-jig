@@ -32,7 +32,7 @@ reads.
 ## Colour
 
 Midnight (#101e30) is the ground of every tool site and social card.
-Mist (#c9d3dc) is secondary text and the suite mark. Each tool has one
+Mist (#c9d3dc) is secondary text. Each tool has one
 accent and uses it only for its own things:
 
 | | Dark scheme | Light scheme | On paper (uijig.com cards) |
@@ -58,7 +58,9 @@ projects, or anyone's email address, in public material.
 
 ## Marks
 
-The marks are in `packages/site-kit/src/marks/`: each tool's glyph inside
-the suite's rounded corner brackets, on a 112 x 112 view box. Do not
+The marks are in `packages/site-kit/src/marks/`: each
+glyph in one flat colour on the suite's rounded midnight tile, on a
+1024 x 1024 view box: Starboard #81dfca, Gantry #abcaff, Airframe
+#f1a477, UI Jig white. Show the whole tile, not the bare glyph. Do not
 recolour another tool's mark, stretch it, or put it on a ground other
 than midnight or white.

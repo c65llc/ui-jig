@@ -25,7 +25,7 @@ The components that draw these widgets are in
 | Family | What it is |
 | --- | --- |
 | `midnight` | The suite ground (#101e30) and its panels, and paper (#f3f5f8) with its border and muted text |
-| `mist` | Secondary and muted text on midnight; the suite mark |
+| `mist` | Secondary and muted text on midnight |
 | `slate` | Light-scheme greys and quiet chrome |
 | `ember`, `rust` | Airframe's accent; rust is its light-scheme accent text |
 | `sea`, `lagoon` | Starboard's accent; lagoon is its dark tint |
