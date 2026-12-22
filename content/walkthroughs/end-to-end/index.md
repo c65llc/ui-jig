@@ -150,10 +150,10 @@ A flow is a Markdown file with a Mermaid diagram and numbered steps. Each step�
   <figcaption>Starboard › Flows › Add a plant › Walk through.</figcaption>
 </figure>
 
-The **App map** draws every link in `screens.yaml`, so you can see each place a person can go.
+The **App map** draws every link in `screens.yaml`, one line for each pair of screens, so you can see each place a person can go.
 
 <figure class="shot">
-  <a href="/walkthroughs/suite/starboard-map.webp"><img src="/walkthroughs/suite/starboard-map.webp" width="1600" height="831" alt="Starboard's App map: plants.add, plants.detail and plants.list connected by arrows labelled cancel, save, due-plant, back and add."></a>
+  <a href="/walkthroughs/suite/starboard-map.webp"><img src="/walkthroughs/suite/starboard-map.webp" width="1600" height="831" alt="Starboard's App map: plants.add, plants.detail and plants.list with one line for each pair: save from plants.add to plants.detail, and two links each between plants.detail and plants.list and between plants.add and plants.list."></a>
   <figcaption>Starboard › App map.</figcaption>
 </figure>
 
@@ -226,8 +226,8 @@ design-system/tokens/component.tokens.json:111: error contrast-below: due-label:
 ```
 
 <figure class="shot">
-  <a href="/walkthroughs/suite/airframe-lint-fail.webp"><img src="/walkthroughs/suite/airframe-lint-fail.webp" width="1600" height="275" alt="Airframe's Lint findings view with one error: contrast-below, due-badge-ink on due-badge-bg is 3.29:1 at appearance:dark (min 4.5)."></a>
-  <figcaption>Airframe › Lint, with the header showing 1 error.</figcaption>
+  <a href="/walkthroughs/suite/airframe-lint-fail.webp"><img src="/walkthroughs/suite/airframe-lint-fail.webp" width="1600" height="275" alt="Airframe's Problems view with one error: contrast-below, due-badge-ink on due-badge-bg is 3.29:1 at appearance:dark (min 4.5)."></a>
+  <figcaption>Airframe › Problems, with the header counting 1.</figcaption>
 </figure>
 
 It also catches CSS that goes around the system. A primitive read in a stylesheet, or a component’s token read outside its owner, fails lint:

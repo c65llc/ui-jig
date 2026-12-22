@@ -41,7 +41,7 @@ gantry new defect --title 'Cart loops back to itself' \
   --class unseen --severity blocking --ruling checkout-action --platform web
 ```
 
-In the Gantry app, open **Defects** and choose **New defect**. Fill in the same title, class and severity, tick the `checkout-action` ruling and the web platform, and check the preview of the file it will write.
+In the Gantry app, open **Defects** and choose **New defect**. Fill in the same title, say what is wrong, pick the class and severity, tick the `checkout-action` ruling and the web platform, and check the preview of the file it will write.
 
 <figure class="shot">
   <a href="/walkthroughs/checkout/gantry-new-defect.webp"><img src="/walkthroughs/checkout/gantry-new-defect.webp" width="1400" height="880" alt="Gantry’s New defect dialog with the title Cart loops back to itself, class unseen, severity blocking, and the checkout-action ruling ticked." loading="lazy" decoding="async"></a>
@@ -80,5 +80,7 @@ gantry generate
 gantry lint --strict
 gantry show D-0001
 ```
+
+In the Gantry app, **Close** on the defect’s card does the same: pick the **checkout** gate and its **review-destination** check, choose **Add proof**, then **Close defect**.
 
 The defect is `closed`, cites `checkout-action`, and records `checkout#review-destination` as its owe. The generated defect log records the decision trail for the next person who sees the same symptom.

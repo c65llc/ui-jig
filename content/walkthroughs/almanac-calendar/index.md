@@ -97,8 +97,8 @@ The calendar's twelve screens live in `docs/flows/screens.yaml`. Each screen has
 The view switcher, event chip, sidebar and tab bar are **widgets**, and the base contributes five more: an account header, a search bar, a colour picker, a date and time field, and a list row. A year's twelve months link to the month screen with `params: {month: march}`, so twelve links to one screen are not duplicates.
 
 <figure class="shot">
-  <a href="/walkthroughs/almanac-calendar/starboard-map.webp"><img src="/walkthroughs/almanac-calendar/starboard-map.webp" width="1600" height="1000" alt="Starboard's map of the calendar's twelve screens and how they link." loading="lazy"></a>
-  <figcaption>Starboard › Map. The twelve screens and how they link, from six flows such as Add an event and Delete a repeating event.</figcaption>
+  <a href="/walkthroughs/almanac-calendar/starboard-map.webp"><img src="/walkthroughs/almanac-calendar/starboard-map.webp" width="1600" height="1000" alt="Starboard's map of the calendar, opened on the month screen with its links in and out." loading="lazy"></a>
+  <figcaption>Starboard › Map. The calendar has too many links to follow at once, so the map opens on the month screen and its own; <strong>All screens</strong> shows the rest. Six flows run through it, such as Add an event and Delete a repeating event.</figcaption>
 </figure>
 
 <figure class="shot">
@@ -111,7 +111,7 @@ The view switcher, event chip, sidebar and tab bar are **widgets**, and the base
 The four apps are not the same app four times. Where they differ is a decision, recorded in Gantry as a **ruling** with one cell per platform. The base rules ten of them for both Almanac apps (navigation, the primary action, colour tags, today, destructive confirms, system settings, density, search, the view switcher and completing a task). The calendar adds three of its own: a busy day, the hour grid, and where an event is edited.
 
 <figure class="shot">
-  <a href="/walkthroughs/almanac-calendar/gantry-ledger.webp"><img src="/walkthroughs/almanac-calendar/gantry-ledger.webp" width="1600" height="1000" alt="Gantry's ledger, each ruling's answer on macOS, iOS, Android and Windows, base rulings marked." loading="lazy"></a>
+  <a href="/walkthroughs/almanac-calendar/gantry-ledger.webp"><img src="/walkthroughs/almanac-calendar/gantry-ledger.webp" width="1600" height="1000" alt="Gantry's ledger, each ruling's answer on macOS, iOS, Android and Windows." loading="lazy"></a>
   <figcaption>Gantry › Ledger. Thirteen rulings, ten from the base and three of the calendar's own, each ruled on macOS, iOS, Android and Windows.</figcaption>
 </figure>
 

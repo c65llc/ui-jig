@@ -96,8 +96,8 @@ modes:
 `themes/reduced.tokens.json` gives the reduced values: the sheet and the fade play in 100 ms, and push, step and reveal don't move at all. The orb's breath is the one exception. It is the pacing, not decoration, so it keeps its four seconds, and the token says why in an `exempt` reason, so `airframe lint` doesn't warn about it.
 
 <figure class="shot">
-  <a href="/walkthroughs/motion/airframe-reduced.webp"><img src="/walkthroughs/motion/airframe-reduced.webp" width="1600" height="1000" alt="Editing sheet-enter in the reduced motion mode, where it plays instantly"></a>
-  <figcaption>Editing <code>sheet-enter</code> in the reduced mode. <code>motion-reduced-missing</code> warns about any transition left without a reduced value.</figcaption>
+  <a href="/walkthroughs/motion/airframe-reduced.webp"><img src="/walkthroughs/motion/airframe-reduced.webp" width="1600" height="1000" alt="Editing sheet-enter's reduced motion value, a 100 ms fade"></a>
+  <figcaption>The reduced value of <code>sheet-enter</code>, in its own field beside the default. <code>motion-reduced-missing</code> warns about any transition left without a reduced value.</figcaption>
 </figure>
 
 ## 2. Describe how screens change in Starboard

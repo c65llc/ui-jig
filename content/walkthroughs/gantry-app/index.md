@@ -20,7 +20,7 @@ Everything here happens in the Gantry app: the [desktop app](https://gantry.uiji
   <figcaption>One row per ruling, one column per platform. The conflict-is-red ruling has an open defect on the web.</figcaption>
 </figure>
 
-Open the **keypad** ruling: the current answer, a cell for each platform, the assertions that check it, and the evidence that cites it.
+Open the **keypad** ruling: the current answer, a cell for each platform, the assertions that check it, and the evidence that cites it. Select a reference in the answer to see what it names, such as a token's value, without leaving the page.
 
 <figure class="shot">
   <a href="/walkthroughs/gantry-app/ruling.webp"><img src="/walkthroughs/gantry-app/ruling.webp" width="1400" height="880" alt="The keypad ruling, with its current answer, a cell per platform, its assertions and the evidence that cites it." loading="lazy" decoding="async"></a>
@@ -47,7 +47,7 @@ Choose **Compare** and pick two frames: the board in the light appearance and in
 
 ## Flag what differs
 
-In the dark capture the keypad’s small count digits are hard to read. Select **Flag Discrepancy → Defect**. The New defect form opens with both frames ticked. Give it a title, the **residue** class and **polish** severity, and tick the **keypad** ruling.
+In the dark capture the keypad’s small count digits are hard to read. Select **Flag Discrepancy → Defect**. The New defect form opens with both frames ticked. Give it a title, say what is wrong, and pick the **unseen** class (nobody looked before it shipped) and **polish** severity, and tick the **keypad** ruling.
 
 <figure class="shot">
   <a href="/walkthroughs/gantry-app/flag.webp"><img src="/walkthroughs/gantry-app/flag.webp" width="1400" height="880" alt="The New defect form opened from Compare, with both frames already ticked, the keypad ruling and the web platform." loading="lazy" decoding="async"></a>
@@ -58,12 +58,12 @@ Select **File defect**. It appears on the **Defects** board as D-002, open, besi
 
 <figure class="shot">
   <a href="/walkthroughs/gantry-app/filed.webp"><img src="/walkthroughs/gantry-app/filed.webp" width="1400" height="880" alt="The defect board with the new defect open beside the one the pass found." loading="lazy" decoding="async"></a>
-  <figcaption>The board groups defects by status. Closing one asks for what it owes: a gate, an assertion or an amendment.</figcaption>
+  <figcaption>The board groups defects by status. Select one to read its account and frames in the Inspector, and to edit it. **Close** asks for the proof it owes: a gate check, a test or an amendment.</figcaption>
 </figure>
 
 ## Amend the ruling
 
-When the fix changes the rule itself, record why. Open the ruling and select **Amend this ruling**. Write a summary, choose what changed (**answer**, here) and who decided, then edit the answer and cells below it.
+When the fix changes the rule itself, record why. Open the ruling and select **Amend this ruling**. Write a summary, choose what it replaces, the kind of change (**answer**, here) and who decided, then edit the answer and cells below it.
 
 <figure class="shot">
   <a href="/walkthroughs/gantry-app/amend.webp"><img src="/walkthroughs/gantry-app/amend.webp" width="1400" height="880" alt="The form for amending the keypad ruling, which records why the answer changed." loading="lazy" decoding="async"></a>

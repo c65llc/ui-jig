@@ -47,9 +47,11 @@ shots:
     app: airframe
     route: "#/tokens/sheet-enter/edit"
     steps:
-      - select: {selector: "main select >> nth=1", value: reduced}
+      - select: {selector: "role=combobox[name='Variation motion']", value: reduced}
       - wait: 600
-    alt: Editing sheet-enter in the reduced motion mode, where it plays instantly
+      - click: "role=button[name='Edit this variation']"
+      - wait: 600
+    alt: Editing sheet-enter's reduced motion value, a 100 ms fade
 
   # Starboard
   - id: starboard-states

@@ -68,11 +68,11 @@ shots:
   - id: starboard-map
     app: starboard
     route: "#/map"
-    alt: Starboard's map of the calendar's twelve screens and how they link.
+    alt: Starboard's map of the calendar, opened on the month screen with its links in and out.
   - id: gantry-ledger
     app: gantry
     route: "#/ledger"
-    alt: Gantry's ledger, each ruling's answer on macOS, iOS, Android and Windows, base rulings marked.
+    alt: Gantry's ledger, each ruling's answer on macOS, iOS, Android and Windows.
   - id: gantry-ruling
     app: gantry
     route: "#/ruling/event-editor"

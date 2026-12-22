@@ -39,7 +39,8 @@ shots:
       - click: "role=button[name=/^Flag Discrepancy/]"
       - wait: 500
       - fill: {selector: "role=dialog >> role=textbox >> nth=0", value: Keypad counts are hard to read in dark mode}
-      - select: {selector: "role=dialog >> role=combobox >> nth=0", value: residue}
+      - fill: {selector: "role=dialog >> role=textbox >> nth=1", value: "The count under each digit is too faint on the dark key. The ruling asks for a count people can read."}
+      - select: {selector: "role=dialog >> role=combobox >> nth=0", value: unseen}
       - select: {selector: "role=dialog >> role=combobox >> nth=1", value: polish}
       - click: "role=dialog >> role=checkbox[name=/^keypad/]"
       - wait: 400

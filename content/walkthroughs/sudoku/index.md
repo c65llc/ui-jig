@@ -189,7 +189,7 @@ The `fidelity` gate compares each capture with its screen's comp, so a later pas
   <figcaption>Gantry › Pass 001: its rulings and defect, and every frame captured, by platform and appearance.</figcaption>
 </figure>
 
-Capturing the hint scenario in the dark appearance turned up something the invariants did not catch. The hint cell's amber background is too dark and too grey at that lightness, and comes out a muddy brown close to the conflict cell's. Every contrast check passes, and `red-means-wrong` checks hue alone, so only a look at the screen finds it. It is filed as D-001, with the frame as its evidence:
+Capturing the hint scenario in the dark appearance turned up something the invariants did not catch. The hint cell's amber background is too dark and too grey at that lightness, and comes out a muddy brown close to the conflict cell's. Every contrast check passes, and `red-means-wrong` checks hue alone, so only a look at the screen finds it, which is what the `unseen` class is for. It is filed as D-001, with the frame as its evidence:
 
 <figure class="shot">
   <a href="/walkthroughs/sudoku/game-wide-dark.webp"><img src="/walkthroughs/sudoku/game-wide-dark.webp" width="1440" height="900" alt="Ninefold on a wide browser window in the dark appearance, with the board beside the keypad and a hint shown"></a>
@@ -198,7 +198,7 @@ Capturing the hint scenario in the dark appearance turned up something the invar
 
 ```console
 $ gantry new defect --title "Hint cell reads as a mistake in dark mode" \
-    --class residue --severity polish --ruling conflict-is-red \
+    --class unseen --severity polish --ruling conflict-is-red \
     --platform web --frame 001-web-play-board-hint-dark
 ```
 
