@@ -34,31 +34,27 @@ The three lints pass. The sweep fails with `gate-failed`, identifies `web/index.
 
 ## File the defect against the ruling
 
-The fixture uses the `unseen` class for defects missed in review and requires a gate check before closing one.
+The example has a `regression` class for something that worked until a change broke it, and requires a gate check before closing one.
 
 ```sh
 gantry new defect --title 'Cart loops back to itself' \
-  --class unseen --severity blocking --ruling checkout-action --platform web
+  --class regression --severity blocking --ruling checkout-action --platform web \
+  --body 'Choosing Continue to review on @screen:checkout.cart#continue reopens the cart. It should open @screen:checkout.review.'
 ```
+
+`--body` says what happened and where. The two references are checked like any other, and they are links in the app.
 
 In the Gantry app, open **Defects** and choose **New defect**. Fill in the same title, say what is wrong, pick the class and severity, tick the `checkout-action` ruling and the web platform, and check the preview of the file it will write.
 
 <figure class="shot">
-  <a href="/walkthroughs/checkout/gantry-new-defect.webp"><img src="/walkthroughs/checkout/gantry-new-defect.webp" width="1400" height="880" alt="Gantry’s New defect dialog with the title Cart loops back to itself, class unseen, severity blocking, and the checkout-action ruling ticked." loading="lazy" decoding="async"></a>
-  <figcaption>The dialog writes the same <code>D-0001.md</code> as the command. The preview lists the generated files that <code>gantry generate</code> will refresh.</figcaption>
+  <a href="/walkthroughs/checkout/gantry-new-defect.webp"><img src="/walkthroughs/checkout/gantry-new-defect.webp" width="1400" height="880" alt="Gantry’s New defect dialog with the title Cart loops back to itself, class regression, severity blocking, and the checkout-action ruling ticked." loading="lazy" decoding="async"></a>
+  <figcaption>The dialog writes the same <code>D-0001.md</code> as the command, and refreshes the generated files with it.</figcaption>
 </figure>
 
 <figure class="shot">
   <a href="/walkthroughs/checkout/gantry-defect-filed.webp"><img src="/walkthroughs/checkout/gantry-defect-filed.webp" width="1400" height="880" alt="Gantry’s defects board with D-0001 Cart loops back to itself in the Open column." loading="lazy" decoding="async"></a>
   <figcaption><strong>File defect</strong> puts D-0001 on the board, open and blocking, citing the ruling.</figcaption>
 </figure>
-
-Open `docs/design/defects/D-0001.md`. Add a short account of what happened and the specific region involved. Paste this after the closing front-matter delimiter.
-
-```text
-Choosing Continue to review on @screen:checkout.cart#continue
-reopens the cart. It should open @screen:checkout.review.
-```
 
 On a project already using Git LFS for Gantry evidence, you can also record a real capture and cite its ID in the defect. This example does not require a screenshot to run the gate or close the defect.
 

@@ -66,7 +66,7 @@ A `transition` token puts a duration, a delay and a curve together, and names wh
 ```
 
 <figure class="shot">
-  <a href="/walkthroughs/motion/airframe-transition.webp"><img src="/walkthroughs/motion/airframe-transition.webp" width="1600" height="1000" alt="The sheet-enter transition token in the inspector: 280 ms by default, 100 ms under motion:reduced, and its CSS, Swift and Kotlin names"></a>
+  <a href="/walkthroughs/motion/airframe-transition.webp"><img src="/walkthroughs/motion/airframe-transition.webp" width="1600" height="1000" alt="The sheet-enter transition token in the inspector: 280 ms at its base, 100 ms when reduced, and its CSS, Swift and Kotlin names"></a>
   <figcaption>The inspector shows the token's value in each motion mode and the name each platform emits for it.</figcaption>
 </figure>
 
@@ -96,8 +96,8 @@ modes:
 `themes/reduced.tokens.json` gives the reduced values: the sheet and the fade play in 100 ms, and push, step and reveal don't move at all. The orb's breath is the one exception. It is the pacing, not decoration, so it keeps its four seconds, and the token says why in an `exempt` reason, so `airframe lint` doesn't warn about it.
 
 <figure class="shot">
-  <a href="/walkthroughs/motion/airframe-reduced.webp"><img src="/walkthroughs/motion/airframe-reduced.webp" width="1600" height="1000" alt="Editing sheet-enter's reduced motion value, a 100 ms fade"></a>
-  <figcaption>The reduced value of <code>sheet-enter</code>, in its own field beside the default. <code>motion-reduced-missing</code> warns about any transition left without a reduced value.</figcaption>
+  <a href="/walkthroughs/motion/airframe-reduced.webp"><img src="/walkthroughs/motion/airframe-reduced.webp" width="1600" height="1000" alt="Editing sheet-enter: 280 ms on the settle spring, with its reduced value, a 100 ms fade, beside it"></a>
+  <figcaption>The reduced value of <code>sheet-enter</code>, beside the standard one, each with its own <strong>Play</strong>. <code>motion-reduced-missing</code> warns about any transition left without a reduced value.</figcaption>
 </figure>
 
 ## 2. Describe how screens change in Starboard
@@ -126,7 +126,7 @@ A region's `on:` list says what each interaction does: a trigger (a tap, a swipe
 ```
 
 <figure class="shot">
-  <a href="/walkthroughs/motion/starboard-source.webp"><img src="/walkthroughs/motion/starboard-source.webp" width="1600" height="1000" alt="Starboard's Source tab: the welcome screen's states, and its cards, each shown in one state, swiping left to the next state on the step token"></a>
+  <a href="/walkthroughs/motion/starboard-source.webp"><img src="/walkthroughs/motion/starboard-source.webp" width="1600" height="1000" alt="Starboard's Source tab: the welcome screen's three states and its cards, each swiping left to the next state on the step token"></a>
   <figcaption>The Source tab. Each welcome card shows in one state and swipes left to the next on <code>@token:step</code>.</figcaption>
 </figure>
 

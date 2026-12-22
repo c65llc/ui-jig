@@ -1175,6 +1175,18 @@
     }
   },
   "tempo": {
+    "beat": {
+      "$type": "duration",
+      "$value": {
+        "value": 40,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.c65llc.airframe": {
+          "tier": "primitive"
+        }
+      }
+    },
     "quick": {
       "$type": "duration",
       "$value": {

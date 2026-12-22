@@ -27,14 +27,29 @@ screens:
           - {region: logo, kind: media, label: Ninefold mark}
           - {region: name, kind: header, label: Ninefold}
           - {region: tagline, kind: text, label: "Nine rows, nine columns, nine boxes. One answer."}
-      - {region: continue, kind: card, label: 'Continue · Medium · 4:12', to: play.board}
+      - region: continue
+        kind: card
+        label: 'Continue · Medium · 4:12'
+        to: play.board
+        params:
+          puzzle: saved
       - region: new
         kind: section
         gap: 12
         children:
           - {region: difficulty, widget: difficulty-picker}
-          - {region: start, kind: primary-action, label: Start, to: play.board}
-      - {region: daily, kind: card, label: Daily puzzle · today, to: play.board}
+          - region: start
+            kind: primary-action
+            label: Start
+            to: play.board
+            params:
+              puzzle: new
+      - region: daily
+        kind: card
+        label: Daily puzzle · today
+        to: play.board
+        params:
+          puzzle: daily
       - region: how-to
         kind: action
         label: How to play
@@ -138,7 +153,13 @@ screens:
           - {region: hints, kind: text, label: Hints 0}
       - {region: message, kind: banner, label: Only 8 fits row 3 column 2, status: shipped}
       - {region: tools, widget: tool-row}
-      - {region: keypad, widget: keypad}
+      - region: keypad
+        widget: keypad
+        on:
+          - trigger: tap
+            action: navigate
+            to: play.solved
+            # The last correct digit opens the solved dialog.
     layouts:
       web-wide:
         - region: app-bar
@@ -167,7 +188,10 @@ screens:
                     - {region: hints, kind: text, label: Hints 0}
                 - {region: message, kind: banner, label: Only 8 fits row 3 column 2}
                 - {region: tools, widget: tool-row}
-                - {region: keypad, widget: keypad-block}
+                - region: keypad
+                  widget: keypad-block
+                  on:
+                    - {trigger: tap, action: navigate, to: play.solved}
   play.pause:
     title: Paused
     area: play
@@ -184,7 +208,12 @@ screens:
       - {region: title, kind: header, label: Paused}
       - {region: summary, kind: text, label: 'Medium · 4:12 · 0 mistakes'}
       - {region: resume, kind: primary-action, label: Resume, to: play.board}
-      - {region: restart, kind: action, label: Restart this puzzle, to: play.board}
+      - region: restart
+        kind: action
+        label: Restart this puzzle
+        to: play.board
+        params:
+          from: start
       - {region: new-game, kind: action, label: New game, to: home.start}
       - {region: settings, kind: action, label: Settings, to: settings.main}
   play.solved:

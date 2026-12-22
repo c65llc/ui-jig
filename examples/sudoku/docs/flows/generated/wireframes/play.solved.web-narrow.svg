@@ -46,6 +46,7 @@
 <text class="name" x="357" y="414" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">best</text>
 <rect class="region" x="280.5" y="428" width="74.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="288.5" y="452" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">6:24</text>
+<text class="name" x="349" y="438" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">best/value</text>
 <rect class="region" x="280.5" y="476" width="74.5" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="288.5" y="492" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Best</text>
 <rect class="region" x="71" y="520" width="296" height="48" rx="4" fill="#C9C9C1" stroke="#9A9A92" stroke-width="1"/>

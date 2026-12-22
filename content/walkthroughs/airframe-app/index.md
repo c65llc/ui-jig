@@ -9,14 +9,14 @@ cover:
   kind: GUI walkthrough
 ---
 
-Everything here happens in the Airframe app: the [desktop app](https://airframe.uijig.com/guides/desktop/) or the same app in your browser at [airframe.uijig.com/app/](https://airframe.uijig.com/app/). A save writes the token’s JSON and every generated file (CSS, Swift, Kotlin, XAML), the same as `airframe build`.
+Everything here happens in the Airframe app: the [desktop app](https://airframe.uijig.com/guides/desktop/) or the same app in your browser at [airframe.uijig.com/app/](https://airframe.uijig.com/app/). A save writes the token’s JSON and every file the project generates from it, the same as `airframe build`. For Greenhouse that is its CSS and the JSON contract; a project with native platforms gets Swift, Kotlin or XAML too.
 
 ## Find the token
 
 [Download Greenhouse](/greenhouse-example.tar.gz), unpack it, and open the folder from the app’s start screen. The **Tokens** view lists every token by tier, with a column for each appearance or density that changes a value. Select **leaf-600**, the green behind Greenhouse’s primary buttons.
 
 <figure class="shot">
-  <a href="/walkthroughs/airframe-app/tokens.webp"><img src="/walkthroughs/airframe-app/tokens.webp" width="1400" height="880" alt="Airframe's Tokens view of Greenhouse with leaf-600 selected and its mode keys and emitted names in the Inspector." loading="lazy" decoding="async"></a>
+  <a href="/walkthroughs/airframe-app/tokens.webp"><img src="/walkthroughs/airframe-app/tokens.webp" width="1400" height="880" alt="Airframe's Tokens view of Greenhouse with leaf-600 selected and its value in each mode and emitted names in the Inspector." loading="lazy" decoding="async"></a>
   <figcaption>The Inspector shows the token’s type, tier, the alias chain for each mode, and the name each platform emits.</figcaption>
 </figure>
 
@@ -56,7 +56,7 @@ Select **Save**. Back in **Tokens**, leaf-600 shows the new value in both appear
 
 ## Check contrast and the specimen
 
-While you edit a colour, the form shows the contrast checks it is in and marks any it would break. **Contrast** measures every text and background pair your invariants name, in each appearance, against its minimum. A darker green raises the button label’s contrast. A lighter one could drop it below 4.5:1: the cell would turn red here, and `airframe lint` would fail.
+While you pick a colour, the picker says how many of its contrast checks the colour would fail, and the form lists them. **Contrast** measures every text and background pair your invariants name, in each appearance, against its minimum. A darker green raises the button label’s contrast. A lighter one could drop it below 4.5:1: the cell would turn red here, and `airframe lint` would fail.
 
 <figure class="shot">
   <a href="/walkthroughs/airframe-app/contrast.webp"><img src="/walkthroughs/airframe-app/contrast.webp" width="1400" height="880" alt="The Contrast view checking every text and background pair after the change." loading="lazy" decoding="async"></a>

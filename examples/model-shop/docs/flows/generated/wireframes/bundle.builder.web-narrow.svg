@@ -27,10 +27,10 @@
 <text class="name" x="207" y="226" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-1</text>
 <rect class="region" x="40" y="232" width="169" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M40 232 L209 392 M209 232 L40 392" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="48" y="316" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model rend…</text>
+<text class="label" x="48" y="316" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model render</text>
 <text class="name" x="203" y="242" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-1/thumb</text>
 <rect class="region" x="40" y="400" width="169" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="48" y="424" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model …</text>
+<text class="label" x="48" y="424" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model name</text>
 <text class="name" x="203" y="410" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-1/model-name</text>
 <rect class="region" x="40" y="448" width="169" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="48" y="464" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Sculptor</text>
@@ -43,10 +43,10 @@
 <text class="name" x="396" y="226" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-2</text>
 <rect class="region" x="229" y="232" width="169" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M229 232 L398 392 M398 232 L229 392" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="237" y="316" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model rend…</text>
+<text class="label" x="237" y="316" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model render</text>
 <text class="name" x="392" y="242" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-2/thumb</text>
 <rect class="region" x="229" y="400" width="169" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="237" y="424" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model …</text>
+<text class="label" x="237" y="424" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model name</text>
 <text class="name" x="392" y="410" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-2/model-name</text>
 <rect class="region" x="229" y="448" width="169" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="237" y="464" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Sculptor</text>
@@ -59,10 +59,10 @@
 <text class="name" x="207" y="530" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-3</text>
 <rect class="region" x="40" y="536" width="169" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M40 536 L209 696 M209 536 L40 696" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="48" y="620" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model rend…</text>
+<text class="label" x="48" y="620" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model render</text>
 <text class="name" x="203" y="546" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-3/thumb</text>
 <rect class="region" x="40" y="704" width="169" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="48" y="728" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model …</text>
+<text class="label" x="48" y="728" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model name</text>
 <text class="name" x="203" y="714" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-3/model-name</text>
 <rect class="region" x="40" y="752" width="169" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="48" y="768" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Sculptor</text>
@@ -75,10 +75,10 @@
 <text class="name" x="396" y="530" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-4</text>
 <rect class="region" x="229" y="536" width="169" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M229 536 L398 696 M398 536 L229 696" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="237" y="620" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model rend…</text>
+<text class="label" x="237" y="620" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model render</text>
 <text class="name" x="392" y="546" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-4/thumb</text>
 <rect class="region" x="229" y="704" width="169" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="237" y="728" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model …</text>
+<text class="label" x="237" y="728" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model name</text>
 <text class="name" x="392" y="714" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">pick-4/model-name</text>
 <rect class="region" x="229" y="752" width="169" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="237" y="768" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Sculptor</text>

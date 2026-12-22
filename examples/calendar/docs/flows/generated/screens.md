@@ -32,9 +32,11 @@ Navigates to:
 - `calendar.week`
 - `calendar.year`
 - `calendars.manage`
+- `calendars.new`
 - `event.detail`
 - `event.edit`
 - `settings.list`
+- `settings.window`
 
 Reached from:
 
@@ -78,9 +80,11 @@ Navigates to:
 - `calendar.week`
 - `calendar.year`
 - `calendars.manage`
+- `calendars.new`
 - `event.detail`
 - `event.edit`
 - `settings.list`
+- `settings.window`
 
 Reached from:
 
@@ -166,9 +170,11 @@ Navigates to:
 - `calendar.week`
 - `calendar.year`
 - `calendars.manage`
+- `calendars.new`
 - `event.detail`
 - `event.edit`
 - `settings.list`
+- `settings.window`
 
 Reached from:
 
@@ -210,8 +216,10 @@ Navigates to:
 - `calendar.week`
 - `calendar.year`
 - `calendars.manage`
+- `calendars.new`
 - `event.edit`
 - `settings.list`
+- `settings.window`
 
 Reached from:
 
@@ -401,6 +409,10 @@ Navigates to:
 
 Reached from:
 
+- `calendar.day`
+- `calendar.month`
+- `calendar.week`
+- `calendar.year`
 - `calendars.manage`
 
 Used in flows:
@@ -459,7 +471,12 @@ Screenshots: none.
 
 Navigates to: none.
 
-Reached from: none.
+Reached from:
+
+- `calendar.day`
+- `calendar.month`
+- `calendar.week`
+- `calendar.year`
 
 Used in flows:
 

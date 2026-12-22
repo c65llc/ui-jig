@@ -27,6 +27,7 @@ flowchart LR
   home_stats --> home_start
   play_board --> home_start
   play_board --> play_pause
+  play_board --> play_solved
   play_pause --> home_start
   play_pause --> play_board
   play_pause --> settings_main

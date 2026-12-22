@@ -39,9 +39,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AIRFRAME_REF: 0bf7ab4c7c265913e660e4cac1659122b4df3180
-      STARBOARD_REF: fe76307667d4d47d2c331c6d728e413763196b42
-      GANTRY_REF: e11de46a667e7e509866f009b49c21a0da6c37ea
+      AIRFRAME_REF: 624bb96c514a12ed0ce6e075f1aa7aacfd0d4e3b
+      STARBOARD_REF: 21c8570f0a3a3fa97b6157e0221b0385edcf3f2a
+      GANTRY_REF: 8cf3d750e8d9858b9db0ba372d4bfb458c13894f
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -76,6 +76,9 @@ jobs:
         run: |
           airframe build --check
           airframe lint --strict
+      # The walkthroughs start from these and say every lint passes on them.
+      - name: Lint the examples
+        run: sh scripts/lint-examples.sh
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '24'

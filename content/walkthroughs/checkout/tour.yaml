@@ -41,10 +41,10 @@ shots:
     steps: &new-defect
       - click: "role=button[name='New defect']"
       - fill: {selector: "role=dialog >> role=textbox >> nth=0", value: Cart loops back to itself}
-      - select: {selector: "role=dialog >> role=combobox >> nth=0", value: unseen}
+      - select: {selector: "role=dialog >> role=combobox >> nth=0", value: regression}
       - select: {selector: "role=dialog >> role=combobox >> nth=1", value: blocking}
       - click: "role=dialog >> role=checkbox[name=/^checkout-action/]"
-      - click: "role=dialog >> role=checkbox[name='web']"
+      - click: "role=dialog >> role=checkbox[name='Web']"
       - wait: 400
   - id: gantry-defect-filed
     app: gantry

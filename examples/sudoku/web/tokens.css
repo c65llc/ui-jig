@@ -123,6 +123,7 @@
   --mint-950: oklch(16% 0.065 165);
   --motion-quick: var(--tempo-quick);
   --motion-settle: var(--tempo-settle);
+  --motion-stagger: var(--tempo-beat);
   --paper-100: oklch(96% 0.0088 75);
   --paper-200: oklch(91% 0.0132 75);
   --paper-300: oklch(82% 0.0176 75);
@@ -161,6 +162,7 @@
   --success-soft: var(--mint-100);
   --surface: var(--paper-50);
   --surface-raised: var(--paper-100);
+  --tempo-beat: 40ms;
   --tempo-ease: cubic-bezier(0.2, 0, 0, 1);
   --tempo-quick: 120ms;
   --tempo-settle: 320ms;

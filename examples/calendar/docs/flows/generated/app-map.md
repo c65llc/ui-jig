@@ -30,18 +30,22 @@ flowchart LR
   calendar_day --> calendar_week
   calendar_day --> calendar_year
   calendar_day --> calendars_manage
+  calendar_day --> calendars_new
   calendar_day --> event_detail
   calendar_day --> event_edit
   calendar_day --> settings_list
+  calendar_day --> settings_window
   calendar_month --> calendar_day
   calendar_month --> calendar_month
   calendar_month --> calendar_search
   calendar_month --> calendar_week
   calendar_month --> calendar_year
   calendar_month --> calendars_manage
+  calendar_month --> calendars_new
   calendar_month --> event_detail
   calendar_month --> event_edit
   calendar_month --> settings_list
+  calendar_month --> settings_window
   calendar_search --> event_detail
   calendar_week --> calendar_day
   calendar_week --> calendar_month
@@ -49,17 +53,21 @@ flowchart LR
   calendar_week --> calendar_week
   calendar_week --> calendar_year
   calendar_week --> calendars_manage
+  calendar_week --> calendars_new
   calendar_week --> event_detail
   calendar_week --> event_edit
   calendar_week --> settings_list
+  calendar_week --> settings_window
   calendar_year --> calendar_day
   calendar_year --> calendar_month
   calendar_year --> calendar_search
   calendar_year --> calendar_week
   calendar_year --> calendar_year
   calendar_year --> calendars_manage
+  calendar_year --> calendars_new
   calendar_year --> event_edit
   calendar_year --> settings_list
+  calendar_year --> settings_window
   calendars_manage --> calendar_month
   calendars_manage --> calendars_new
   calendars_new --> calendar_month

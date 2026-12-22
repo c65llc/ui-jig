@@ -20,8 +20,11 @@ flowchart LR
   end
   list_new --> list_tasks
   list_tasks --> list_new
+  list_tasks --> list_tasks
   list_tasks --> lists_home
+  list_tasks --> settings_window
   list_tasks --> task_detail
+  list_tasks --> tasks_search
   lists_home --> list_new
   lists_home --> list_tasks
   lists_home --> settings_list
