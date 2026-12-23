@@ -38,7 +38,7 @@ A design pass is one review of a build. Choose **Passes** and open **001 First p
 
 ## Compare captures
 
-Choose **Compare** and pick two frames: the board in the light appearance and in the dark one. Switch between **Side by side**, **Split wipe**, **Onion skin** and **Pixel diff**, and change the backdrop to see edges.
+Choose **Compare** and pick two frames: the board in the light appearance and in the dark one. Switch between **Side by side**, **Split wipe** and **Onion skin**, and change the backdrop to see edges. **Pixel diff** needs two frames of the same size and appearance, such as one screen before and after a fix; for this pair it says why it is off.
 
 <figure class="shot">
   <a href="/walkthroughs/gantry-app/compare.webp"><img src="/walkthroughs/gantry-app/compare.webp" width="1400" height="880" alt="The Compare view with the board in the light and dark appearances side by side." loading="lazy" decoding="async"></a>

@@ -56,7 +56,7 @@ Go back to **plants.detail**, select its **history** list and set **Navigates to
   <figcaption>The Inspector edits whichever region is selected in the layout tree or on the canvas.</figcaption>
 </figure>
 
-Choose **App map** to see every screen and every link between them. It opens with every screen in view.
+Choose **App map** to see every screen and every link between them. Greenhouse is small enough to open with every screen in view; a larger one opens on the first screen and those it links to, and **All screens** shows the rest.
 
 <figure class="shot">
   <a href="/walkthroughs/starboard-app/map.webp"><img src="/walkthroughs/starboard-app/map.webp" width="1400" height="520" alt="The app map with the new Watering history screen linked from the plant screen." loading="lazy" decoding="async"></a>

@@ -25,7 +25,7 @@
 <text class="name" x="392" y="118" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">identity</text>
 <rect class="region" x="56" y="140" width="72" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M56 140 L128 300 M128 140 L56 300" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="64" y="224" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">A…</text>
+<text class="label" x="64" y="224" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Avatar</text>
 <text class="name" x="122" y="150" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">avatar</text>
 <rect class="region" x="140" y="260" width="242" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="148" y="284" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Saltmarsh Forge</text>

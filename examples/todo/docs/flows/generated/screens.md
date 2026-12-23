@@ -96,12 +96,16 @@ Screenshots: none.
 Navigates to:
 
 - `list.new`
+- `list.tasks`
 - `lists.home`
+- `settings.window`
 - `task.detail`
+- `tasks.search`
 
 Reached from:
 
 - `list.new`
+- `list.tasks`
 - `lists.home`
 - `task.delete`
 - `task.detail`
@@ -211,6 +215,7 @@ Navigates to:
 
 Reached from:
 
+- `list.tasks`
 - `lists.home`
 
 Used in flows:
@@ -266,7 +271,9 @@ Screenshots: none.
 
 Navigates to: none.
 
-Reached from: none.
+Reached from:
+
+- `list.tasks`
 
 Used in flows:
 

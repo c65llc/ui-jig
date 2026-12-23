@@ -89,10 +89,10 @@
 <text class="name" x="392" y="618" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">new-2</text>
 <rect class="region" x="267" y="624" width="131" height="160" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <path class="placeholder" d="M267 624 L398 784 M398 624 L267 784" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="275" y="708" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model …</text>
+<text class="label" x="275" y="708" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model render</text>
 <text class="name" x="392" y="634" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">new-2/thumb</text>
 <rect class="region" x="267" y="792" width="131" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="275" y="816" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Mo…</text>
+<text class="label" x="275" y="816" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Model name</text>
 <text class="name" x="392" y="802" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">new-2/model-name</text>
 <rect class="region" x="267" y="840" width="131" height="16" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="275" y="852" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Scul…</text>

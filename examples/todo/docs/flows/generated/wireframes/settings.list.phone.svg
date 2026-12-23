@@ -22,13 +22,13 @@
 <text class="label" x="90" y="257" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">account/w…</text>
 <text class="name" x="230.5" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/who</text>
 <rect class="region" x="86" y="260" width="146.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="94" y="284" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Account…</text>
+<text class="label" x="94" y="284" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Account name</text>
 <text class="name" x="226.5" y="270" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/name</text>
 <rect class="region" x="86" y="308" width="146.5" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="94" y="324" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Synced …</text>
 <text class="name" x="226.5" y="318" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/sync</text>
 <rect class="region" x="244.5" y="270" width="154.5" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="252.5" y="294" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Setti…</text>
+<text class="label" x="252.5" y="294" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Settings</text>
 <text class="name" x="393" y="280" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">account/settings</text>
 <rect class="region" x="38" y="482" width="365" height="380" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="46" y="495" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Settings</text>

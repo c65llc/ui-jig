@@ -340,6 +340,8 @@ public struct DesignTokens: Sendable {
     public var motionQuick: TimeInterval { Self.motionQuick }
     public static let motionSettle: TimeInterval = 0.32
     public var motionSettle: TimeInterval { Self.motionSettle }
+    public static let motionStagger: TimeInterval = 0.04
+    public var motionStagger: TimeInterval { Self.motionStagger }
     public static let paper100 = Color("Tokens/Paper100")
     public var paper100: Color { Self.paper100 }
     public static let paper200 = Color("Tokens/Paper200")
@@ -416,6 +418,8 @@ public struct DesignTokens: Sendable {
     public var surface: Color { Self.surface }
     public static let surfaceRaised = Color("Tokens/SurfaceRaised")
     public var surfaceRaised: Color { Self.surfaceRaised }
+    public static let tempoBeat: TimeInterval = 0.04
+    public var tempoBeat: TimeInterval { Self.tempoBeat }
     public static let tempoEase: Bezier = Bezier(x1: 0.2, y1: 0.0, x2: 0.0, y2: 1.0)
     public var tempoEase: Bezier { Self.tempoEase }
     public static let tempoQuick: TimeInterval = 0.12
@@ -474,6 +478,51 @@ public struct DesignTokens: Sendable {
 }
 
 public enum ComponentContracts {
+    /// Shared runtime inputs; component State enums remain typed presets.
+    public enum State {
+        /// Exactly the authored types. Use .enumeration for enum values, not .string.
+        public enum Value: Swift.Sendable {
+            case boolean(Swift.Bool)
+            case integer(Swift.Int)
+            case string(Swift.String)
+            case enumeration(Swift.String)
+        }
+        /// One explicit property assignment. Preserve the complete ordered list.
+        public struct Assignment: Swift.Sendable {
+            public let name: Swift.String
+            public let value: Value
+            /// Creates an input, for example Assignment(name: "text", value: .string("Hello")).
+            public init(name: Swift.String, value: Value) {
+                self.name = name
+                self.value = value
+            }
+        }
+        /// Stable machine-readable reasons, independent of message wording.
+        public enum FailureCode: Swift.String, Swift.Sendable {
+            case unknownProperty = "unknown-property"
+            case duplicateProperty = "duplicate-property"
+            case wrongType = "wrong-type"
+            case integerRange = "integer-range"
+            case belowMinimum = "below-minimum"
+            case invalidEnum = "invalid-enum"
+        }
+        /// Refusal details, safe to handle before any native view mutation.
+        public struct Failure: Swift.Error, Swift.CustomStringConvertible, Swift.Sendable {
+            public let component: Swift.String
+            public let property: Swift.String
+            public let code: FailureCode
+            /// Names the refused input and its typed cause; does not retain assigned text.
+            public init(component: Swift.String, property: Swift.String, code: FailureCode) {
+                self.component = component
+                self.property = property
+                self.code = code
+            }
+            /// Correct the named assignment against the authored contract, then retry.
+            public var description: Swift.String {
+                "Component \(component) property \(property): \(code.rawValue); correct the assignment against the authored contract and retry."
+            }
+        }
+    }
     public struct Cell: Equatable, Sendable {
         public private(set) var digit: Int
         public private(set) var given: Bool
@@ -499,6 +548,14 @@ public enum ComponentContracts {
         public enum Event: String, CaseIterable, Sendable {
             case select = "select"
         }
+        /// Copies this value, replacing only supplied properties. Does not validate authored constraints.
+        public func updating(digit: Int? = nil, given: Bool? = nil, highlight: HighlightValue? = nil) -> Self {
+            var _result = self
+            if let digit { _result.digit = digit }
+            if let given { _result.given = given }
+            if let highlight { _result.highlight = highlight }
+            return _result
+        }
         public func applying(_ state: State) -> Self {
             var _result = self
             switch state {
@@ -516,6 +573,31 @@ public enum ComponentContracts {
             if let highlight { _result.highlight = highlight }
             return _result
         }
+        /// Resolves a complete assignment list into fresh defaults; no views are mutated.
+        /// - Parameters: assignments: explicit properties; state: optional authored preset.
+        /// - Throws: ComponentContracts.State.Failure for invalid or duplicate assignments.
+        /// - Returns: a validated record. Empty assignments restore generated defaults.
+        public static func resolveAssignments(_ assignments: [ComponentContracts.State.Assignment], state: State? = nil) throws -> Self {
+            var _result = state.map { Self().applying($0) } ?? Self()
+            var _seen = Swift.Set<Swift.Array<Swift.UInt8>>()
+            for _assignment in assignments {
+                guard _seen.insert(Swift.Array(_assignment.name.utf8)).inserted else { throw ComponentContracts.State.Failure(component: "cell", property: _assignment.name, code: .duplicateProperty) }
+                if _assignment.name.utf8.elementsEqual("digit".utf8) {
+                    guard case .integer(let _value) = _assignment.value else { throw ComponentContracts.State.Failure(component: "cell", property: _assignment.name, code: .wrongType) }
+                    guard _value >= -9007199254740991 && _value <= 9007199254740991 else { throw ComponentContracts.State.Failure(component: "cell", property: _assignment.name, code: .integerRange) }
+                    guard Swift.Double(_value) >= 0 else { throw ComponentContracts.State.Failure(component: "cell", property: _assignment.name, code: .belowMinimum) }
+                    _result.digit = _value
+                }                 else if _assignment.name.utf8.elementsEqual("given".utf8) {
+                    guard case .boolean(let _value) = _assignment.value else { throw ComponentContracts.State.Failure(component: "cell", property: _assignment.name, code: .wrongType) }
+                    _result.given = _value
+                }                 else if _assignment.name.utf8.elementsEqual("highlight".utf8) {
+                    guard case .enumeration(let _value) = _assignment.value else { throw ComponentContracts.State.Failure(component: "cell", property: _assignment.name, code: .wrongType) }
+                    guard let _enum = HighlightValue.allCases.first(where: { $0.rawValue.utf8.elementsEqual(_value.utf8) }) else { throw ComponentContracts.State.Failure(component: "cell", property: _assignment.name, code: .invalidEnum) }
+                    _result.highlight = _enum
+                } else { throw ComponentContracts.State.Failure(component: "cell", property: _assignment.name, code: .unknownProperty) }
+            }
+            return _result
+        }
     }
     public struct Key: Equatable, Sendable {
         public private(set) var digit: Int
@@ -530,6 +612,13 @@ public enum ComponentContracts {
         public enum Event: String, CaseIterable, Sendable {
             case press = "press"
         }
+        /// Copies this value, replacing only supplied properties. Does not validate authored constraints.
+        public func updating(digit: Int? = nil, remaining: Int? = nil) -> Self {
+            var _result = self
+            if let digit { _result.digit = digit }
+            if let remaining { _result.remaining = remaining }
+            return _result
+        }
         public func applying(_ state: State) -> Self {
             var _result = self
             switch state {
@@ -542,6 +631,29 @@ public enum ComponentContracts {
             var _result = state.map { Self().applying($0) } ?? Self()
             if let digit { _result.digit = digit }
             if let remaining { _result.remaining = remaining }
+            return _result
+        }
+        /// Resolves a complete assignment list into fresh defaults; no views are mutated.
+        /// - Parameters: assignments: explicit properties; state: optional authored preset.
+        /// - Throws: ComponentContracts.State.Failure for invalid or duplicate assignments.
+        /// - Returns: a validated record. Empty assignments restore generated defaults.
+        public static func resolveAssignments(_ assignments: [ComponentContracts.State.Assignment], state: State? = nil) throws -> Self {
+            var _result = state.map { Self().applying($0) } ?? Self()
+            var _seen = Swift.Set<Swift.Array<Swift.UInt8>>()
+            for _assignment in assignments {
+                guard _seen.insert(Swift.Array(_assignment.name.utf8)).inserted else { throw ComponentContracts.State.Failure(component: "key", property: _assignment.name, code: .duplicateProperty) }
+                if _assignment.name.utf8.elementsEqual("digit".utf8) {
+                    guard case .integer(let _value) = _assignment.value else { throw ComponentContracts.State.Failure(component: "key", property: _assignment.name, code: .wrongType) }
+                    guard _value >= -9007199254740991 && _value <= 9007199254740991 else { throw ComponentContracts.State.Failure(component: "key", property: _assignment.name, code: .integerRange) }
+                    guard Swift.Double(_value) >= 1 else { throw ComponentContracts.State.Failure(component: "key", property: _assignment.name, code: .belowMinimum) }
+                    _result.digit = _value
+                }                 else if _assignment.name.utf8.elementsEqual("remaining".utf8) {
+                    guard case .integer(let _value) = _assignment.value else { throw ComponentContracts.State.Failure(component: "key", property: _assignment.name, code: .wrongType) }
+                    guard _value >= -9007199254740991 && _value <= 9007199254740991 else { throw ComponentContracts.State.Failure(component: "key", property: _assignment.name, code: .integerRange) }
+                    guard Swift.Double(_value) >= 0 else { throw ComponentContracts.State.Failure(component: "key", property: _assignment.name, code: .belowMinimum) }
+                    _result.remaining = _value
+                } else { throw ComponentContracts.State.Failure(component: "key", property: _assignment.name, code: .unknownProperty) }
+            }
             return _result
         }
     }

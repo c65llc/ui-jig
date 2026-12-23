@@ -100,14 +100,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dialog { border-radius: var(--radius-lg); text-align: center; animation: pop var(--motion-settle) var(--ease-pop); }
 .dialog__burst { display: flex; justify-content: center; gap: 4px; font-family: var(--font-digit); font-weight: var(--weight-given); color: var(--success); }
 .dialog__burst span { animation: hop var(--motion-settle) var(--ease-pop) both; }
-.dialog__burst span:nth-child(2) { animation-delay: 40ms; }
-.dialog__burst span:nth-child(3) { animation-delay: 80ms; }
-.dialog__burst span:nth-child(4) { animation-delay: 120ms; }
-.dialog__burst span:nth-child(5) { animation-delay: 160ms; }
-.dialog__burst span:nth-child(6) { animation-delay: 200ms; }
-.dialog__burst span:nth-child(7) { animation-delay: 240ms; }
-.dialog__burst span:nth-child(8) { animation-delay: 280ms; }
-.dialog__burst span:nth-child(9) { animation-delay: 320ms; }
+.dialog__burst span:nth-child(2) { animation-delay: var(--motion-stagger); }
+.dialog__burst span:nth-child(3) { animation-delay: calc(var(--motion-stagger) * 2); }
+.dialog__burst span:nth-child(4) { animation-delay: calc(var(--motion-stagger) * 3); }
+.dialog__burst span:nth-child(5) { animation-delay: calc(var(--motion-stagger) * 4); }
+.dialog__burst span:nth-child(6) { animation-delay: calc(var(--motion-stagger) * 5); }
+.dialog__burst span:nth-child(7) { animation-delay: calc(var(--motion-stagger) * 6); }
+.dialog__burst span:nth-child(8) { animation-delay: calc(var(--motion-stagger) * 7); }
+.dialog__burst span:nth-child(9) { animation-delay: calc(var(--motion-stagger) * 8); }
 .dialog__time { margin: 0; font-family: var(--font-digit); font-size: var(--text-hero); font-weight: var(--weight-given); font-variant-numeric: tabular-nums; }
 .badge { align-self: center; margin: 0; padding: var(--gap-xs) var(--gap-sm); border-radius: var(--radius-pill); background: var(--success-soft); color: var(--success); font-size: var(--text-sm); font-weight: var(--weight-strong); }
 .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-sm); margin: var(--gap-sm) 0; }

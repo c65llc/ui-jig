@@ -30,7 +30,7 @@ The preview lists the token declaration, component inventory entry, and CSS cons
   <figcaption><strong>Usages</strong> lists every file that reads the token. These are the reads the rename updates.</figcaption>
 </figure>
 
-In the Airframe app, select the token and choose **Rename…** in the Inspector to do the same there. Type the new name and its place in the token file. The dialog says how many edits it will make, **Where it changes** lists each file and line, and it names the Gantry ruling that keeps the old name. Choose **Rename** when it is right.
+In the Airframe app, select the token and choose **Rename…** in the Inspector to do the same there. It starts from the token’s present name and place in the token file; change both. The dialog says how many edits it will make, **Where it changes** lists each file and line, and it names the Gantry ruling that keeps the old name. Choose **Rename** when it is right.
 
 <figure class="shot">
   <a href="/walkthroughs/checkout/airframe-rename.webp"><img src="/walkthroughs/checkout/airframe-rename.webp" width="1400" height="880" alt="Airframe’s Rename dialog for checkout-continue-min-height with the new name filled in, a summary of what the rename changes, and the Gantry ruling it does not update." loading="lazy" decoding="async"></a>
@@ -73,7 +73,7 @@ Airframe lists the renamed CSS read, Gantry resolves the new token citation, and
 
 In `docs/flows/screens.yaml`, change the cart’s region ID from `continue` to `review-action`. Run `starboard lint --strict` and `gantry lint --strict`. Both report stale references, each in its own records.
 
-Update `@checkout.cart#continue` in the Starboard flow’s diagram and steps and `@screen:checkout.cart#continue` in the Gantry ruling. The web link still points to the same screen and uses the same CSS.
+The Starboard app does this for you: change the region’s **Name** in the Inspector and it updates every flow that names it, then says how many Gantry rulings still use the old one. By hand, update `@checkout.cart#continue` in the Starboard flow’s diagram and steps and `@screen:checkout.cart#continue` in the Gantry ruling. The web link still points to the same screen and uses the same CSS.
 
 ```sh
 starboard fmt

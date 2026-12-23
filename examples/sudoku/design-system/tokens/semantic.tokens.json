@@ -492,6 +492,16 @@
       }
     }
   },
+  "motion-stagger": {
+    "$type": "duration",
+    "$value": "{tempo.beat}",
+    "$description": "The gap between one digit and the next in the solved burst.",
+    "$extensions": {
+      "com.c65llc.airframe": {
+        "tier": "semantic"
+      }
+    }
+  },
   "motion-settle": {
     "$type": "duration",
     "$value": "{tempo.settle}",

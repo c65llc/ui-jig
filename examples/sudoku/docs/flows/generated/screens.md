@@ -124,6 +124,7 @@ Navigates to:
 
 - `home.start`
 - `play.pause`
+- `play.solved`
 
 Reached from:
 
@@ -209,7 +210,9 @@ Navigates to:
 - `home.start`
 - `play.board`
 
-Reached from: none.
+Reached from:
+
+- `play.board`
 
 Used in flows:
 

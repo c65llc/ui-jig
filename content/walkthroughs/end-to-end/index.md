@@ -251,15 +251,15 @@ File the regression as a defect against the ruling, with the frame that shows it
 
 ```sh
 gantry new defect --title "Mark as watered shrinks below the touch target" \
-  --class unseen --severity blocking --ruling primary-button --platform web --frame 001-web-detail-light
+  --class regression --severity blocking --ruling primary-button --platform web --frame 001-web-detail-light
 ```
 
 <figure class="shot">
-  <a href="/walkthroughs/suite/gantry-defects.webp"><img src="/walkthroughs/suite/gantry-defects.webp" width="1600" height="706" alt="Gantry's Defects board: D-001 Mark as watered shrinks below the touch target, open, blocking, class unseen, ruling primary-button, frame 001-web-detail-light."></a>
+  <a href="/walkthroughs/suite/gantry-defects.webp"><img src="/walkthroughs/suite/gantry-defects.webp" width="1600" height="706" alt="Gantry's Defects board: D-001 Mark as watered shrinks below the touch target, open, blocking, class regression, ruling primary-button, frame 001-web-detail-light."></a>
   <figcaption>Gantry › Defects. D-001 is open and blocking.</figcaption>
 </figure>
 
-Fix the CSS, then close the defect with the gate check that now proves the fix. Greenhouse’s `gantry.yaml` says an `unseen` defect owes a gate, so Gantry refuses to close it without one.
+Fix the CSS, then close the defect with the gate check that now proves the fix. Greenhouse’s `gantry.yaml` says a `regression` defect owes a gate, so Gantry refuses to close it without one.
 
 ```sh
 gantry sweep

@@ -81,7 +81,7 @@
 <text class="label" x="940" y="233" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">medium/s…</text>
 <text class="name" x="1082" y="230" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/solved</text>
 <rect class="region" x="940" y="244" width="140" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="948" y="268" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">9…</text>
+<text class="label" x="948" y="268" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">97%</text>
 <text class="name" x="1074" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/solved/value</text>
 <rect class="region" x="940" y="292" width="140" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="948" y="308" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Solved</text>
@@ -89,7 +89,7 @@
 <text class="label" x="1104" y="233" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">medium/be…</text>
 <text class="name" x="1246" y="230" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/best</text>
 <rect class="region" x="1104" y="244" width="140" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="1112" y="268" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3:…</text>
+<text class="label" x="1112" y="268" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3:32</text>
 <text class="name" x="1238" y="254" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">medium/best/value</text>
 <rect class="region" x="1104" y="292" width="140" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="1112" y="308" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">B…</text>
@@ -168,7 +168,7 @@
 <text class="label" x="940" y="461" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">expert/s…</text>
 <text class="name" x="1082" y="458" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/solved</text>
 <rect class="region" x="940" y="472" width="140" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="948" y="496" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">9…</text>
+<text class="label" x="948" y="496" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">97%</text>
 <text class="name" x="1074" y="482" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/solved/value</text>
 <rect class="region" x="940" y="520" width="140" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="948" y="536" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Solved</text>
@@ -176,7 +176,7 @@
 <text class="label" x="1104" y="461" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">expert/be…</text>
 <text class="name" x="1246" y="458" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/best</text>
 <rect class="region" x="1104" y="472" width="140" height="40" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="1112" y="496" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3:…</text>
+<text class="label" x="1112" y="496" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3:32</text>
 <text class="name" x="1238" y="482" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">expert/best/value</text>
 <rect class="region" x="1104" y="520" width="140" height="24" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="1112" y="536" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">B…</text>

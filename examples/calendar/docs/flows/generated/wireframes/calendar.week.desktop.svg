@@ -93,7 +93,7 @@
 <text class="label" x="470.5" y="812" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">9:00 AM</text>
 <text class="name" x="607.5" y="806" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">monday/time</text>
 <rect class="region" x="625.5" y="748" width="158.5" height="76" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="633.5" y="790" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Design review…</text>
+<text class="label" x="633.5" y="790" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Design review · 2 PM</text>
 <text class="name" x="778" y="758" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tuesday</text>
 <rect class="region" x="792" y="748" width="158.5" height="76" rx="4" fill="none" stroke="none" stroke-width="1"/>
 <path class="rule" d="M792 786 H950.5" stroke="#9A9A92" stroke-width="1"/>

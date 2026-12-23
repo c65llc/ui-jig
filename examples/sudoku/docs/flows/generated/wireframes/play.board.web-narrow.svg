@@ -22,31 +22,31 @@
 <text class="label" x="40" y="101" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">board</text>
 <text class="name" x="400" y="98" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board</text>
 <rect class="region" x="34" y="106" width="122" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="42" y="146" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="label" x="42" y="146" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 box</text>
 <text class="name" x="150" y="116" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-1</text>
 <rect class="region" x="158" y="106" width="122" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="166" y="146" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="label" x="166" y="146" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 box</text>
 <text class="name" x="274" y="116" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-2</text>
 <rect class="region" x="282" y="106" width="122" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="290" y="146" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="label" x="290" y="146" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 box</text>
 <text class="name" x="398" y="116" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-3</text>
 <rect class="region" x="34" y="180" width="122" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="42" y="220" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="label" x="42" y="220" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 box</text>
 <text class="name" x="150" y="190" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-4</text>
 <rect class="region" x="158" y="180" width="122" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="166" y="220" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Sele…</text>
+<text class="label" x="166" y="220" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Selected cell</text>
 <text class="name" x="274" y="190" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-5</text>
 <rect class="region" x="282" y="180" width="122" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="290" y="220" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="label" x="290" y="220" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 box</text>
 <text class="name" x="398" y="190" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-6</text>
 <rect class="region" x="34" y="254" width="122" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="42" y="294" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="label" x="42" y="294" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 box</text>
 <text class="name" x="150" y="264" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-7</text>
 <rect class="region" x="158" y="254" width="122" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="166" y="294" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="label" x="166" y="294" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 box</text>
 <text class="name" x="274" y="264" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-8</text>
 <rect class="region" x="282" y="254" width="122" height="72" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="290" y="294" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 …</text>
+<text class="label" x="290" y="294" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">3×3 box</text>
 <text class="name" x="398" y="264" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">board/box-9</text>
 <rect class="region" x="32" y="336" width="374" height="192" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="40" y="349" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">status</text>
@@ -64,14 +64,16 @@
 <text class="label" x="40" y="613" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">tools</text>
 <text class="name" x="400" y="610" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tools</text>
 <rect class="region" x="36" y="616" width="88.5" height="172" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="44" y="706" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">U…</text>
+<text class="label" x="44" y="706" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Undo</text>
 <text class="name" x="118.5" y="626" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tools/undo</text>
 <rect class="region" x="128.5" y="616" width="88.5" height="172" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="136.5" y="706" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Erase</text>
+<text class="name" x="211" y="626" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tools/erase</text>
 <rect class="region" x="221" y="616" width="88.5" height="172" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="229" y="706" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Notes</text>
+<text class="name" x="303.5" y="626" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tools/notes</text>
 <rect class="region" x="313.5" y="616" width="88.5" height="172" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
-<text class="label" x="321.5" y="706" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">H…</text>
+<text class="label" x="321.5" y="706" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Hint</text>
 <text class="name" x="396" y="626" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">tools/hint</text>
 <rect class="region" x="32" y="800" width="374" height="60" rx="4" fill="#ECECE6" stroke="#9A9A92" stroke-width="1"/>
 <text class="label" x="40" y="813" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">keypad</text>

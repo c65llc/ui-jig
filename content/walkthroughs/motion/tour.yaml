@@ -42,16 +42,11 @@ shots:
   - id: airframe-transition
     app: airframe
     route: "#/tokens/sheet-enter"
-    alt: "The sheet-enter transition token in the inspector: 280 ms by default, 100 ms under motion:reduced, and its CSS, Swift and Kotlin names"
+    alt: "The sheet-enter transition token in the inspector: 280 ms at its base, 100 ms when reduced, and its CSS, Swift and Kotlin names"
   - id: airframe-reduced
     app: airframe
     route: "#/tokens/sheet-enter/edit"
-    steps:
-      - select: {selector: "role=combobox[name='Variation motion']", value: reduced}
-      - wait: 600
-      - click: "role=button[name='Edit this variation']"
-      - wait: 600
-    alt: Editing sheet-enter's reduced motion value, a 100 ms fade
+    alt: "Editing sheet-enter: 280 ms on the settle spring, with its reduced value, a 100 ms fade, beside it"
 
   # Starboard
   - id: starboard-states
@@ -63,11 +58,11 @@ shots:
     alt: Starboard's session.breathe screen in its hold state, the Hold cue in place of Breathe in
   - id: starboard-source
     app: starboard
-    route: "#/screens/history.list"
+    route: "#/screens/welcome.intro"
     steps:
       - click: "text=Source >> nth=0"
       - wait: 600
-    alt: "Starboard's Source tab: the welcome screen's states, and its cards, each shown in one state, swiping left to the next state on the step token"
+    alt: "Starboard's Source tab: the welcome screen's three states and its cards, each swiping left to the next state on the step token"
   - id: starboard-flow
     app: starboard
     route: "#/flows"

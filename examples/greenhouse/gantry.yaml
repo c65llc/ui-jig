@@ -22,6 +22,10 @@ defects:
     unseen:
       owes:
         anyOf: [gate]
+    # It worked, then a change broke it: the gate that would have caught it is what closes it.
+    regression:
+      owes:
+        anyOf: [gate]
     residue:
       owes:
         anyOf: [gate]

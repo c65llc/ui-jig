@@ -51,6 +51,7 @@ public class DesignTokens(
         public val gapXs: Dp = 4.dp
         public val motionQuick: Duration = 120.milliseconds
         public val motionSettle: Duration = 320.milliseconds
+        public val motionStagger: Duration = 40.milliseconds
         public val radiusLg: Dp = 16.dp
         public val radiusMd: Dp = 10.dp
         public val radiusPill: Dp = 999.dp
@@ -73,6 +74,7 @@ public class DesignTokens(
         public val space5: Dp = 16.dp
         public val space6: Dp = 24.dp
         public val space7: Dp = 32.dp
+        public val tempoBeat: Duration = 40.milliseconds
         public val tempoEase: CubicBezierEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
         public val tempoQuick: Duration = 120.milliseconds
         public val tempoSettle: Duration = 320.milliseconds
@@ -250,6 +252,7 @@ public class DesignTokens(
     public val mint950: Color get() = colors.mint950
     public val motionQuick: Duration get() = Companion.motionQuick
     public val motionSettle: Duration get() = Companion.motionSettle
+    public val motionStagger: Duration get() = Companion.motionStagger
     public val paper100: Color get() = colors.paper100
     public val paper200: Color get() = colors.paper200
     public val paper300: Color get() = colors.paper300
@@ -288,6 +291,7 @@ public class DesignTokens(
     public val successSoft: Color get() = colors.successSoft
     public val surface: Color get() = colors.surface
     public val surfaceRaised: Color get() = colors.surfaceRaised
+    public val tempoBeat: Duration get() = Companion.tempoBeat
     public val tempoEase: CubicBezierEasing get() = Companion.tempoEase
     public val tempoQuick: Duration get() = Companion.tempoQuick
     public val tempoSettle: Duration get() = Companion.tempoSettle
@@ -711,6 +715,30 @@ public object DesignColorValues {
 }
 
 public object ComponentContracts {
+    /** Shared runtime input types; component State enums remain typed presets. */
+    public object State {
+        /** Exactly the four authored contract types; enum and text are distinct. */
+        public sealed interface Value {
+            public data class BooleanValue(public val value: kotlin.Boolean) : Value
+            public data class Integer(public val value: kotlin.Long) : Value
+            public data class Text(public val value: kotlin.String) : Value
+            public data class Enumeration(public val value: kotlin.String) : Value
+        }
+        /** One explicit property assignment; keep the full ordered list when resolving. */
+        public data class Assignment(public val name: kotlin.String, public val value: Value)
+        /** Stable machine-readable reasons, independent of message wording. */
+        public enum class FailureCode(public val value: kotlin.String) {
+            UnknownProperty("unknown-property"), DuplicateProperty("duplicate-property"),
+            WrongType("wrong-type"), IntegerRange("integer-range"),
+            BelowMinimum("below-minimum"), InvalidEnum("invalid-enum")
+        }
+        /** Refusal details. Fix the named assignment and retry before mutating views. */
+        public class Failure(
+            public val component: kotlin.String,
+            public val property: kotlin.String,
+            public val code: FailureCode
+        ) : kotlin.IllegalArgumentException("Component $component property $property: "+code.value+"; correct the assignment against the authored contract and retry.")
+    }
     public data class Cell(
         public val digit: Long = 0L,
         public val given: Boolean = false,
@@ -732,6 +760,47 @@ public object ComponentContracts {
                     highlight = highlight ?: _preset.highlight,
                 )
             }
+            /** Resolves complete assignments into fresh defaults; never mutates views or inputs.
+             * @param assignments explicit properties; omission restores generated defaults.
+             * @param state optional authored preset, applied before assignments.
+             * @return a validated component record.
+             * @throws ComponentContracts.State.Failure for invalid or duplicate assignments.
+             */
+            public fun resolveAssignments(assignments: kotlin.collections.List<ComponentContracts.State.Assignment>, state: State? = null): Cell {
+                var _result = if (state == null) Cell() else Cell().applying(state)
+                val _seen = kotlin.collections.mutableSetOf<kotlin.String>()
+                for (_assignment in assignments) {
+                    if (!_seen.add(_assignment.name)) throw ComponentContracts.State.Failure("cell", _assignment.name, ComponentContracts.State.FailureCode.DuplicateProperty)
+                    when (_assignment.name) {
+                        "digit" -> {
+                            val _value = (_assignment.value as? ComponentContracts.State.Value.Integer)?.value ?: throw ComponentContracts.State.Failure("cell", _assignment.name, ComponentContracts.State.FailureCode.WrongType)
+                            if (_value < -9007199254740991L || _value > 9007199254740991L) throw ComponentContracts.State.Failure("cell", _assignment.name, ComponentContracts.State.FailureCode.IntegerRange)
+                            if (_value.toDouble() < (0).toDouble()) throw ComponentContracts.State.Failure("cell", _assignment.name, ComponentContracts.State.FailureCode.BelowMinimum)
+                            _result = _result.copy(digit = _value)
+                        }
+                        "given" -> {
+                            val _value = (_assignment.value as? ComponentContracts.State.Value.BooleanValue)?.value ?: throw ComponentContracts.State.Failure("cell", _assignment.name, ComponentContracts.State.FailureCode.WrongType)
+                            _result = _result.copy(given = _value)
+                        }
+                        "highlight" -> {
+                            val _value = (_assignment.value as? ComponentContracts.State.Value.Enumeration)?.value ?: throw ComponentContracts.State.Failure("cell", _assignment.name, ComponentContracts.State.FailureCode.WrongType)
+                            val _enum = when (_value) {
+                                "none" -> HighlightValue.None
+                                "selected" -> HighlightValue.Selected
+                                "peer" -> HighlightValue.Peer
+                                "match" -> HighlightValue.Match
+                                "conflict" -> HighlightValue.Conflict
+                                "hint" -> HighlightValue.Hint
+                                "solved" -> HighlightValue.Solved
+                                else -> throw ComponentContracts.State.Failure("cell", _assignment.name, ComponentContracts.State.FailureCode.InvalidEnum)
+                            }
+                            _result = _result.copy(highlight = _enum)
+                        }
+                        else -> throw ComponentContracts.State.Failure("cell", _assignment.name, ComponentContracts.State.FailureCode.UnknownProperty)
+                    }
+                }
+                return _result
+            }
         }
     }
     public data class Key(
@@ -750,6 +819,35 @@ public object ComponentContracts {
                     digit = digit ?: _preset.digit,
                     remaining = remaining ?: _preset.remaining,
                 )
+            }
+            /** Resolves complete assignments into fresh defaults; never mutates views or inputs.
+             * @param assignments explicit properties; omission restores generated defaults.
+             * @param state optional authored preset, applied before assignments.
+             * @return a validated component record.
+             * @throws ComponentContracts.State.Failure for invalid or duplicate assignments.
+             */
+            public fun resolveAssignments(assignments: kotlin.collections.List<ComponentContracts.State.Assignment>, state: State? = null): Key {
+                var _result = if (state == null) Key() else Key().applying(state)
+                val _seen = kotlin.collections.mutableSetOf<kotlin.String>()
+                for (_assignment in assignments) {
+                    if (!_seen.add(_assignment.name)) throw ComponentContracts.State.Failure("key", _assignment.name, ComponentContracts.State.FailureCode.DuplicateProperty)
+                    when (_assignment.name) {
+                        "digit" -> {
+                            val _value = (_assignment.value as? ComponentContracts.State.Value.Integer)?.value ?: throw ComponentContracts.State.Failure("key", _assignment.name, ComponentContracts.State.FailureCode.WrongType)
+                            if (_value < -9007199254740991L || _value > 9007199254740991L) throw ComponentContracts.State.Failure("key", _assignment.name, ComponentContracts.State.FailureCode.IntegerRange)
+                            if (_value.toDouble() < (1).toDouble()) throw ComponentContracts.State.Failure("key", _assignment.name, ComponentContracts.State.FailureCode.BelowMinimum)
+                            _result = _result.copy(digit = _value)
+                        }
+                        "remaining" -> {
+                            val _value = (_assignment.value as? ComponentContracts.State.Value.Integer)?.value ?: throw ComponentContracts.State.Failure("key", _assignment.name, ComponentContracts.State.FailureCode.WrongType)
+                            if (_value < -9007199254740991L || _value > 9007199254740991L) throw ComponentContracts.State.Failure("key", _assignment.name, ComponentContracts.State.FailureCode.IntegerRange)
+                            if (_value.toDouble() < (0).toDouble()) throw ComponentContracts.State.Failure("key", _assignment.name, ComponentContracts.State.FailureCode.BelowMinimum)
+                            _result = _result.copy(remaining = _value)
+                        }
+                        else -> throw ComponentContracts.State.Failure("key", _assignment.name, ComponentContracts.State.FailureCode.UnknownProperty)
+                    }
+                }
+                return _result
             }
         }
     }
