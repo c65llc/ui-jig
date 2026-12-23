@@ -2,28 +2,36 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright 2026 C65 LLC
 //
-// An app icon with a thin solid border, for icons that sit on a dark
+// An app icon with a thin solid border in the app's own colour, for icons that sit on a dark
 // screenshot or a midnight ground, where the icon's own midnight tile would
 // disappear. The tile stays opaque; the border lies outside it, so the icon
 // keeps its size.
 //
 // It fills its container: give that a width and height. For a drop shadow
 // set `--app-icon-shadow` (box-shadow layers) on the container.
+import type { ToolId } from '../tools.ts';
+
 interface Props {
+  /** Whose icon it is: sets the border's colour. */
+  tool: ToolId;
   /** The icon's address: a full tile (brand mark SVG), not a bare glyph. */
   src: string;
   /** Leave empty when the app's name is next to the icon. */
   alt?: string;
 }
-const { src, alt = '' } = Astro.props;
+const { tool, src, alt = '' } = Astro.props;
 ---
-<span class="bordered-icon"><img {src} {alt} width="104" height="104"></span>
+<span class="bordered-icon" data-tool={tool}><img {src} {alt} width="104" height="104"></span>
 <style>
 /* The marks' own corners are a continuous curve that cuts in further than a
    CSS radius, which would leave the border thicker there. The tile's colour
-   behind the mark squares the two up, so the border is even all round. The
-   border is a plain grey: it should not tint any tool's icon. */
+   behind the mark squares the two up, so the border is even all round. Each
+   border is the colour of the glyph in that tool's mark (marks/). The tool is an attribute, not a class, so that a
+   page's own .airframe or .gantry rules do not reach the icon. */
 .bordered-icon{position:relative;display:block;width:100%;height:100%}
-.bordered-icon::before{content:'';position:absolute;inset:min(-1px,-1.5%);border-radius:23.3%;background:#8c9196;box-shadow:var(--app-icon-shadow,0 0 #0000)}
+.bordered-icon[data-tool=airframe]{--icon-accent:#f1a477}
+.bordered-icon[data-tool=starboard]{--icon-accent:#81dfca}
+.bordered-icon[data-tool=gantry]{--icon-accent:#abcaff}
+.bordered-icon::before{content:'';position:absolute;inset:min(-1px,-1.5%);border-radius:23.3%;background:var(--icon-accent);box-shadow:var(--app-icon-shadow,0 0 #0000)}
 .bordered-icon img{position:relative;display:block;width:100%;height:100%;border-radius:22.5%;background:#101e30}
 </style>

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import AppIcon from '@uijig/site-kit/components/AppIcon.astro';
+import type { ToolId } from '@uijig/site-kit/tools';
 import '../styles/workflow.css';
 
 interface Props {
@@ -27,7 +28,7 @@ const stages = [
       <>
         <a href={website} class:list={['app', id]}>
           <div class="identity">
-            <span class="mark"><AppIcon src={`/assets/${id}-mark.svg`} /></span>
+            <span class="mark"><AppIcon tool={id as ToolId} src={`/assets/${id}-mark.svg`} /></span>
             <h3>{title}</h3>
           </div>
           <h4>{purpose}</h4>
