@@ -35,6 +35,7 @@ uijig.com itself uses it from the workspace (`workspace:*`).
 | `components/AgentSetup.astro` | The landing page's "Use with your agent" section: install the command, the skills and the MCP server, prompts to try, links to the agent guides |
 | `components/SocialMeta.astro` | Open Graph and Twitter tags with the social card, for a landing page |
 | `@uijig/site-kit/head` | `socialCardHead()`: the same card as docs theme `head` entries; `agentHead()`: the `/llms.txt` link as `head` entries |
+| `components/AppIcon.astro` | An app icon with a thin solid border, for icons on a dark screenshot or a midnight ground (`src`; fills its container, `--app-icon-shadow` for a drop shadow) |
 | `components/AgentHead.astro` | A landing page's `/llms.txt` link and its JSON-LD (`structuredData`) |
 | `components/LlmsLink.astro` | The footer link to `/llms.txt` (DocsFooter already has it) |
 | `@uijig/site-kit/discovery` | The suite's schema.org graph, once: `suiteStructuredData()` (uijig.com, `hasPart`), `toolStructuredData(id, { version })` (a tool, `isPartOf`), `entityId()`, `robotsTxt()` |
