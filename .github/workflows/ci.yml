@@ -40,7 +40,7 @@ jobs:
     timeout-minutes: 15
     env:
       AIRFRAME_REF: b28d7300a1b7da21334c3e67a69b47658b18d08c
-      STARBOARD_REF: d5c4761baaa38be5c7296115e35e6de1338249ec
+      STARBOARD_REF: d4b85cd72be2f7b4f9d65fde1aaa097afe07fa5f
       GANTRY_REF: affe8d74986798646e1881b40513cf3ef6b903b3
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

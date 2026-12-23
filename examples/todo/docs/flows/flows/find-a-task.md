@@ -8,15 +8,21 @@ entry: lists.home
 
 **Goal:** Find a task in any list by a word in it.
 
-```mermaid
-flowchart TD
-  home["@lists.home"] -->|"@lists.home#search"| search["@tasks.search"]
-  search -->|"@tasks.search#results"| detail["@task.detail"]
-  home -->|"@lists.home#settings"| settings["@settings.list"]
-  list["@list.tasks"] -->|"@list.tasks#side/settings"| window["@settings.window"]
+---
+
+```starboard-flow
+@lists.home
+  #search   -> @tasks.search
+  #settings -> @settings.list
+
+@tasks.search
+  #results -> @task.detail
+
+@list.tasks
+  #side/settings -> @settings.window
 ```
 
-## Steps
+---
 
 1. On @lists.home, choose @lists.home#search to open @tasks.search.
 2. Type in @tasks.search#search; @tasks.search#results lists matching tasks from every list.

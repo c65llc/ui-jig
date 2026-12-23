@@ -8,15 +8,26 @@ entry: play.board
 
 **Goal:** fill the board, using notes for the cells that are not yet certain.
 
-```mermaid
-flowchart TD
-  board["@play.board"] -->|"@play.board#keypad"| board
-  board -->|"last digit"| solved["@play.solved"]
-  solved -->|"@play.solved#new-game"| board
-  solved -->|"@play.solved#home"| home["@home.start"]
+## Platform adaptations
+
+- **web:** the keyboard works too: 1 to 9, arrows, N for notes, Backspace,
+  H for a hint and ⌘Z or U to undo.
+- **ios:** a digit landing plays a light haptic tap.
+- **android:** a digit landing plays a light haptic tap.
+
+---
+
+```starboard-flow
+@play.board
+  #keypad -> @play.board
+          -> @play.solved when "last digit"
+
+@play.solved
+  #new-game -> @play.board
+  #home     -> @home.start
 ```
 
-## Steps
+---
 
 1. Tap a cell on @play.board#board. Its row, column and box shade, and
    every other copy of its digit is filled.
@@ -31,10 +42,3 @@ flowchart TD
    best time for the difficulty.
 6. Tap @play.solved#new-game for another puzzle of the same difficulty, or
    @play.solved#home.
-
-## Platform adaptations
-
-- **web:** the keyboard works too: 1 to 9, arrows, N for notes, Backspace,
-  H for a hint and ⌘Z or U to undo.
-- **ios:** a digit landing plays a light haptic tap.
-- **android:** a digit landing plays a light haptic tap.

@@ -143,7 +143,7 @@ and registers the new screen, with a layout of regions rather than final copy:
           label: Not watered yet
 ```
 
-It writes the flow as `docs/flows/flows/check-watering-history.md`, whose steps point at the regions:
+It writes the flow as `docs/flows/flows/check-watering-history.md`, in three parts split by `---` lines: what the flow is for, the path through the screens, and the steps. Path and steps point at the regions:
 
 ````markdown
 ---
@@ -154,18 +154,22 @@ actors: [plant owner]
 entry: plants.list
 ---
 
-# Check watering history
-
 **Goal:** see whether a plant has been watered on schedule.
 
-```mermaid
-flowchart TD
-  A["@plants.list"] -->|"@plants.list#due-plant"| B["@plants.detail"]
-  B -->|"@plants.detail#all-history"| C["@plants.history"]
-  C -->|"@plants.history#back"| B
+---
+
+```starboard-flow
+@plants.list
+  #due-plant -> @plants.detail
+
+@plants.detail
+  #all-history -> @plants.history
+
+@plants.history
+  #back -> @plants.detail
 ```
 
-## Steps
+---
 
 1. On @plants.list, open a plant with @plants.list#due-plant.
 2. On @plants.detail, choose @plants.detail#all-history.
@@ -184,6 +188,8 @@ starboard lint
 ```text
 docs/flows/screens.yaml
 wrote docs/flows/generated/app-map.md
+wrote docs/flows/generated/flows.md
+wrote docs/flows/generated/flows/check-watering-history.svg
 wrote docs/flows/generated/screens.md
 wrote docs/flows/generated/wireframes/plants.detail.web-narrow.svg
 wrote docs/flows/generated/wireframes/plants.detail.web-wide.svg
@@ -192,7 +198,7 @@ wrote docs/flows/generated/wireframes/plants.history.web-wide.svg
 0 errors, 0 warnings
 ```
 
-`fmt` rewrote the registry into its canonical form, and `generate` drew the new screen. Because Greenhouse links its Starboard project to its Airframe design system, the wireframe is drawn in Greenhouse's own tokens.
+`fmt` rewrote the registry into its canonical form, and `generate` drew the new flow and the new screen. The flow’s picture shows in `docs/flows/generated/flows.md`, so a reviewer on GitHub sees the path without opening the app. Because Greenhouse links its Starboard project to its Airframe design system, the wireframe is drawn in Greenhouse's own tokens.
 
 <figure class="shot">
   <a href="/walkthroughs/agents/history-wireframe.webp"><img src="/walkthroughs/agents/history-wireframe.webp" width="1168" height="640" alt="The proposed watering history wireframe at web-narrow: an app bar with Monstera and Watering history, and a list of waterings, each labelled date, on time or late, fed." loading="lazy" decoding="async"></a>
@@ -224,19 +230,22 @@ This matches `starboard-implement`. Before it writes any UI, the `gantry` skill 
 </ul>
 ```
 
-The late watering says how late it was in words too, so colour is not the only signal. It adds the **See every watering** link to the plant page, then records the build in Starboard, in the same change as the code: `files.web` for the new screen, the `proposed` status removed from the screen and the region, and the flow marked `shipped`. And it checks:
+The late watering says how late it was in words too, so colour is not the only signal. It adds the **See every watering** link to the plant page, then records the build in Starboard, in the same change as the code: `files.web` for the new screen, the `proposed` status removed from the screen and the region, and the flow marked `shipped`. It regenerates the pages, and checks:
 
 ```sh
+starboard generate
 starboard lint
 ```
 
 ```text
-docs/flows/flows/check-watering-history.md:16: error shipped-flow-proposed-ref: shipped flow references @plants.detail#all-history, which is proposed on web
-docs/flows/flows/check-watering-history.md:23: error shipped-flow-proposed-ref: shipped flow references @plants.detail#all-history, which is proposed on web
+wrote docs/flows/generated/wireframes/plants.detail.web-narrow.svg
+wrote docs/flows/generated/wireframes/plants.detail.web-wide.svg
+docs/flows/flows/check-watering-history.md:18: error shipped-flow-proposed-ref: shipped flow references @plants.detail#all-history, which is proposed on web
+docs/flows/flows/check-watering-history.md:27: error shipped-flow-proposed-ref: shipped flow references @plants.detail#all-history, which is proposed on web
 2 errors, 0 warnings
 ```
 
-A real slip: the agent marked the flow shipped but missed the `status: proposed` on the plant screen's new region, which `fmt` had moved onto its own line. Lint names the rule, the flow and both lines that cite the region. The agent removes the status, regenerates and checks again, this time strictly, as CI will:
+A real slip: the agent marked the flow shipped but missed the `status: proposed` on the plant screen's new region, which `fmt` had moved onto its own line. Lint names the rule, the flow and both lines that cite the region, one in the path and one in the steps. The agent removes the status, regenerates and checks again, this time strictly, as CI will:
 
 ```sh
 starboard fmt

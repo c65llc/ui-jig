@@ -135,7 +135,7 @@ A themed wireframe uses the design system’s colours, type, spacing and corners
 
 ## 5. Map the flows
 
-A flow is a Markdown file with a Mermaid diagram and numbered steps. Each step’s `@screen#region` reference picks the screen and the region a person acts on. `starboard lint` fails a reference to a screen or region that no longer exists.
+A flow is a Markdown file: a description, the path through the screens and numbered steps. You can [draw the path in the app](https://starboard.uijig.com/tutorials/flows/) by dragging from one screen to the next, or write it as text. Each step’s `@screen#region` reference picks the screen and the region a person acts on. `starboard lint` fails a reference to a screen or region that no longer exists.
 
 ```md
 1. On @plants.list, choose @plants.list#add to open @plants.add.

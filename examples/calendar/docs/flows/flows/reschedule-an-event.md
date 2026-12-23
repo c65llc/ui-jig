@@ -8,14 +8,20 @@ entry: calendar.week
 
 **Goal:** Move a meeting to a later time from the week view.
 
-```mermaid
-flowchart TD
-  week["@calendar.week"] -->|"@calendar.week#design-review"| detail["@event.detail"]
-  detail -->|"@event.detail#edit"| edit["@event.edit"]
-  edit -->|"@event.edit#save"| detail
+---
+
+```starboard-flow
+@calendar.week
+  #design-review -> @event.detail
+
+@event.detail
+  #edit -> @event.edit
+
+@event.edit
+  #save -> @event.detail
 ```
 
-## Steps
+---
 
 1. On @calendar.week, choose the event @calendar.week#design-review to open @event.detail.
 2. Choose @event.detail#edit to open @event.edit with the event filled in.

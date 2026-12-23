@@ -8,14 +8,20 @@ entry: checkout.done
 
 **Goal:** get the pre-supported files in the format the slicer wants.
 
-```mermaid
-flowchart TD
-  done["@checkout.done"] -->|"@checkout.done#to-library"| library["@account.library"]
-  library -->|"@account.library#download"| download["@account.download"]
-  download -->|"@account.download#cancel"| library
+---
+
+```starboard-flow
+@checkout.done
+  #to-library -> @account.library
+
+@account.library
+  #download -> @account.download
+
+@account.download
+  #cancel -> @account.library
 ```
 
-## Steps
+---
 
 1. Tap @checkout.done#to-library, or sign in from the header
    and open the library later.

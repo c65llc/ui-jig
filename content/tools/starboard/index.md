@@ -9,7 +9,7 @@ repository: https://github.com/c65llc/starboard
 
 ## What Starboard owns
 
-The screen registry names screens, their regions, and the files that implement them on each platform. Markdown flow documents connect those same IDs in diagrams and steps. From that source Starboard generates maps, catalogs and grey-box wireframes for the configured form factors.
+The screen registry names screens, their regions, and the files that implement them on each platform. Markdown flow documents connect those same IDs in a path and steps. From that source Starboard generates maps, pictures of the flows, catalogs and grey-box wireframes for the configured form factors.
 
 ## How it connects
 

@@ -9,19 +9,39 @@ entry: today.home
 **Goal:** a three-minute box-breathing session, paced by the orb, saved to
 history.
 
-```mermaid
-flowchart TD
-  today["@today.home~fresh"] -->|"@today.home#sessions"| setup["@session.setup"]
-  setup -->|"@session.setup#start"| inhale["@session.breathe~inhale"]
-  inhale -->|"@session.breathe#cue-inhale"| hold["@session.breathe~hold"]
-  hold -->|"@session.breathe#cue-hold"| exhale["@session.breathe~exhale"]
-  exhale -->|"@session.breathe#cue-exhale"| inhale
-  exhale -->|"@session.breathe#finish"| saving["@session.done~saving"]
-  saving -->|"@session.done#saving"| saved["@session.done~saved"]
-  saved -->|"@session.done#done"| practised["@today.home~practised"]
+## Motion
+
+- Under reduced motion the orb keeps its size and its glow cross-fades over
+  each breath instead, so the pacing stays.
+- Tapping a cue, the orb, or pressing space pauses the session on @token:fade.
+
+---
+
+```starboard-flow
+@today.home~fresh
+  #sessions -> @session.setup
+
+@session.setup
+  #start -> @session.breathe~inhale
+
+@session.breathe~inhale
+  #cue-inhale -> @session.breathe~hold
+
+@session.breathe~hold
+  #cue-hold -> @session.breathe~exhale
+
+@session.breathe~exhale
+  #cue-exhale -> @session.breathe~inhale
+  #finish     -> @session.done~saving
+
+@session.done~saving
+  #saving -> @session.done~saved
+
+@session.done~saved
+  #done -> @today.home~practised
 ```
 
-## Steps
+---
 
 1. Tap a card in @today.home#sessions. @session.setup rises on
    @token:sheet-enter.
@@ -34,9 +54,3 @@ flowchart TD
    @session.done~saving waits a moment, then the saved toast pops up on
    @token:toast-in.
 5. Tap @session.done#done. Today shows the streak.
-
-## Motion
-
-- Under reduced motion the orb keeps its size and its glow cross-fades over
-  each breath instead, so the pacing stays.
-- Tapping a cue, the orb, or pressing space pauses the session on @token:fade.

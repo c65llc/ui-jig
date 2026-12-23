@@ -8,13 +8,17 @@ entry: today.home
 
 **Goal:** stop things sliding and bouncing without losing the breath pacing.
 
-```mermaid
-flowchart TD
-  today["@today.home"] -->|"@today.home#tabs"| settings["@settings.main"]
-  settings -->|"@settings.main#back"| today
+---
+
+```starboard-flow
+@today.home
+  #tabs -> @settings.main
+
+@settings.main
+  #back -> @today.home
 ```
 
-## Steps
+---
 
 1. Tap Settings in @today.home#tabs.
 2. Turn on @settings.main#reduce-motion. It follows the system's Reduce Motion

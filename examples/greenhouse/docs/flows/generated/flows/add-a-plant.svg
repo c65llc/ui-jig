@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="778" height="164" viewBox="0 0 778 164" role="img" aria-label="Add a plant">
+<title>Add a plant</title>
+<rect width="778" height="164" fill="#FFFFFF"/>
+<path class="move" d="M248 84H268V48H281" fill="none" stroke="#5B5F66" stroke-width="1.25" stroke-linejoin="round"/>
+<path class="arrow" d="M288 48l-7 -4v8z" fill="#5B5F66"/>
+<path class="move" d="M496 84H516V48H539" fill="none" stroke="#5B5F66" stroke-width="1.25" stroke-linejoin="round"/>
+<path class="arrow" d="M546 48l-7 -4v8z" fill="#5B5F66"/>
+<path class="move" d="M496 108H526V140H20V48H33" fill="none" stroke="#5B5F66" stroke-width="1.25" stroke-linejoin="round"/>
+<path class="arrow" d="M40 48l-7 -4v8z" fill="#5B5F66"/>
+<rect class="place" x="40" y="24" width="208" height="72" rx="8" fill="#FFFFFF" stroke="#9A9A92" stroke-width="1.5"/>
+<text class="start" x="236" y="44" text-anchor="end" font-size="10" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#5B5F66">Start</text>
+<text class="title" x="52" y="44" font-size="13" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">My plants</text>
+<text class="ref" x="52" y="60" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">@plants.list</text>
+<path d="M40 72h208" stroke="#9A9A92" stroke-width="0.5"/>
+<text class="exit" x="52" y="88" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Add plant</text>
+<circle cx="248" cy="84" r="3.5" fill="#FFFFFF" stroke="#5B5F66" stroke-width="1.25"/>
+<rect class="place" x="288" y="24" width="208" height="96" rx="8" fill="#FFFFFF" stroke="#9A9A92" stroke-width="1.5"/>
+<text class="title" x="300" y="44" font-size="13" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Add plant</text>
+<text class="ref" x="300" y="60" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">@plants.add</text>
+<path d="M288 72h208" stroke="#9A9A92" stroke-width="0.5"/>
+<text class="exit" x="300" y="88" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Save plant</text>
+<circle cx="496" cy="84" r="3.5" fill="#FFFFFF" stroke="#5B5F66" stroke-width="1.25"/>
+<path d="M288 96h208" stroke="#9A9A92" stroke-width="0.5"/>
+<text class="exit" x="300" y="112" font-size="12" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Cancel</text>
+<circle cx="496" cy="108" r="3.5" fill="#FFFFFF" stroke="#5B5F66" stroke-width="1.25"/>
+<rect class="place" x="546" y="24" width="208" height="48" rx="8" fill="#FFFFFF" stroke="#9A9A92" stroke-width="1.5"/>
+<text class="title" x="558" y="44" font-size="13" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#2E3135">Plant</text>
+<text class="ref" x="558" y="60" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5B5F66">@plants.detail</text>
+</svg>

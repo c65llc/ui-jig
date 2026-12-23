@@ -8,14 +8,18 @@ entry: plants.list
 
 **Goal:** Add a new plant and see its watering schedule.
 
-```mermaid
-flowchart TD
-  list["@plants.list"] -->|"@plants.list#add"| add["@plants.add"]
-  add -->|"@plants.add#save"| detail["@plants.detail"]
-  add -->|"@plants.add#cancel"| list
+---
+
+```starboard-flow
+@plants.list
+  #add -> @plants.add
+
+@plants.add
+  #save   -> @plants.detail
+  #cancel -> @plants.list
 ```
 
-## Steps
+---
 
 1. On @plants.list, choose @plants.list#add to open @plants.add.
 2. Fill in @plants.add#details: a name, the species and how often to water.

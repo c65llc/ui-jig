@@ -8,13 +8,15 @@ entry: play.board
 
 **Goal:** see a digit that breaks the rules, and take it back or get help.
 
-```mermaid
-flowchart TD
-  board["@play.board"] -->|"@play.board#tools/undo"| board
-  board -->|"@play.board#tools/hint"| board
+---
+
+```starboard-flow
+@play.board
+  #tools/undo -> @play.board
+  #tools/hint -> @play.board
 ```
 
-## Steps
+---
 
 1. Place a digit that repeats in its row, column or box on
    @play.board#board. Both copies turn red, and @play.board#mistakes counts
