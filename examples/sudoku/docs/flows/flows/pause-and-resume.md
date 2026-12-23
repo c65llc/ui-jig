@@ -9,15 +9,21 @@ entry: play.board
 **Goal:** step away without the clock running, and come back to the same
 board later, even after closing the app.
 
-```mermaid
-flowchart TD
-  board["@play.board"] -->|"@play.board#pause"| pause["@play.pause"]
-  pause -->|"@play.pause#resume"| board
-  pause -->|"@play.pause#new-game"| home["@home.start"]
-  home -->|"@home.start#continue"| board
+---
+
+```starboard-flow
+@play.board
+  #pause -> @play.pause
+
+@play.pause
+  #resume   -> @play.board
+  #new-game -> @home.start
+
+@home.start
+  #continue -> @play.board
 ```
 
-## Steps
+---
 
 1. Tap @play.board#pause. The clock stops and the board blurs behind
    @play.pause, so a pause is not a free look.

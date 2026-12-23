@@ -8,15 +8,21 @@ entry: model.detail
 
 **Goal:** hear when the sculptor of a favourite model releases a new set.
 
-```mermaid
-flowchart TD
-  model["@model.detail"] -->|"@model.detail#creator"| creator["@creator.profile"]
-  creator -->|"@creator.profile#follow"| signin["@auth.sign-in"]
-  signin -->|"@auth.sign-in#send-link"| creator
-  creator -->|"@creator.profile#all-models"| model
+---
+
+```starboard-flow
+@model.detail
+  #creator -> @creator.profile
+
+@creator.profile
+  #follow     -> @auth.sign-in
+  #all-models -> @model.detail
+
+@auth.sign-in
+  #send-link -> @creator.profile
 ```
 
-## Steps
+---
 
 1. Tap @model.detail#creator.
 2. Tap @creator.profile#follow. Signed out, @auth.sign-in asks for your

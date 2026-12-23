@@ -8,13 +8,17 @@ entry: lists.home
 
 **Goal:** Open a list on a phone and add a task to it.
 
-```mermaid
-flowchart TD
-  home["@lists.home"] -->|"@lists.home#lists"| list["@list.tasks"]
-  list -->|"@list.tasks#open"| detail["@task.detail"]
+---
+
+```starboard-flow
+@lists.home
+  #lists -> @list.tasks
+
+@list.tasks
+  #open -> @task.detail
 ```
 
-## Steps
+---
 
 1. On @lists.home, choose a list in @lists.home#lists to open @list.tasks.
 2. Type the task in @list.tasks#add and press Return; it joins the top of @list.tasks#open.

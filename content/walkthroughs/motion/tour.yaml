@@ -69,7 +69,7 @@ shots:
     steps:
       - click: "role=link[name=/Breathe for three minutes/i]"
       - wait: 600
-    alt: The Breathe for three minutes flow, its diagram stepping through the breathe screen's inhale, hold and exhale states
+    alt: The Breathe for three minutes flow in the flow editor, its cards stepping through the breathe screen's inhale, hold and exhale states
   - id: starboard-play
     app: starboard
     route: "#/play/session.breathe"

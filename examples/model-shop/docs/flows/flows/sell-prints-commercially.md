@@ -8,14 +8,18 @@ entry: model.detail
 
 **Goal:** buy the right to sell printed copies at a convention stall.
 
-```mermaid
-flowchart TD
-  model["@model.detail"] -->|"@model.detail#licence"| licence["@model.licence"]
-  licence -->|"@model.licence#choose"| model
-  model -->|"@model.detail#add"| bag["@cart.bag"]
+---
+
+```starboard-flow
+@model.detail
+  #licence -> @model.licence
+  #add     -> @cart.bag
+
+@model.licence
+  #choose -> @model.detail
 ```
 
-## Steps
+---
 
 1. Choose Commercial in @model.detail#licence.
 2. Read @model.licence#terms and tap @model.licence#choose.

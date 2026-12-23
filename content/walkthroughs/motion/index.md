@@ -143,7 +143,7 @@ design:
 A flow step can name a screen in one state, `@session.breathe~hold`, so a flow follows a screen through its states as well as from screen to screen:
 
 <figure class="shot">
-  <a href="/walkthroughs/motion/starboard-flow.webp"><img src="/walkthroughs/motion/starboard-flow.webp" width="1600" height="1000" alt="The Breathe for three minutes flow, its diagram stepping through the breathe screen's inhale, hold and exhale states"></a>
+  <a href="/walkthroughs/motion/starboard-flow.webp"><img src="/walkthroughs/motion/starboard-flow.webp" width="1600" height="1000" alt="The Breathe for three minutes flow in the flow editor, its cards stepping through the breathe screen's inhale, hold and exhale states"></a>
   <figcaption>Starboard › Flows, Breathe for three minutes: Today, the sheet, then inhale, hold and exhale until Finish.</figcaption>
 </figure>
 

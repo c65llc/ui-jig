@@ -8,13 +8,17 @@ entry: store.home
 
 **Goal:** pick five models from different sculptors for one bundle price.
 
-```mermaid
-flowchart TD
-  home["@store.home"] -->|"@store.home#warband/deal-start"| bundle["@bundle.builder"]
-  bundle -->|"@bundle.builder#add-bundle"| bag["@cart.bag"]
+---
+
+```starboard-flow
+@store.home
+  #warband/deal-start -> @bundle.builder
+
+@bundle.builder
+  #add-bundle -> @cart.bag
 ```
 
-## Steps
+---
 
 1. Tap @store.home#warband/deal-start.
 2. Pick models in @bundle.builder#picks. @bundle.builder#progress counts them

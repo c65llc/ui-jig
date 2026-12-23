@@ -8,11 +8,13 @@ entry: checkout.cart
 
 **Goal:** Reach order review from the cart.
 
-```mermaid
-flowchart TD
-  cart["@checkout.cart"] -->|"@checkout.cart#continue"| review["@checkout.review"]
+---
+
+```starboard-flow
+@checkout.cart
+  #continue -> @checkout.review
 ```
 
-## Steps
+---
 
 1. On @checkout.cart, choose @checkout.cart#continue to open @checkout.review.

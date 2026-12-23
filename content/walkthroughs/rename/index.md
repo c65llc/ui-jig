@@ -73,7 +73,7 @@ Airframe lists the renamed CSS read, Gantry resolves the new token citation, and
 
 In `docs/flows/screens.yaml`, change the cart’s region ID from `continue` to `review-action`. Run `starboard lint --strict` and `gantry lint --strict`. Both report stale references, each in its own records.
 
-The Starboard app does this for you: change the region’s **Name** in the Inspector and it updates every flow that names it, then says how many Gantry rulings still use the old one. By hand, update `@checkout.cart#continue` in the Starboard flow’s diagram and steps and `@screen:checkout.cart#continue` in the Gantry ruling. The web link still points to the same screen and uses the same CSS.
+The Starboard app does this for you: change the region’s **Name** in the Inspector and it updates every flow that names it, then says how many Gantry rulings still use the old one. By hand, update `@checkout.cart#continue` in the Starboard flow’s path and steps and `@screen:checkout.cart#continue` in the Gantry ruling. The web link still points to the same screen and uses the same CSS.
 
 ```sh
 starboard fmt

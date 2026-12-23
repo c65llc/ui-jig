@@ -8,13 +8,17 @@ entry: calendars.manage
 
 **Goal:** Add a calendar with its own colour, on a phone.
 
-```mermaid
-flowchart TD
-  manage["@calendars.manage"] -->|"@calendars.manage#add"| new["@calendars.new"]
-  new -->|"@calendars.new#create"| month["@calendar.month"]
+---
+
+```starboard-flow
+@calendars.manage
+  #add -> @calendars.new
+
+@calendars.new
+  #create -> @calendar.month
 ```
 
-## Steps
+---
 
 1. On @calendars.manage, choose @calendars.manage#add to open @calendars.new.
 2. Name it in @calendars.new#name and pick a colour in @calendars.new#colour.

@@ -8,14 +8,18 @@ entry: today.home
 
 **Goal:** skip the set-up sheet and start a session from its card.
 
-```mermaid
-flowchart TD
-  today["@today.home"] -->|"@today.home#session-more"| menu["@session.menu"]
-  menu -->|"@session.menu#start-now"| breathe["@session.breathe~inhale"]
-  menu -->|"@session.menu#edit"| setup["@session.setup"]
+---
+
+```starboard-flow
+@today.home
+  #session-more -> @session.menu
+
+@session.menu
+  #start-now -> @session.breathe~inhale
+  #edit      -> @session.setup
 ```
 
-## Steps
+---
 
 1. Long-press a card in @today.home#sessions, or tap
    @today.home#session-more. The menu fades in over the page.

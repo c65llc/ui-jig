@@ -8,13 +8,17 @@ entry: list.tasks
 
 **Goal:** Add a list with its own colour, on the desktop.
 
-```mermaid
-flowchart TD
-  list["@list.tasks"] -->|"@list.tasks#side/new-list"| new["@list.new"]
-  new -->|"@list.new#create"| list
+---
+
+```starboard-flow
+@list.tasks
+  #side/new-list -> @list.new
+
+@list.new
+  #create -> @list.tasks
 ```
 
-## Steps
+---
 
 1. In the sidebar of @list.tasks, choose @list.tasks#side/new-list to open @list.new.
 2. Name it in @list.new#name and pick a colour in @list.new#colour.

@@ -9,13 +9,17 @@ entry: home.start
 **Goal:** make the game look right and help as much, or as little, as the
 player wants.
 
-```mermaid
-flowchart TD
-  home["@home.start"] -->|"@home.start#settings"| settings["@settings.main"]
-  settings -->|"@settings.main#back"| home
+---
+
+```starboard-flow
+@home.start
+  #settings -> @settings.main
+
+@settings.main
+  #back -> @home.start
 ```
 
-## Steps
+---
 
 1. Tap @home.start#settings.
 2. Choose light, dark or the system's appearance in

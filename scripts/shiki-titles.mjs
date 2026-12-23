@@ -7,7 +7,7 @@
 // reader always knows which file or shell a snippet belongs in. site.css
 // draws the caption from data-caption, so the page needs no script.
 
-const LANGUAGES = { sh: 'Shell', bash: 'Shell', shell: 'Shell', console: 'Terminal', yaml: 'YAML', yml: 'YAML', json: 'JSON', css: 'CSS', html: 'HTML', js: 'JavaScript', ts: 'TypeScript', swift: 'Swift', kotlin: 'Kotlin', xml: 'XML', md: 'Markdown', markdown: 'Markdown', go: 'Go', diff: 'Diff', toml: 'TOML', mermaid: 'Mermaid' };
+const LANGUAGES = { sh: 'Shell', bash: 'Shell', shell: 'Shell', console: 'Terminal', yaml: 'YAML', yml: 'YAML', json: 'JSON', css: 'CSS', html: 'HTML', js: 'JavaScript', ts: 'TypeScript', swift: 'Swift', kotlin: 'Kotlin', xml: 'XML', md: 'Markdown', markdown: 'Markdown', go: 'Go', diff: 'Diff', toml: 'TOML', mermaid: 'Mermaid', 'starboard-flow': 'Flow' };
 
 /** The title="…" or title='…' in a fence's meta string, if any. */
 export function fenceTitle(meta = '') {
