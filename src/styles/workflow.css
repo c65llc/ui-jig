@@ -19,7 +19,7 @@
 .board .app:hover { border-color: var(--accent); background-color: #ffffff08; }
 .board .app:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 .board .identity { display: flex; align-items: center; gap: .5rem; }
-.board .identity img { flex: none; }
+.board .identity .mark { flex: none; width: 36px; height: 36px; }
 .board .identity h3 { margin: 0; font-size: 1.875rem; line-height: 1.05; font-weight: 800; letter-spacing: .2px; color: var(--accent); }
 .board h4 { margin: .75rem 0 1.125rem; font-size: 1.25rem; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; }
 .board .screen-stage { position: relative; perspective: 1100px; transform: translateY(-2px); transform-origin: center; }
