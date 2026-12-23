@@ -39,9 +39,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AIRFRAME_REF: 624bb96c514a12ed0ce6e075f1aa7aacfd0d4e3b
-      STARBOARD_REF: 21c8570f0a3a3fa97b6157e0221b0385edcf3f2a
-      GANTRY_REF: 8cf3d750e8d9858b9db0ba372d4bfb458c13894f
+      AIRFRAME_REF: b28d7300a1b7da21334c3e67a69b47658b18d08c
+      STARBOARD_REF: d5c4761baaa38be5c7296115e35e6de1338249ec
+      GANTRY_REF: affe8d74986798646e1881b40513cf3ef6b903b3
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
