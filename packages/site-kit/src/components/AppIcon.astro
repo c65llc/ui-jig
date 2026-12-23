@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright 2026 C65 LLC
 //
-// An app icon in a glass rim, for icons that sit on a dark screenshot or a
-// midnight ground, where the icon's own midnight tile would disappear. The
-// tile stays opaque; the rim lies outside it, so the icon keeps its size.
+// An app icon with a thin solid border, for icons that sit on a dark
+// screenshot or a midnight ground, where the icon's own midnight tile would
+// disappear. The tile stays opaque; the border lies outside it, so the icon
+// keeps its size.
 //
-// It fills its container: give that a width and height, and no `filter`,
-// which would stop the rim from picking up what is behind it. For a drop
-// shadow set `--app-icon-shadow` (box-shadow layers) on the container.
+// It fills its container: give that a width and height. For a drop shadow
+// set `--app-icon-shadow` (box-shadow layers) on the container.
 interface Props {
   /** The icon's address: a full tile (brand mark SVG), not a bare glyph. */
   src: string;
@@ -17,12 +17,13 @@ interface Props {
 }
 const { src, alt = '' } = Astro.props;
 ---
-<span class="glass-icon"><img {src} {alt} width="104" height="104"></span>
+<span class="bordered-icon"><img {src} {alt} width="104" height="104"></span>
 <style>
-/* All sizes are shares of the icon, so one rule serves 36px and 104px. The
-   tile's corner is 22.5% of its side; the rim's is that plus its own width. */
-.glass-icon{position:relative;display:block;width:100%;height:100%}
-.glass-icon::before{content:'';position:absolute;inset:-3%;border-radius:24.1%;background:linear-gradient(145deg,#ffffff40,#ffffff1a 38%,#ffffff12 62%,#ffffff2e);-webkit-backdrop-filter:blur(5px) saturate(1.4) brightness(1.15);backdrop-filter:blur(5px) saturate(1.4) brightness(1.15);box-shadow:inset 0 0 0 1px #ffffff24,inset .5px 1px .5px #ffffff66,inset -.5px -.5px .5px #ffffff33,var(--app-icon-shadow,0 0 #0000)}
-.glass-icon img{position:relative;display:block;width:100%;height:100%;border-radius:22.5%}
-.glass-icon::after{content:'';position:absolute;inset:0;border-radius:22.5%;background:linear-gradient(160deg,#ffffff14,#fff0 42%);box-shadow:inset 0 0 0 1px #ffffff0d,inset 0 1px #ffffff1f;pointer-events:none}
+/* The marks' own corners are a continuous curve that cuts in further than a
+   CSS radius, which would leave the border thicker there. The tile's colour
+   behind the mark squares the two up, so the border is even all round. The
+   border is a plain grey: it should not tint any tool's icon. */
+.bordered-icon{position:relative;display:block;width:100%;height:100%}
+.bordered-icon::before{content:'';position:absolute;inset:min(-1px,-1.5%);border-radius:23.3%;background:#8c9196;box-shadow:var(--app-icon-shadow,0 0 #0000)}
+.bordered-icon img{position:relative;display:block;width:100%;height:100%;border-radius:22.5%;background:#101e30}
 </style>
