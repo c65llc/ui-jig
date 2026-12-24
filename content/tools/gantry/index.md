@@ -19,11 +19,13 @@ Gantry lint resolves `@screen:` against Starboard and `@token:` and `@component:
 
 Gantry holds each screen to its Starboard comp. `gantry fidelity` runs as a gate: it scores each screen's capture in a pass against its comp, for how differently it looks and how differently it is laid out, and fails a screen over its threshold. An amendment can accept drift up to a score, with its reason.
 
-The `shipped-unseen` rule fails a change that moves a ruling to `ruled`, or a screen to `shipped`, without a new frame of it on each platform. `gantry pr-evidence` prints a table for the pull request with each touched screen's comp beside its latest capture, and `gantry fidelity --file-defects` turns a scheduled pass into one defect for each screen that drifted.
+The `shipped-unseen` rule fails a change that moves a ruling to `ruled`, or a screen to `shipped`, without a new frame of it on each platform. `gantry evidence add-figma` stores rendered Figma frames as evidence, pinned to the file version they came from, so a defect can cite the design beside the capture. `gantry pr-evidence` prints a table for the pull request with each touched screen's comp beside its latest capture, and `gantry fidelity --file-defects` turns a scheduled pass into one defect for each screen that drifted.
 
 ## In the app
 
 The web and desktop apps open a project folder and edit the same records the CLI lints. The Ledger shows each ruling against each platform, Defects lists what diverged and what is owed before closing, and Compare puts two frames side by side. Amending a ruling previews the change as a diff before it is written.
+
+**Undo** takes back the last changes made in the app, including an agent's, while the project is open. Once git has a decision, the app offers to amend it instead, so the record keeps both. The desktop app also keeps a [History](https://gantry.uijig.com/guides/desktop/#undo-and-history) of every change to the project's files for 30 days, whoever made it, and can restore any of them.
 
 The agent panel can start a ruling, file a defect or amend one with Gantry's own tools, through an API key or, in the desktop app, the Claude Code, Codex or Gemini CLI already on your computer. Every change is shown before it is saved. The desktop app shows the count of open blocking defects on its Dock icon or in its window title. See [The Gantry app](https://gantry.uijig.com/guides/app/).
 

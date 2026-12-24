@@ -143,6 +143,11 @@ A flow is a Markdown file: a description, the path through the screens and numbe
 3. Choose @plants.add#save to open @plants.detail with the new plant.
 ```
 
+<figure class="shot">
+  <a href="/walkthroughs/suite/starboard-flow.webp"><img src="/walkthroughs/suite/starboard-flow.webp" width="1600" height="1000" alt="Starboard's flow editor with Add a plant open: three screen cards joined by lines on the canvas, the description and three steps under it, and the flow's fields in the Inspector."></a>
+  <figcaption>Starboard › Flows › Add a plant. Each row on a card is a way to leave that screen.</figcaption>
+</figure>
+
 **Walk through** plays the steps as a storyboard of themed wireframes, with the region for each step highlighted.
 
 <figure class="shot">

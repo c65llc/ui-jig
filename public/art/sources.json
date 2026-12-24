@@ -55,5 +55,8 @@
   "news/motion-support/card": "45be8cf1d847000055dbb16aa717b3572208e9117086ebeecbb71437a34e360d",
   "news/news-and-releases/header": "1acf7bf31ff4bfefd19b257e30215cff6bf506535e0b68910a3d789436a477d4",
   "news/news-and-releases/thumb": "f2e4f063ffb28d981f8fdae14c79c8fc4078df16f2e799791688b688146418b4",
-  "news/news-and-releases/card": "c5a8ca3fdef6921bd408f3de65313edd097183446c4798313785d9bca704b1a5"
+  "news/news-and-releases/card": "c5a8ca3fdef6921bd408f3de65313edd097183446c4798313785d9bca704b1a5",
+  "news/undo-history-flows/header": "64edd28bc0df3232feedec3ddd41e56ade3bfbbb03f6f45965ee259b22e385a3",
+  "news/undo-history-flows/thumb": "6d0c0efc22816dec3fb2914a73b6681c0c93e2088cd4617e1658c1409e52468b",
+  "news/undo-history-flows/card": "537e207a8c4ef003421e311faa0cd30baf8bc59ce89cc006262f099884d1ac49"
 }

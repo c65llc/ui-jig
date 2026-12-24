@@ -33,7 +33,7 @@ Airframe also builds DTCG JSON tokens into CSS, a JSON contract, Swift with asse
 
 [Tokens Studio](https://tokens.studio/) is a Figma plugin and a hosted platform for managing tokens where designers work. Tokens are edited in Figma, can be written in the W3C DTCG format, and sync to a Git repository with the plugin's direct Git sync, a paid feature, or live in the Studio platform.
 
-Airframe starts from the other end: the repository is the source of truth, and tokens are edited in the CLI, its web, desktop or VS Code apps, or by a coding agent through its MCP server, each edit previewed, formatted and linted. It does not read Figma files today; a design comp reaches UI Jig as an image or HTML board a Starboard screen names.
+Airframe starts from the other end: the repository is the source of truth, and tokens are edited in the CLI, its web, desktop or VS Code apps, or by a coding agent through its MCP server, each edit previewed, formatted and linted. It can import variables exported from Figma, checking that each one resolves the same, and write them back out for Figma's own import.
 
 **Choose Tokens Studio** when designers own the tokens and work in Figma. **Choose Airframe** when engineers and agents own them in code, and the rules around them need to hold in CI.
 

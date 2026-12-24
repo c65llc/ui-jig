@@ -79,7 +79,8 @@ const headings = sections.map(([slug, text]) => ({ depth: 2, slug, text }));
   <p>
     Airframe starts from the other end: the repository is the source of truth, and tokens are edited in the CLI, its web,
     desktop or VS Code apps, or by a coding agent through its MCP server, each edit previewed, formatted and linted.
-    It does not read Figma files today; a design comp reaches UI Jig as an image or HTML board a Starboard screen names.
+    It can import variables exported from Figma, checking that each one resolves the same, and write them back out for
+    Figma's own import.
   </p>
   <p>
     <strong>Choose Tokens Studio</strong> when designers own the tokens and work in Figma.{' '}

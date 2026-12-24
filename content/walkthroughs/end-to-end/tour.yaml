@@ -18,6 +18,7 @@ shots:
     staged: true
   - {id: starboard-screen, app: starboard, route: "#/screens/plants.list"}
   - {id: starboard-gallery-dark, app: starboard, scheme: dark, route: "#/gallery", viewport: {width: 1600, height: 875}}
+  - {id: starboard-flow, app: starboard, route: "#/flows/add-a-plant"}
   - {id: starboard-walk, app: starboard, route: "#/flows/add-a-plant/walk"}
   - {id: starboard-map, app: starboard, route: "#/map", viewport: {width: 1600, height: 831}}
   - id: gantry-ledger
