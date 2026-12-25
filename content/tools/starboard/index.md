@@ -27,6 +27,10 @@ A comp can also name the Figma frame it was exported from, beside its committed 
 
 The web and desktop apps edit the same registry the CLI checks. The screen editor's sidebar is a searchable library of every region kind and the project's widgets, each with a drawing of its regions: drag one onto the canvas, or press Enter to add it after the selection. Layouts use the containers a design tool has, from grids, wraps, split views and sidebars to carousels, overlays, tab groups, accordions and popovers, with alignment, justification, padding and gap. Fixed positions are allowed only inside a `freeform` container, and lint flags one anywhere else. A widget's styled parts can become Airframe tokens with `airframe widget declare` and `starboard widget link`. A region can link to a page outside the app, an `https://` URL or a `mailto:` address, without it becoming a screen in any flow, and `starboard export scene --theme` hands a screen to a design tool with the design system's resolved values and where each one came from.
 
+Flows are drawn in the app: drag screens onto the canvas, join them, and write each step against the screen and region it uses. The flow stays a Markdown file with a description, the path and numbered steps, and `starboard generate` draws it as a picture. See [Draw a flow](https://starboard.uijig.com/tutorials/flows/).
+
+**Undo** takes back the last changes made in the app, including an agent's, while the project is open. It writes nothing over a file that another program has changed since. The desktop app also keeps a [History](https://starboard.uijig.com/guides/desktop/#undo-and-history) of every change to the project's files for 30 days, whoever made it, and can restore any of them.
+
 The agent panel chats with the model you choose, through an API key or, in the desktop app, the Claude Code, Codex or Gemini CLI already on your computer, and shows every change before it is saved. See [Lay out a screen](https://starboard.uijig.com/guides/layout/) and [Reuse a widget](https://starboard.uijig.com/guides/widgets/).
 
 ## Try it

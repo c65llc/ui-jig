@@ -70,6 +70,13 @@ When the fix changes the rule itself, record why. Open the ruling and select **A
   <figcaption>An amendment keeps the history: the ledger shows the current answer, and the ruling lists every change.</figcaption>
 </figure>
 
+Select **Save amendment**. If you change your mind, open the project menu and choose **Undo Amend Ruling**, or press Cmd+Z (Ctrl+Z on Windows and Linux). Once the amendment is staged or committed in git, the app offers to amend the ruling again instead.
+
+<figure class="shot">
+  <a href="/walkthroughs/gantry-app/undo.webp"><img src="/walkthroughs/gantry-app/undo.webp" width="1400" height="880" alt="The project menu open after the amendment, offering Undo Amend Ruling." loading="lazy" decoding="async"></a>
+  <figcaption>Undo names the change it takes back.</figcaption>
+</figure>
+
 ## Next
 
 - [Review and close a defect](/walkthroughs/review/) does the same from the command line and closes the defect with a gate.

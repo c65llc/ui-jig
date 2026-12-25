@@ -52,7 +52,8 @@ shots:
     steps:
       - *flag
       - click: "role=button[name='File defect']"
-      - wait: 800
+      # The form can be sent before its preview is ready, so the save can take a few seconds.
+      - wait: "role=banner >> text=2 defects"
       - goto: "#/defects"
       - wait: 600
       - click: "role=button[name='Board']"
@@ -62,7 +63,7 @@ shots:
   - id: amend
     app: gantry
     route: "#/ruling/keypad"
-    steps:
+    steps: &amend
       - click: "role=button[name='Amend this ruling']"
       - wait: 600
       - fill: {selector: "main form input >> nth=0", value: "Dark keypad counts use the secondary text colour, so they pass 4.5:1 on the key fill."}
@@ -71,3 +72,14 @@ shots:
       - eval: "(() => { const el = [...document.querySelectorAll('main h2, main h3')].find((h) => h.textContent.trim() === 'Amend'); let p = el?.parentElement; while (p && p.scrollHeight <= p.clientHeight + 1) p = p.parentElement; if (el && p) p.scrollTop += el.getBoundingClientRect().top - p.getBoundingClientRect().top - 16; })()"
       - wait: 300
     alt: The form for amending the keypad ruling, which records why the answer changed.
+
+  - id: undo
+    app: gantry
+    route: "#/ruling/keypad"
+    steps:
+      - *amend
+      - click: "role=button[name='Save amendment']"
+      - wait: 800
+      - click: "role=banner >> role=button[name=/^sudoku/]"
+      - wait: 300
+    alt: The project menu open after the amendment, offering Undo Amend Ruling.
