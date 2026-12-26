@@ -1,8 +1,10 @@
 # UI Jig marketing visual inventory
 
-The desktop visuals use native macOS windows and public demo checkouts. The
-walkthroughs use the web builds because their embedded examples run in the
-browser.
+The suite site's three home panels are the released Linux desktop apps,
+captured on 2026-12-25 in a dark GTK theme at twice the pixel density with
+Greenhouse open. The product sites' visuals are native macOS windows. All of
+them use public demo checkouts. The walkthroughs use the web builds because
+their embedded examples run in the browser.
 
 ## Desktop visuals
 
@@ -16,15 +18,15 @@ browser.
 
 ### Native capture builds
 
-| View | Merged source |
+| View | Source |
 | --- | --- |
-| Starboard Greenhouse screen on the suite site | [`bf2311c5`](https://github.com/c65llc/starboard/commit/bf2311c5943e6af5b28047d1f1e713caee983199) |
+| Starboard Greenhouse screen on the suite site | [v0.17.0](https://github.com/c65llc/starboard/releases/tag/v0.17.0), Linux build |
 | Starboard Waypoint editor on the product site | [`bf2311c5`](https://github.com/c65llc/starboard/commit/bf2311c5943e6af5b28047d1f1e713caee983199) |
 | Starboard Travel App editor in the product guide | [`bf2311c5`](https://github.com/c65llc/starboard/commit/bf2311c5943e6af5b28047d1f1e713caee983199) |
-| Gantry Greenhouse Ledger on the suite site | [`b95fefd5`](https://github.com/c65llc/gantry/commit/b95fefd584c8da90e8583dbeeb714dba8e9a2a7b) |
+| Gantry Greenhouse Ledger on the suite site | [v0.21.0](https://github.com/c65llc/gantry/releases/tag/v0.21.0), Linux build |
 | Gantry Model Shop Ledger in the product guide | [`b95fefd5`](https://github.com/c65llc/gantry/commit/b95fefd584c8da90e8583dbeeb714dba8e9a2a7b) |
 | Gantry Model Shop Split Wipe on the product site | [`b95fefd5`](https://github.com/c65llc/gantry/commit/b95fefd584c8da90e8583dbeeb714dba8e9a2a7b) |
-| Airframe Greenhouse Tokens on the suite site | [`9aafc5c0`](https://github.com/c65llc/airframe/commit/9aafc5c0f0813410485912fca73cad5e6107afff) |
+| Airframe Greenhouse Tokens on the suite site | [v0.29.0](https://github.com/c65llc/airframe/releases/tag/v0.29.0), Linux build |
 | Airframe Model Shop Tokens on the product site | [`9aafc5c0`](https://github.com/c65llc/airframe/commit/9aafc5c0f0813410485912fca73cad5e6107afff) |
 | Airframe Greenhouse contrast repair in the product guide | [`9aafc5c0`](https://github.com/c65llc/airframe/commit/9aafc5c0f0813410485912fca73cad5e6107afff) |
 
