@@ -36,8 +36,9 @@ gantry sweep
 ```sh
 npm i playwright            # here, or npm i -g playwright
 gantry new pass --title "Motion check" motion-check
-node checks/trace-motion.mjs --clips --pass 003
-gantry motion
+# Enter the number printed by gantry new pass, e.g. 003 on a clean download.
+read -r PASS
+node checks/trace-motion.mjs --clips --pass "${PASS:?Enter the new pass number}" && gantry motion --pass "$PASS"
 ```
 
 `--clips` needs ffmpeg to turn Playwright's recordings into GIFs. `starboard capture` screenshots every screen through `checks/capture.mjs`.

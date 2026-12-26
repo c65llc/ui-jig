@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 
-// The Ninefold gate: three checks over the web, iOS and Android sources, each
+// The Ninefold gate: four checks over the web, iOS and Android sources, each
 // with a known-bad and a known-good case so the gate proves it can still fail.
 const gate = 'ninefold';
 const files = {
@@ -67,6 +68,27 @@ function literalProblems(sources) {
   return out;
 }
 
+// Couple the actual web selectors to the pair Airframe measures. A
+// passing result for an unrelated pair or a missing appearance is no proof.
+function countProblems(css, rows) {
+  const count = /\.key__count\s*\{[^}]*\bcolor:\s*var\(--key-count-ink\)\s*[;}]/.test(css);
+  const key = /\.key\s*\{[^}]*\bbackground:\s*var\(--key-bg\)\s*[;}]/.test(css);
+  if (!count || !key) return [{ file: files.keypadCss, rule: 'key-count-contrast', message: 'Use key-count-ink on key-bg for the keypad counts.' }];
+  return ['light', 'dark'].flatMap(mode => {
+    const result = rows.find(r => r.invariant === 'key-count' && r.context === 'appearance:' + mode
+      && r.fg === 'key-count-ink' && r.bg === 'key-bg');
+    if (result?.pass && result.ratio >= 4.5) return [];
+    return [{ file: 'design-system/invariants.yaml', rule: 'key-count-contrast',
+      message: `The ${mode} keypad count needs 4.5:1 against the key. Measured ${result?.ratioText ?? 'no matching pair'}.` }];
+  });
+}
+
+// Exit 1 still carries the complete matrix when any pair fails.
+const contrast = spawnSync('airframe', ['contrast', '--json'], { encoding: 'utf8' });
+if (contrast.error || ![0, 1].includes(contrast.status) || !contrast.stdout.trim()) {
+  throw new Error('Cannot check keypad contrast. Run airframe contrast --json. ' + (contrast.error?.message ?? contrast.stderr));
+}
+const ratios = JSON.parse(contrast.stdout);
 const real = {
   css: read(files.keypadCss), swiftSrc: read(files.keypadSwift), kotlinSrc: read(files.keypadKotlin),
 };
@@ -89,20 +111,25 @@ const goodPause = {
   swiftSrc: '.blur(radius: game.paused ? 12 : 0)',
   kotlinSrc: '.blur(if (state.paused) 12.dp else 0.dp)',
 };
-const flagged = keyTargetProblems(bad).length + pausedProblems(badPause).length
+const countCSS = '.key { background: var(--key-bg); } .key__count { color: var(--key-count-ink); }';
+const readable = ['light', 'dark'].map(mode => ({ invariant: 'key-count', context: 'appearance:' + mode,
+  fg: 'key-count-ink', bg: 'key-bg', pass: true, ratio: 5 }));
+const flagged = countProblems(countCSS, [readable[0], { ...readable[1], ratio: 2 }]).length
+  + countProblems(countCSS.replace('key-count-ink', 'key-bg'), readable).length + keyTargetProblems(bad).length + pausedProblems(badPause).length
   + literalProblems([['a.css', 'css', 'a { color: #fff; }'], ['b.swift', 'swift', 'Color(red: 1, green: 0, blue: 0)'], ['c.kt', 'kotlin', 'Color(0xFFFF0000)']]).length;
-const ignored = keyTargetProblems(good).length + pausedProblems(goodPause).length
+const ignored = countProblems(countCSS, readable).length + keyTargetProblems(good).length + pausedProblems(goodPause).length
   + literalProblems([['a.css', 'css', 'a { color: var(--ink); }'], ['b.swift', 'swift', 'DesignTokens.ink'], ['c.kt', 'kotlin', 'tokens.colors.ink']]).length;
 
 console.log(JSON.stringify({
   gate,
   checks: [
+    { id: 'key-count-contrast', scanned: 2 },
     { id: 'key-target', scanned: 3 },
     { id: 'paused-hides-board', scanned: 3 },
     { id: 'no-literal-colour', scanned: sources.length },
   ],
-  selftest: { flagged, ignored, ok: flagged === 9 && ignored === 0 },
-  scanned: { files: sources.length + 3, items: sources.length + 6 },
-  findings: [...keyTargetProblems(real), ...pausedProblems(pausedReal), ...literalProblems(sources)],
+  selftest: { flagged, ignored, ok: flagged === 11 && ignored === 0 },
+  scanned: { files: sources.length + 4, items: sources.length + 8 },
+  findings: [...countProblems(real.css, ratios), ...keyTargetProblems(real), ...pausedProblems(pausedReal), ...literalProblems(sources)],
   exemptions: [],
 }));

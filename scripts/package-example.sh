@@ -6,13 +6,28 @@
 set -eu
 
 mkdir -p dist/example dist/demos
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
 for dir in examples/*/; do
   name=$(basename "$dir")
   if [ -d "$dir/web" ]; then
     mkdir -p "dist/example/$name"
     cp -R "$dir/web/." "dist/example/$name/"
   fi
-  COPYFILE_DISABLE=1 tar -czf "dist/$name-example.tar.gz" -C examples "$name"
+  # In the monorepo the pinned base lives in the current Git history.
+  # Standalone downloads have no such history. Change only the archive
+  # copy, keeping the same commit, base digest and vendored files.
+  root=examples
+  case "$name" in
+    calendar|todo)
+      root=$stage
+      cp -R "examples/$name" "$stage/$name"
+      for tool in airframe starboard gantry; do
+        node scripts/download-base.mjs "$stage/$name/$tool"
+      done
+      ;;
+  esac
+  COPYFILE_DISABLE=1 tar -czf "dist/$name-example.tar.gz" -C "$root" "$name"
   node scripts/bundle-demo.mjs "$dir" > "dist/demos/$name.json"
 done
 

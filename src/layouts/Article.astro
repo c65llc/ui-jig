@@ -15,8 +15,8 @@ const { title, description, section, headings, next, date, art } = Astro.props;
 ---
 <Site {title} {description} image={art?.card}>
   <div class="wrap article-shell">
-    {art && <figure class="article-art"><img src={art.header} width="1600" height="600" alt={art.alt} fetchpriority="high"></figure>}
     <div class="article-header">
+      {art && <figure class="article-art"><img src={art.header} width="1600" height="600" alt={art.alt} fetchpriority="high"></figure>}
       <p class="eyebrow"><span class="square"></span><a href={section.href}>{section.label}</a></p>
       <h1>{title}</h1>
       <p class="lede">{description}</p>

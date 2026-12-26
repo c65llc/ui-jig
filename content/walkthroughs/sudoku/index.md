@@ -152,7 +152,7 @@ assertions:
   - {kind: unit-test, ref: GameTest.conflictsMarkEveryCopy, platform: android}
 ```
 
-Gantry finds each unit test by name in that platform's tests (`node:test` on the web, XCTest on iOS, JUnit on Android), so renaming a test without the ruling breaks lint. The `ninefold` gate reads all three codebases and checks that every key is at least `key-target` tall, that pause blurs the board, and that no source file writes a colour literal. Like every gate, it proves it can still fail before it reports a pass.
+Gantry finds each unit test by name in that platform's tests (`node:test` on the web, XCTest on iOS, JUnit on Android), so renaming a test without the ruling breaks lint. The `ninefold` gate reads all three codebases and checks that every key is at least `key-target` tall, that pause blurs the board, and that no source file writes a colour literal. It also checks the web keypad count against the key background in both appearances with `airframe contrast --json`. Keep Airframe on your path. Like every gate, it proves it can still fail before it reports a pass.
 
 When the design meets the screen, a ruling changes on the record. Nine 44-point keys and their gaps need 428 points, more than a 390-point phone has. So the keypad ruling was amended: on a phone the keys are `key-target` tall and share the row's width, and only the 3×3 block on a wide web page stays square. The amendment is dated and tied to pass 001, and the gate checked the new answer from then on:
 

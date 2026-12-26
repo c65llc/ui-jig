@@ -4,6 +4,8 @@ A to-do app with many lists, smart lists (My Day, Important, Planned), steps, du
 
 ## Run it
 
+The standalone download needs Git and network access on the first CLI run to read the pinned Almanac base from the public UI Jig repository. The browser demo uses the included copy.
+
 `web/` is a runnable demo of all four apps: pick a platform, appearance, contrast and density at the top. Every view's state is in the address, such as `#/android/list/launch?task=launch-post`. The clock is fixed at Wednesday 10 March 2027, 10:24.
 
 ```sh

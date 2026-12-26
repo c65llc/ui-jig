@@ -21,7 +21,7 @@ The address takes a few parameters, which the walkthrough and the screenshots us
 
 The native apps are in `src/ios` (SwiftUI, an [XcodeGen](https://github.com/yonaskolb/XcodeGen) `project.yml`) and `src/android` (Jetpack Compose, Gradle). Both read only their generated token files.
 
-From a separate terminal in this same directory, run the checks. The gate and the web tests use Node.js and have no npm dependencies.
+From a separate terminal in this same directory, run the checks. The gate and web tests use Node.js without npm dependencies. Keep Airframe on your PATH. The gate uses `airframe contrast --json` to check the keypad count in both appearances.
 
 ```sh
 airframe lint --strict

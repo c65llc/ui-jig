@@ -34,6 +34,8 @@ The three lints pass. The sweep fails with `gate-failed`, identifies `web/index.
 
 ## File the defect against the ruling
 
+**Choose one filing method.** Use the command below or the Gantry form. Doing both creates a duplicate. Keep the ID Gantry returns for the closing step.
+
 The example has a `regression` class for something that worked until a change broke it, and requires a gate check before closing one.
 
 ```sh

@@ -9,6 +9,8 @@ cover:
   kind: GUI walkthrough
 ---
 
+**[Open Greenhouse in Starboard](https://starboard.uijig.com/app/?demo=greenhouse#/screens/plants.detail)** · Demo edits stay in this tab. Open the downloaded folder to save to disk or share changes between tools.
+
 Everything here happens in the Starboard app: the [desktop app](https://starboard.uijig.com/getting-started/install/) or the same app in your browser at [starboard.uijig.com/app/](https://starboard.uijig.com/app/). Each change is written to `docs/flows/screens.yaml`, so the result is the same plain text the [code walkthroughs](/walkthroughs/end-to-end/) edit by hand.
 
 ## Open the project

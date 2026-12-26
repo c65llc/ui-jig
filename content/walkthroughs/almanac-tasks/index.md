@@ -99,6 +99,8 @@ The base's high-contrast theme is a mode, not a copy, so both apps get it at onc
   <figcaption>Gantry with the tasks example open. Also open it in <a href="https://starboard.uijig.com/app/?demo=todo#/map">Starboard</a> or <a href="https://airframe.uijig.com/app/?demo=todo#/components">Airframe</a>. Edits stay in this tab.</figcaption>
 </figure>
 
-Or download [todo-example.tar.gz](/todo-example.tar.gz) and run `airframe lint --strict`, `starboard lint --strict`, `gantry lint --strict` and `gantry sweep`.
+Unpack the archive and run the checks from `todo/`. The first CLI run needs Git and a network connection to fetch the shared design at its pinned commit.
+
+Download [todo-example.tar.gz](/todo-example.tar.gz) and run `airframe lint --strict`, `starboard lint --strict`, `gantry lint --strict` and `gantry sweep`.
 
 Every picture here is replayed from [`tour.yaml`](https://github.com/c65llc/ui-jig/blob/main/content/walkthroughs/almanac-tasks/tour.yaml) with `node scripts/tours/capture.mjs --tour almanac-tasks`.

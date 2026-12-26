@@ -35,7 +35,7 @@ defects:
 gates:
   ninefold:
     run: node checks/ninefold.mjs
-    checks: [key-target, paused-hides-board, no-literal-colour]
+    checks: [key-target, paused-hides-board, no-literal-colour, key-count-contrast]
   fidelity:
     run: gantry fidelity
     checks: [perceptual, structural]

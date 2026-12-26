@@ -94,9 +94,22 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
 .guide-card.has-art { padding-top: 0; overflow: hidden; }
 /* The piece's thumbnail (content art), edge to edge at the top of its card. */
 .guide-art { display: block; width: calc(100% + 2 * clamp(1.2rem, 2.5vw, 2rem)); max-width: none; margin-inline: calc(-1 * clamp(1.2rem, 2.5vw, 2rem)); margin-bottom: .55rem; aspect-ratio: 2 / 1; height: auto; background: #101e30; }
-.article-art { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; border-radius: .6rem; overflow: hidden; background: #101e30; }
+.article-art { float: right; width: 36%; margin: 0 0 1rem 2rem; border-radius: .6rem; overflow: hidden; background: #101e30; }
 .article-art img { display: block; width: 100%; height: auto; }
-.article-art + .article-header { padding-top: clamp(1.8rem, 4vw, 3.2rem); }
+.article-header:has(.article-art) { display: flow-root; }
+.article-header:has(.article-art) h1 { font-size: clamp(2.3rem, 4.4vw, 4rem); }
+@media (max-width: 44rem) {
+  .article-header:has(.article-art) { display: flex; flex-direction: column; padding-block: 1.5rem; }
+  .article-art { order: 1; width: 100%; margin: 1.25rem 0 0; }
+}
+.prose table { width: 100%; border-collapse: collapse; overflow-wrap: anywhere; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: .5rem; border-bottom: 1px solid var(--border); }
+.prose td code { white-space: normal; }
+@media (max-width: 40rem) {
+  .prose table { font-size: .9rem; }
+  .prose td:first-child { min-width: 6rem; }
+  .prose th, .prose td { padding: .4rem .2rem; }
+}
 .feed-item.has-art { display: grid; grid-template-columns: minmax(9rem, 15rem) 1fr; column-gap: 1.4rem; align-items: start; }
 .feed-item.has-art > :not(.feed-art) { grid-column: 2; }
 .feed-art { grid-column: 1; grid-row: 1 / span 3; display: block; border-radius: .4rem; overflow: hidden; background: #101e30; }
