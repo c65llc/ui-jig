@@ -150,7 +150,9 @@ Open the example in each tool's web app, in this tab, with nothing to install. E
   <figcaption>Starboard with the calendar open. Also open it in <a href="https://airframe.uijig.com/app/?demo=calendar#/contrast">Airframe</a> or <a href="https://gantry.uijig.com/app/?demo=calendar#/ledger">Gantry</a>.</figcaption>
 </figure>
 
-Or download [calendar-example.tar.gz](/calendar-example.tar.gz) and run the checks:
+Unpack the archive and run the checks from `calendar/`. The first CLI run needs Git and a network connection to fetch the shared design at its pinned commit.
+
+Download [calendar-example.tar.gz](/calendar-example.tar.gz) and run the checks:
 
 ```sh
 airframe lint --strict

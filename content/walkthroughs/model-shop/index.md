@@ -241,8 +241,13 @@ starboard capture --pass 001
 ## Try it
 
 ```sh
-cd examples/model-shop
-python3 -m http.server 8000 --directory web   # the shop, at http://127.0.0.1:8000/
+# Run in examples/model-shop in the repository or model-shop in the download.
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web   # the shop, at http://127.0.0.1:8000/
+```
+
+Run the checks in a second terminal from the same project folder.
+
+```sh
 airframe lint --strict
 starboard lint --strict
 gantry lint --strict

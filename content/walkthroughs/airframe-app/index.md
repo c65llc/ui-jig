@@ -9,6 +9,8 @@ cover:
   kind: GUI walkthrough
 ---
 
+**[Open Greenhouse in Airframe](https://airframe.uijig.com/app/?demo=greenhouse#/tokens/leaf-600)** · Demo edits stay in this tab. Open the downloaded folder to save to disk or share changes between tools.
+
 Everything here happens in the Airframe app: the [desktop app](https://airframe.uijig.com/guides/desktop/) or the same app in your browser at [airframe.uijig.com/app/](https://airframe.uijig.com/app/). A save writes the token’s JSON and every file the project generates from it, the same as `airframe build`. For Greenhouse that is its CSS and the JSON contract; a project with native platforms gets Swift, Kotlin or XAML too.
 
 ## Find the token

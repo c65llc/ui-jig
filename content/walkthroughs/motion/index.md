@@ -205,8 +205,15 @@ From `examples/lull`, with the three tools installed and Playwright available:
 airframe build && airframe lint --strict
 starboard lint --strict
 gantry lint --strict
-node checks/trace-motion.mjs        # traces into .gantry/motion/
-gantry motion --pass 002            # the gate, against pass 002's traces
+gantry motion --pass 002            # inspect the recorded fix
+```
+
+For a new measurement, run `gantry new pass --title "Current motion" current-motion`. Use the number in the returned folder name when asked below. The capture must be attached to a pass for Gantry to check it.
+
+```sh
+printf 'New pass number: '
+read -r PASS
+node checks/trace-motion.mjs --pass "${PASS:?Enter the new pass number}" && gantry motion --pass "$PASS"
 ```
 
 ## Go further

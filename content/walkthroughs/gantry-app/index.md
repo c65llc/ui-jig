@@ -9,6 +9,8 @@ cover:
   kind: GUI walkthrough
 ---
 
+**[Open Ninefold in Gantry](https://gantry.uijig.com/app/?demo=sudoku#/ledger)** · Demo edits stay in this tab. Open the downloaded folder to save to disk or share changes between tools.
+
 Everything here happens in the Gantry app: the [desktop app](https://gantry.uijig.com/guides/desktop/) or the same app in your browser at [gantry.uijig.com/app/](https://gantry.uijig.com/app/). Each record it writes is a Markdown file under `docs/design/`, the same files `gantry new` and `gantry amend` write.
 
 ## Read the ledger
